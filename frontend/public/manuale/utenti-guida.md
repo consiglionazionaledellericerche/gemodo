@@ -6,6 +6,10 @@ dall'ambiente di prova, con dati dimostrativi (le voci che iniziano con
 "DEMO"). La stessa guida, in breve, si apre nel builder con il pulsante
 **? Guida**.
 
+Nelle schermate i pulsanti e le aree di cui si parla sono **cerchiati in
+rosso e numerati**; sotto ogni figura, *Nella figura* spiega cosa indica ogni
+numero.
+
 Stato descritto: 9 dicembre 2026.
 
 ## Le parole che servono
@@ -27,6 +31,8 @@ permesse dal proprio ruolo.
 
 ![Pagina iniziale per un amministratore](../img/guida/01-home.png)
 
+*Nella figura:* **1** la scheda *Integrazione servizi* · **2** la scheda *Nuovo contesto* · **3** il collegamento *Documentazione*, sempre in alto a destra.
+
 Una sola volta per ogni sistema gestionale, l'amministratore:
 
 1. apre **Nuovo contesto** e indica il nome, la sigla e il **nome del contesto
@@ -34,11 +40,15 @@ Una sola volta per ogni sistema gestionale, l'amministratore:
 
    ![Creazione del contesto](../img/guida/02-nuovo-contesto.png)
 
+   *Nella figura:* **1** il nome leggibile · **2** il codice dell'integrazione · **3** il contesto (lo stesso del token) · **4** il pulsante che crea il collegamento.
+
 2. inserisce l'**URL discovery** fornito dal gestionale, preme **Salva
    configurazione** e poi **Verifica ora**. L'esito deve essere **Connesso** e
    **Conforme**; nell'esempio l'indirizzo è quello dell'ambiente di prova;
 
    ![Integrazione verificata](../img/guida/03-integrazione-verificata.png)
+
+   *Nella figura:* **1** l'URL del discovery · **2** *Salva configurazione* · **3** *Verifica ora* · **4** lo stato *Connesso* · **5** la scheda *Profilo di accesso*.
 
 3. nella scheda **Profilo di accesso** assegna ai ruoli i permessi GEMODO
    (gestione modelli, consultazione, generazione).
@@ -53,6 +63,8 @@ La guida completa per gli amministratori è in
 
    ![Elenco dei modelli vuoto](../img/guida/04-elenco-modelli.png)
 
+   *Nella figura:* **1** il pulsante *Crea modello*.
+
 2. Si sceglie il **tipo documento** e si scende nell'albero un livello alla
    volta fino alla categoria (per esempio *Tempo determinato*, poi
    *Collaboratore Tecnico E.R.*). A destra compaiono i **campi del contratto**,
@@ -64,11 +76,15 @@ La guida completa per gli amministratori è in
 
    ![Categorizzazione del nuovo modello](../img/guida/05-categorizzazione.png)
 
+   *Nella figura:* **1** il tipo di documento (ultimo livello) · **2** la lingua · **3** la scelta tra bando singolo e multiplo · **4** *Genera modello* · **5** l'elenco dei campi del contratto che si potranno usare.
+
 5. Si apre l'editor. A sinistra le **sezioni**, al centro la pagina come
    apparirà nel PDF, a destra i **segnaposto**, la pagina e le proprietà. In
    alto lo stato (*v1 · BOZZA*) e le azioni.
 
    ![Editor di un modello appena creato](../img/guida/06-editor-vuoto.png)
+
+   *Nella figura:* **1** *Aggiungi sezione* · **2** *Inserisci una nuova sezione di testo* · **3** il pannello dei segnaposto · **4** *Anteprima* · **5** *Invia in revisione*.
 
 ## 3. Convertire un bando PDF o Word in un modello GEMODO
 
@@ -84,6 +100,8 @@ si preme ¶ (**Unisci righe**) nella barra, che le ricompone in capoversi.
 
 ![Il bando incollato in una sola sezione](../img/guida/07-testo-incollato.png)
 
+*Nella figura:* **1** la sezione con tutto il testo incollato · **2** il pulsante ¶ *Unisci righe*, per ricomporre i paragrafi spezzati.
+
 **Passo 2. Evidenzia un articolo e spostalo in una sezione.** Si seleziona col
 mouse un articolo intero, dal titolo all'ultima riga. Sotto la selezione
 compare **Sposta testo evidenziato in una nuova sezione** (c'è anche con il
@@ -91,12 +109,16 @@ tasto destro).
 
 ![Articolo evidenziato con il comando per spostarlo](../img/guida/08-evidenzia-sposta.png)
 
+*Nella figura:* **1** il comando *Sposta testo evidenziato in una nuova sezione*, che compare sopra il testo evidenziato.
+
 Il testo evidenziato diventa una sezione nuova, nello stesso punto, con il
 nome della sua prima riga. Il testo che segue va in un'altra sezione: l'ordine
 del documento non cambia. Si ripete articolo per articolo. **Annulla** (↶ in
 alto a sinistra) torna indietro di un passo.
 
 ![Il bando diviso in sezioni](../img/guida/09-sezioni-divise.png)
+
+*Nella figura:* **1** la nuova sezione con l'articolo spostato · **2** la sezione successiva, creata allo stesso modo.
 
 **Passo 3. Sostituisci i dati con i segnaposto.** Dove nel testo c'è un dato
 che cambia da bando a bando (codice, posti, date), lo si cancella e al suo
@@ -114,10 +136,14 @@ modifiche.
 
 ![Segnaposto inseriti nel testo](../img/guida/11-segnaposto-inseriti.png)
 
+*Nella figura:* **1** il paragrafo con i segnaposto inseriti · **2** il segno *✓ già usata* sul campo · **3** il riquadro *Pronto per la pubblicazione* · **4** il salvataggio.
+
 **Passo 4. Controlla l'anteprima.** **Anteprima** mostra il PDF come verrà
 generato, con il nome del campo tra «» al posto di ogni dato.
 
 ![Anteprima della bozza](../img/guida/12-anteprima.png)
+
+*Nella figura:* **1** *Scarica*, per salvare il PDF d'anteprima.
 
 ## 4. Pubblicare il modello
 
@@ -127,11 +153,15 @@ conferma. In revisione le sezioni non sono più modificabili.
 
 ![Conferma dell'invio in revisione](../img/guida/13-ciclo-di-vita.png)
 
+*Nella figura:* **1** *Conferma*: da qui le sezioni non sono più modificabili.
+
 Pubblicato il modello, il gestionale può generare i documenti. Pubblicando una
 nuova versione, quella precedente viene archiviata: c'è sempre una sola
 versione in uso.
 
 ![Il modello pubblicato nell'elenco](../img/guida/14-modello-pubblicato.png)
+
+*Nella figura:* **1** lo stato *PUBBLICATO*.
 
 **Versione inglese.** Dall'editor del modello italiano, **Crea versione
 inglese** crea l'edizione inglese collegata (stesso testo e stessi campi, da
@@ -188,6 +218,8 @@ ripetibile (qui *Tematiche*) con i suoi sotto-campi.
 
 ![Scelta del bando multiplo](../img/guida/15-crea-multiplo.png)
 
+*Nella figura:* **1** la scelta *Bando multiplo* · **2** i sotto-campi di *Tematiche*, che diventeranno i segnaposto del bando figlio.
+
 **Passo 2. Incolla tutto il bando.** Come per il bando singolo, si incolla il
 testo intero in una sezione; poi lo si divide in articoli come al punto 3.
 L'editor mostra il distintivo **Bando multiplo** e, a destra, i due gruppi di
@@ -196,11 +228,15 @@ pubblicazione* lo segnala.
 
 ![Il bando multiplo incollato](../img/guida/16-editor-multiplo.png)
 
+*Nella figura:* **1** l'etichetta *Bando multiplo* · **2** i segnaposto del bando genitore · **3** i segnaposto del bando figlio · **4** il riquadro che segnala cosa manca ancora.
+
 **Passo 3. Evidenzia la parte dei sottobandi e inseriscila in una sezione
 figlio.** Si seleziona col mouse il paragrafo che descrive un sottobando. Sotto
 la selezione compare **+ Inserisci in sezione figlio**.
 
 ![Paragrafo del sottobando evidenziato](../img/guida/17-evidenzia-figlio.png)
+
+*Nella figura:* **1** il comando *+ Inserisci in sezione figlio*.
 
 Il testo entra nel riquadro **Bando figlio · Si ripete per ogni bando figlio**,
 nello stesso punto del documento. Il riquadro verrà **ripetuto
@@ -211,6 +247,8 @@ comune prima o dopo (**+ testo prima**, **+ testo dopo**) o lo tolgono
 
 ![La sezione bando figlio appena creata](../img/guida/18-sezione-figlio.png)
 
+*Nella figura:* **1** la sezione bando figlio, che si ripete per ogni bando figlio · **2** i segnaposto del bando figlio da usare al suo interno.
+
 **Passo 4. Sostituisci i valori con le etichette del figlio.** Dentro il
 riquadro si cancellano i valori del sottobando copiato (codice, posti, sede) e
 al loro posto si inseriscono i **Segnaposto bando figlio**, con `/` o dal
@@ -219,16 +257,22 @@ ammesse.
 
 ![Menu dei segnaposto dentro il bando figlio](../img/guida/19-segnaposto-figlio.png)
 
+*Nella figura:* **1** il menu dei segnaposto aperto con «/» dentro il bando figlio.
+
 Se nel riquadro finisce un segnaposto del genitore, è segnato in rosso e il
 documento non si salva finché non lo si sostituisce con uno del figlio.
 
 ![La sezione bando figlio con le etichette](../img/guida/20-figlio-compilato.png)
+
+*Nella figura:* **1** la sezione bando figlio con le etichette dei campi · **2** il segno *✓ già usata* sul campo del figlio.
 
 **Passo 5. Controlla l'anteprima.** L'anteprima mostra **due bandi figli
 d'esempio**, (1) e (2), nel punto scelto. Nel PDF generato il testo comune
 compare una volta e il riquadro si ripete per ogni sottobando.
 
 ![Anteprima del bando multiplo con due figli d'esempio](../img/guida/22-anteprima-multiplo.png)
+
+*Nella figura:* **1** la nota che spiega i due bandi figli d'esempio, (1) e (2).
 
 Si pubblica come un modello singolo (punto 4). Il gestionale lo trova come
 modello **multiplo** e invia l'elenco dei sottobandi.
@@ -243,11 +287,15 @@ Se la parte dei sottobandi va riscritta da zero, invece di evidenziarla:
 
   ![Il pulsante + sul bordo della sezione](../img/guida/21-piu-figlio.png)
 
+  *Nella figura:* **1** il pulsante + sul bordo della sezione.
+
 - oppure si preme il **tasto destro** nel testo e si sceglie **Aggiungi
   sezione figlio vuota**. Per il menu normale del browser si tiene premuto
   Maiusc.
 
   ![Menu del tasto destro](../img/guida/23-tasto-destro.png)
+
+  *Nella figura:* **1** il menu del tasto destro, con l'inserimento della sezione figlio.
 
 Se il cursore è a metà di un paragrafo, il testo si divide in quel punto; in un
 elenco, il riquadro si mette tra due voci e la numerazione prosegue.
