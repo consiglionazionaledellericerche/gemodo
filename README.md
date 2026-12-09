@@ -79,27 +79,34 @@ Nessun componente commerciale è richiesto.
 
 ## Installazione
 
-### Requisiti
+La guida completa, dal codice alla produzione, è
+[docs/installazione.md](docs/installazione.md): immagini Docker, configurazione
+di Keycloak, variabili d'ambiente, primo accesso, test e produzione,
+aggiornamenti e backup.
 
-- Docker con Docker Compose, per l'ambiente completo;
-- per sviluppare: [uv](https://docs.astral.sh/uv/) (Python 3.12), Node.js 22 o
-  superiore con npm.
-
-### Ambiente locale completo
+In sintesi, con un Keycloak già disponibile:
 
 ```bash
-docker compose -f infra/local/compose.yaml --profile offline-keycloak up --build
+git clone https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo.git gemodo && cd gemodo
+
+# client, ruoli e claim "contexts" nel realm dell'ente
+KC_ADMIN_PASSWORD='...' python3 deploy/keycloak/configura_keycloak.py \
+  --keycloak https://sso.ente.example.org --realm ente \
+  --gemodo https://gemodo.ente.example.org --amministratore mario.rossi
+
+# variabili: almeno POSTGRES_PASSWORD e KEYCLOAK_ISSUER_URL
+cp deploy/gemodo.env.example deploy/.env
+
+docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
 ```
 
-Avvia database, backend (http://localhost:8000), frontend
-(http://localhost:4200), un discovery dimostrativo e un Keycloak locale
-(http://localhost:8080, amministratore `admin`/`admin`, realm `gemodo-local`).
-Per usare il Keycloak locale invece di quello predefinito impostare
-`KEYCLOAK_ISSUER_URL=http://localhost:8080/realms/gemodo-local`; utenti e ruoli
-si creano dalla console di Keycloak. Dettagli in
-[`infra/local/keycloak/README.md`](infra/local/keycloak/README.md).
+Poi l'amministratore entra, crea il contesto e il profilo di accesso
+dall'interfaccia ([passo 6](docs/installazione.md#6-primo-accesso-e-configurazione)).
 
 ### Sviluppo
+
+Requisiti: [uv](https://docs.astral.sh/uv/) (Python 3.12), Node.js 22 o
+superiore con npm, Docker per i test del backend.
 
 ```bash
 # backend
@@ -124,20 +131,6 @@ cd frontend && npm run docs:check      # documentazione dell'app allineata a doc
 
 Backend, lint e test del frontend girano anche in CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
-### Configurazione
-
-Tutti i parametri dell'ente sono variabili d'ambiente; un esempio completo è
-[`deploy/coolify.env.example`](deploy/coolify.env.example).
-
-| Variabile | A cosa serve |
-|---|---|
-| `DATABASE_URL` | connessione PostgreSQL |
-| `KEYCLOAK_ISSUER_URL`, `KEYCLOAK_AUDIENCE` | server di identità e destinatario dei token |
-| `KEYCLOAK_FRONTEND_CLIENT_ID` | client pubblico usato dal frontend |
-| `GEMODO_INTEGRAZIONI_ALLOWLIST` | indirizzi di discovery che un amministratore può collegare |
-| `GEMODO_CORS_ALLOWED_ORIGINS` | siti autorizzati a chiamare le API dal browser |
-| `GEMODO_USE_MOCK_PRINCIPAL` | **solo sviluppo**: salta il login; deve essere `false` altrove |
-
 ## Struttura del repository
 
 ```text
@@ -147,7 +140,7 @@ docs/        documentazione (anche mostrata nell'app); docs/adr/ le decisioni
 specs/       specifiche funzionali di ogni incremento, con piano e task
 infra/local/ ambiente locale: compose, Keycloak, discovery di prova
 mock-geban/  simulatore del sistema chiamante, scenari e dati demo
-deploy/      esempio di configurazione per il deploy
+deploy/      compose e variabili per test e produzione, script per Keycloak
 scripts/     generazione del sito di documentazione e controlli
 ```
 

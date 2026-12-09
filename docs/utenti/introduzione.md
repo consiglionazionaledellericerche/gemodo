@@ -16,7 +16,7 @@ In breve:
 
 ## Accesso
 
-Si entra con le credenziali CNR. Quello che si vede dipende dai permessi
+Si entra con le credenziali dell'ente. Quello che si vede dipende dai permessi
 assegnati nel proprio **contesto**: per esempio `geban` per i bandi gestiti con
 GEBAN. Un permesso vale solo nel contesto in cui è assegnato.
 

@@ -28,7 +28,7 @@ dagli stessi file YAML versionati nelle spec: non possono divergere dal contratt
 ### Come provare una chiamata
 
 1. Aprire la pagina Swagger UI del contratto.
-2. **Authorize**: login con le credenziali CNR (Keycloak). Il token ottenuto vale
+2. **Authorize**: login con le credenziali dell'ente (Keycloak). Il token ottenuto vale
    con i permessi del proprio contesto.
 3. **Try it out** sulla rotta, compilare i parametri, **Execute**.
 

@@ -48,7 +48,8 @@ La fa l'amministratore GEMODO
 ([guida](utenti/amministrazione.md)):
 
 1. crea un contesto con la sua integrazione. Il **nome del contesto nel token**
-   deve essere quello che ACE scrive nei token del sistema e dei suoi utenti;
+   deve essere quello scritto nei token del sistema e dei suoi utenti (claim
+   `contexts`);
 2. inserisce l'URL del discovery e avvia la **verifica**: solo un'integrazione
    `CONNESSO` è usabile;
 3. compila il **profilo di accesso**:
@@ -60,7 +61,8 @@ possono dichiarare lo stesso codice (`TIPO_DOCUMENTO_ALTRA_INTEGRAZIONE`).
 
 ## 3. Autenticazione
 
-Ogni chiamata porta un token Bearer emesso da Keycloak CNR (ACE):
+Ogni chiamata porta un token Bearer emesso dal Keycloak dell'ente (al CNR, con
+ACE):
 
 ```http
 Authorization: Bearer <access_token>

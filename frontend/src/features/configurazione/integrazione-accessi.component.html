@@ -18,7 +18,7 @@
   <header class="mm-page-header">
     <div>
       <p>
-        Quali ruoli ACE del contesto <code>{{ profilo.codice_contesto }}</code> concedono quali
+        Quali ruoli del contesto <code>{{ profilo.codice_contesto }}</code> concedono quali
         permessi in GEMODO.
       </p>
     </div>
@@ -38,8 +38,8 @@
   }
 
   <div class="mm-info-box mt-3">
-    Gli utenti arrivano dal realm CNR attraverso ACE: il token porta i ruoli del contesto nella
-    forma <code>ROLE_MANAGER#{{ profilo.codice_contesto }}</code
+    Il token dell'utente porta i ruoli del contesto nel claim <code>contexts</code>, nella forma
+    <code>ROLE_MANAGER#{{ profilo.codice_contesto }}</code
     >. Qui il ruolo si scrive senza <code>#{{ profilo.codice_contesto }}</code
     >. Un ruolo che non compare qui non concede nulla, e un'integrazione appena registrata non ne ha
     nessuno. Le modifiche valgono dalla richiesta successiva, senza riavvio.
@@ -51,7 +51,7 @@
       <table class="table align-middle">
         <thead>
           <tr>
-            <th scope="col">Ruolo ACE</th>
+            <th scope="col">Ruolo nel token</th>
             @for (permesso of permessi(); track permesso.codice) {
               <th scope="col">
                 <span class="d-block">{{ permesso.codice }}</span>
@@ -124,8 +124,9 @@
   <section class="mm-card mt-4" aria-labelledby="client-titolo">
     <h2 id="client-titolo" class="h5">Client ammessi</h2>
     <p class="text-muted small">
-      I client ACE dell'applicazione che chiamano GEMODO col token dell'utente (per esempio il
-      frontend di GEBAN), oltre al client di login di GEMODO stesso.
+      I client del server di identità con cui un'altra applicazione chiama GEMODO col token
+      dell'utente (per esempio il frontend del gestionale), oltre al client di login di GEMODO
+      stesso.
     </p>
     <ul class="list-unstyled">
       @for (clientId of client(); track clientId) {

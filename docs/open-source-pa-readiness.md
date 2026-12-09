@@ -32,6 +32,9 @@ Fatto:
 - [x] `publiccode.yml` valido (`italia/publiccode-parser-go`, nessun errore).
 - [x] Link al codice sorgente nell'interfaccia (piè di pagina).
 - [x] Documentazione in formato testuale versionabile (Markdown in `docs/`).
+- [x] Guida di installazione per test e produzione ([installazione](installazione.md)),
+  con compose e variabili generici (`deploy/`) e script per Keycloak, provata da
+  zero su un Keycloak vuoto.
 - [x] Componenti di terzi inclusi dichiarati (vedi sotto); licenze delle
   dipendenze compatibili con la AGPL (frontend: MIT, Apache-2.0, BSD; backend:
   licenze permissive e LGPL-3.0 per fpdf2 e psycopg).

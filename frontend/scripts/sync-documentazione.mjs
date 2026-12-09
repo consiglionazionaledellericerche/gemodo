@@ -52,6 +52,7 @@ const SEZIONI = [
     codice: 'sviluppatori',
     titolo: 'Per gli sviluppatori',
     pagine: [
+      ['installazione.md', 'Installare e configurare'],
       ['sviluppatori/flusso-generazione.md', 'Integrare GEMODO in un flusso di generazione'],
       ['architettura.md', 'Architettura e modularita'],
       ['integrazione-sistema-esterno.md', 'Integrare un sistema esterno'],

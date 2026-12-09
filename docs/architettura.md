@@ -30,7 +30,7 @@ a chi li ha chiesti e ne tiene una traccia verificabile.
                                                    │  /api, /docs
  Sistema esterno ── API con token ─────────────────┼──> backend (FastAPI, Python) ──> PostgreSQL
                                                    │        │
- Keycloak CNR (ACE) <── login e verifica token ────┘        └──> endpoint discovery di ogni
+ Server di identità <── login e verifica token ────┘        └──> endpoint discovery di ogni
                                                                  integrazione (HTTP GET)
 ```
 
@@ -39,7 +39,7 @@ a chi li ha chiesti e ne tiene una traccia verificabile.
 | **Frontend** | Builder dei modelli, area di amministrazione, documentazione. Non ha logica di autorizzazione propria: mostra ciò che il backend autorizza. |
 | **Backend** | API, autorizzazione, lettura del discovery, validazione, impaginazione e generazione del PDF, registri. |
 | **PostgreSQL** | Configurazione, modelli e versioni, policy, registri. Le migrazioni sono applicate dal backend all'avvio. |
-| **Keycloak CNR (ACE)** | Autentica utenti e sistemi; il token porta i contesti e i ruoli per contesto. |
+| **Server di identità (Keycloak)** | Autentica utenti e sistemi; il token porta i ruoli applicativi e, nel claim `contexts`, i ruoli per contesto. Al CNR il claim lo popola ACE ([caso GEBAN](casi/geban.md)). |
 | **Endpoint discovery** | Uno per integrazione, esposto dal sistema esterno: descrive il suo dominio. |
 
 Il backend accede al discovery attraverso una **porta** (`PortaDiscovery`) con un
@@ -64,7 +64,7 @@ Contesto (es. "geban")
 
 | Concetto | Definizione |
 |---|---|
-| **Contesto** | Ambito di autorizzazione. Coincide con il contesto che ACE scrive nel token (`contexts.<contesto>.roles`). È il confine di isolamento: un permesso vale solo nel suo contesto. |
+| **Contesto** | Ambito di autorizzazione. Coincide con il contesto scritto nel token (`contexts.<contesto>.roles`). È il confine di isolamento: un permesso vale solo nel suo contesto. |
 | **Integrazione** | Collegamento con un sistema esterno, in un contesto. Ha l'URL del discovery, lo stato della verifica (`CONNESSO` o no) e il profilo di accesso. Un contesto può avere più integrazioni. |
 | **Tipo documento** | Famiglia di documenti, dichiarata dal discovery. Appartiene a una sola integrazione. Porta la cornice di pagina (intestazione, logo, piè di pagina) e le policy delle dimensioni. |
 | **Categorizzazione** | Albero di nodi `codice`/`descrizione` a profondità libera. I nomi dei livelli (tipologia, profilo, area…) sono informativi. |
@@ -109,7 +109,7 @@ un cambiamento lato sistema esterno, non uno sviluppo in GEMODO.
 | Esigenza | Come si ottiene | Chi |
 |---|---|---|
 | Un nuovo sistema esterno | Nuova integrazione: URL del discovery, verifica, profilo di accesso | Amministratore |
-| Un nuovo contesto (altro ente, altro ufficio) | Integrazione con un nuovo "nome del contesto nel token"; ACE assegna quel contesto agli utenti | Amministratore + ACE |
+| Un nuovo contesto (altro ente, altro ufficio) | Integrazione con un nuovo "nome del contesto nel token"; il server di identità assegna quel contesto agli utenti | Amministratore + server di identità |
 | Un nuovo tipo di documento | Il sistema esterno lo aggiunge al proprio discovery (una nuova chiave nella risposta) | Sistema esterno |
 | Una categorizzazione diversa (più livelli, altri nomi) | Il sistema esterno cambia l'albero: la profondità è libera | Sistema esterno |
 | Una nuova dimensione (es. area geografica) | Una nuova lista sulla foglia; l'amministratore ne imposta la policy | Sistema esterno + amministratore |
@@ -140,9 +140,9 @@ Nessun rilascio di GEMODO è necessario. Il formato della risposta è in
 
 ## 6. Sicurezza e isolamento
 
-- **Autenticazione**: token Keycloak del realm CNR. Si verificano firma, emittente
-  e scadenza; l'audience no (decisione del 2026-09-25: i client ACE non la
-  portano).
+- **Autenticazione**: token del realm Keycloak configurato (`KEYCLOAK_ISSUER_URL`).
+  Si verificano firma, emittente e scadenza; l'audience no (decisione del
+  2026-09-25: i client dei sistemi collegati non sempre la portano).
 - **Client ammessi**: il client di login di GEMODO e i client dichiarati nel
   profilo di accesso di ciascuna integrazione. Un client sconosciuto è rifiutato.
 - **Permessi**: l'amministratore (`GEMODO_ADMIN`) è un ruolo diretto del client

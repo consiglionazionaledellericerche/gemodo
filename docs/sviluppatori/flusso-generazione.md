@@ -137,7 +137,7 @@ curl -s -X POST "$GEMODO/api/v1/documenti/genera" \
   `ACCESSO_NON_AUTENTICATO`. Catalogo completo in
   [Riferimento API](../riferimento-api.md#codici-di-errore).
 - **Provare senza scrivere codice**: ogni contratto ha una pagina Swagger con
-  accesso CNR; l'elenco è in [Riferimento API](../riferimento-api.md).
+  accesso tramite Keycloak; l'elenco è in [Riferimento API](../riferimento-api.md).
 
 ## Lista di controllo per una nuova integrazione
 

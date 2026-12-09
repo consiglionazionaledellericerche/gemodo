@@ -12,7 +12,7 @@ import {
   type PermessoRuolo,
 } from './integrazioni-admin.service';
 
-/** Una riga della griglia: il ruolo ACE e i permessi che concede. */
+/** Una riga della griglia: il ruolo nel token e i permessi che concede. */
 interface RigaRuolo {
   ruolo: string;
   permessi: PermessoRuolo[];
