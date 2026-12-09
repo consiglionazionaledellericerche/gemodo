@@ -74,6 +74,15 @@ describe('Documentazione', () => {
     expect(swagger.getAttribute('target')).toBe('_blank');
   });
 
+  it('revalidates the menu and the pages with the server, never a stale browser copy', async () => {
+    await apri('/documentazione');
+    const chiamate = vi.mocked(fetch).mock.calls;
+    expect(chiamate.map(([url]) => url)).toEqual(
+      expect.arrayContaining(['/manuale/indice.json', '/manuale/utenti-introduzione.md']),
+    );
+    for (const [, opzioni] of chiamate) expect(opzioni).toEqual({ cache: 'no-cache' });
+  });
+
   it('opens the first user page by default and rewrites its links to the app', async () => {
     const { root } = await apri('/documentazione');
     const contenuto = root.querySelector('.manuale-contenuto')!;
