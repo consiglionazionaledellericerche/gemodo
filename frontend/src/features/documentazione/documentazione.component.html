@@ -10,7 +10,7 @@
               <li>
                 <a
                   [routerLink]="[rotta, voce.slug]"
-                  routerLinkActive="attiva"
+                  [class.attiva]="pagina()?.slug === voce.slug"
                   [attr.aria-current]="pagina()?.slug === voce.slug ? 'page' : null"
                   >{{ voce.titolo }}</a
                 >

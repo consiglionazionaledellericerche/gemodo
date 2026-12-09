@@ -10,7 +10,7 @@ import {
 } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { DomSanitizer } from '@angular/platform-browser';
-import { ActivatedRoute, Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { combineLatest } from 'rxjs';
 
 import {
@@ -29,7 +29,7 @@ import {
 @Component({
   selector: 'app-documentazione',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink],
   templateUrl: './documentazione.component.html',
   styleUrl: './documentazione.component.scss',
 })
@@ -94,12 +94,31 @@ export class DocumentazioneComponent {
         this.pagina.set(pagina);
         const elemento = this.contenuto()?.nativeElement;
         if (elemento) elemento.innerHTML = html;
-        if (ancora) this.scorri(ancora);
-        else window.scrollTo?.({ top: 0 });
+        if (ancora) {
+          this.scorri(ancora);
+          // Le schermate arrivano dopo e spingono giu' il titolo: si riallinea.
+          this.dopoLeImmagini(elemento, () => {
+            if (numero === this.richiesta) this.scorri(ancora);
+          });
+        } else window.scrollTo?.({ top: 0 });
       })
       .catch(() => {
         if (numero === this.richiesta) this.errore.set('Pagina non disponibile.');
       });
+  }
+
+  /** `poi` quando tutte le immagini della pagina sono caricate (o fallite). */
+  private dopoLeImmagini(elemento: HTMLElement | undefined, poi: () => void): void {
+    const attese = Array.from(elemento?.querySelectorAll('img') ?? [])
+      .filter((img) => !img.complete)
+      .map(
+        (img) =>
+          new Promise<void>((fatto) => {
+            img.addEventListener('load', () => fatto(), { once: true });
+            img.addEventListener('error', () => fatto(), { once: true });
+          }),
+      );
+    if (attese.length) void Promise.all(attese).then(poi);
   }
 
   private scorri(ancora: string | null): void {

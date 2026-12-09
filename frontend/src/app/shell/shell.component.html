@@ -24,14 +24,22 @@
             >Registro attività</a
           >
         }
-        <a routerLink="/documentazione" routerLinkActive="active" class="nav-link"
+      </nav>
+      <div class="header-destra">
+        <!-- Sempre visibile, per ogni ruolo: guida utenti e documentazione per gli sviluppatori. -->
+        <a
+          routerLink="/documentazione"
+          routerLinkActive="active"
+          class="doc-link"
+          data-link-documentazione
+          title="Documentazione per utenti e sviluppatori"
           >Documentazione</a
         >
-      </nav>
-      <a routerLink="/profilo" class="user-link" title="Profilo utente">
-        <span class="user-name">{{ userName }}</span>
-        <span class="avatar">{{ userInitials || 'U' }}</span>
-      </a>
+        <a routerLink="/profilo" class="user-link" title="Profilo utente">
+          <span class="user-name">{{ userName }}</span>
+          <span class="avatar">{{ userInitials || 'U' }}</span>
+        </a>
+      </div>
     </div>
   </header>
 }

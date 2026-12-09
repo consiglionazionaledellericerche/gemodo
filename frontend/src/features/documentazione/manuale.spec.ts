@@ -51,6 +51,15 @@ describe('manuale', () => {
     expect(div.querySelector('a')!.getAttribute('href')).toBe('/documentazione/utenti-modelli');
   });
 
+  it('serves page images from the copied manual folder, relative to the page', () => {
+    const div = rendi('![Editor](../img/guida/06-editor.png) ![logo](https://example.org/l.png)');
+    const [locale, esterna] = [...div.querySelectorAll('img')];
+    expect(locale.getAttribute('src')).toBe('/manuale/img/guida/06-editor.png');
+    expect(locale.getAttribute('alt')).toBe('Editor');
+    expect(locale.classList).toContain('schermata-manuale');
+    expect(esterna.getAttribute('src')).toBe('https://example.org/l.png');
+  });
+
   it('turns links to files outside the manual into plain text, never a broken link', () => {
     const div = rendi('vedi [la spec](../specs/014/spec.md)', contratto);
     expect(div.querySelector('a')).toBeNull();

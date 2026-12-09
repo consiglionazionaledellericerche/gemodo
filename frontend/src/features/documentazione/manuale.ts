@@ -131,6 +131,16 @@ export function rendiPagina(
     link.setAttribute('href', `${ROTTA_MANUALE}/${destinazione}${ancora ? `#${ancora}` : ''}`);
   });
 
+  // Le schermate stanno accanto alle pagine (docs/img/...): lo script di
+  // sincronizzazione le copia sotto /manuale con lo stesso percorso.
+  radice.querySelectorAll('img[src]').forEach((immagine) => {
+    const src = immagine.getAttribute('src')!;
+    if (!/^[a-z]+:/i.test(src) && !src.startsWith('/')) {
+      immagine.setAttribute('src', `${BASE_MANUALE}/${risolvi(pagina.sorgente, src)}`);
+    }
+    immagine.classList.add('schermata-manuale');
+  });
+
   radice.querySelectorAll('table').forEach((tabella) => {
     tabella.classList.add('table', 'table-sm');
     const contenitore = doc.createElement('div');

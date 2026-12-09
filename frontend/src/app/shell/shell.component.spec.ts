@@ -41,30 +41,27 @@ describe('header applicativo (design handoff)', () => {
 
   it('shows the admin navigation without the retired Tipi documento entry', () => {
     const root = setup(['GEMODO_ADMIN']);
-    expect(voci(root)).toEqual(['Contesti', 'Impostazioni', 'Registro attività', 'Documentazione']);
+    expect(voci(root)).toEqual(['Contesti', 'Impostazioni', 'Registro attività']);
     expect(root.textContent).not.toContain('Tipi documento');
   });
 
   it('shows only what a model editor can reach', () => {
     const root = setup(['GEMODO_MODELLI_GESTORE']);
-    expect(voci(root)).toEqual(['Contesti', 'Modelli', 'Documentazione']);
+    expect(voci(root)).toEqual(['Contesti', 'Modelli']);
   });
 
   it('shows the full design navigation for users with both roles', () => {
     const root = setup(['GEMODO_ADMIN', 'GEMODO_MODELLI_GESTORE']);
-    expect(voci(root)).toEqual([
-      'Contesti',
-      'Modelli',
-      'Impostazioni',
-      'Registro attività',
-      'Documentazione',
-    ]);
+    expect(voci(root)).toEqual(['Contesti', 'Modelli', 'Impostazioni', 'Registro attività']);
   });
 
   it('shows the documentation entry to every user, even without roles', () => {
     const root = setup([]);
-    expect(voci(root)).toEqual(['Documentazione']);
-    expect(root.querySelector('nav a')?.getAttribute('href')).toBe('/documentazione');
+    expect(voci(root)).toEqual([]);
+    const link = root.querySelector('header [data-link-documentazione]')!;
+    expect(link.getAttribute('href')).toBe('/documentazione');
+    // In alto a destra, subito prima del nome e del pallino dell'utente.
+    expect(link.nextElementSibling?.getAttribute('href')).toBe('/profilo');
   });
 
   it('shows the user initials in the avatar, not a generic icon', () => {

@@ -17,21 +17,23 @@ nav:
       - Roadmap: spec-kit/roadmap.md
       - API Readiness: spec-kit/api-readiness.md
       - Decisioni E Vincoli: spec-kit/decisions-and-vincoli.md
+  - Cos'è GEMODO: cos-e-gemodo.md
   - Per Gli Utenti:
-      - Introduzione: utenti/introduzione.md
+      - Guida Illustrata Passo Passo: utenti/guida.md
+      - Accesso, Permessi E Menu: utenti/introduzione.md
       - Creare E Pubblicare Un Modello: utenti/modelli.md
       - Amministrare Integrazioni E Contesti: utenti/amministrazione.md
-  - Architettura E Integrazione:
+  - Per Gli Sviluppatori:
+      - Integrare GEMODO In Un Flusso Di Generazione: sviluppatori/flusso-generazione.md
       - Architettura E Modularita: architettura.md
       - Integrare Un Sistema Esterno: integrazione-sistema-esterno.md
       - Contratto Dati: contratto-dati.md
       - Matrice Flussi Integrazione: matrice-flussi-integrazione.md
       - Formato Documentale: formato-documentale.md
+      - Riferimento API: riferimento-api.md
   - Casi Di Integrazione:
       - GEBAN - Bandi Di Concorso: casi/geban.md
       - GEBAN - Dimensioni Nel Catalogo: presa-atto-geban-dimensioni-catalogo.md
-  - API:
-      - Riferimento API: riferimento-api.md
   - Progetto:
       - Project Map: project-map.md
       - ADR 0001 Dati Esterni E Contesti: adr/0001-ownership-dati-esterni-e-onboarding-contesti.md

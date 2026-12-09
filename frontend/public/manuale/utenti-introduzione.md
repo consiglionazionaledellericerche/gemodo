@@ -71,6 +71,10 @@ e i propri tipi di documento. Dettagli: [Caso GEBAN](../casi/geban.md).
 
 ## Dove andare adesso
 
+- Per una visione d'insieme: [Cos'è GEMODO](../cos-e-gemodo.md).
+- Per la guida illustrata passo passo (creare un modello, convertire un bando
+  PDF o Word, bando multiplo): [Guida illustrata](guida.md). La stessa guida,
+  in breve, si apre nel builder con il pulsante **? Guida**.
 - Chi scrive i modelli: [Creare e pubblicare un modello](modelli.md).
 - Chi configura il servizio: [Amministrare integrazioni e contesti](amministrazione.md).
 - Chi vuole capire come è fatto il sistema: [Architettura e modularità](../architettura.md).
