@@ -46,7 +46,7 @@ dal builder (002) -> pubblicato -> generazione reale (004) -> file scaricabile
   Questo modulo chiama il servizio di storage (005), non scrive file
   direttamente.
 - Il vecchio `POST /api/v1/documenti/genera` di 001
-  (`GenerazioneDocumentoResponse` in `geban-catalog-api.openapi.yaml`) viene
+  (`GenerazioneDocumentoResponse` in `catalogo-generazione-api.openapi.yaml`) viene
   ritirato (`x-implementation-status: withdrawn`, stesso pattern gia' usato in
   `010/configurazione-cataloghi-api.openapi.yaml`): lo stesso percorso HTTP e'
   ora implementato secondo il nuovo contratto

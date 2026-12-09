@@ -17,7 +17,10 @@ nav:
       - Roadmap: spec-kit/roadmap.md
       - API Readiness: spec-kit/api-readiness.md
       - Decisioni E Vincoli: spec-kit/decisions-and-vincoli.md
-  - Cos'è GEMODO: cos-e-gemodo.md
+  - Cos'è GEMODO:
+      - Cos'è GEMODO: cos-e-gemodo.md
+      - Linee Guida AgID, Trasparenza E Accessibilità: linee-guida-agid.md
+      - Open Data E Accesso Via Software: open-data.md
   - Per Gli Utenti:
       - Guida Illustrata Passo Passo: utenti/guida.md
       - Accesso, Permessi E Menu: utenti/introduzione.md
@@ -32,9 +35,10 @@ nav:
       - Matrice Flussi Integrazione: matrice-flussi-integrazione.md
       - Formato Documentale: formato-documentale.md
       - Riferimento API: riferimento-api.md
-  - Casi Di Integrazione:
-      - GEBAN - Bandi Di Concorso: casi/geban.md
-      - GEBAN - Dimensioni Nel Catalogo: presa-atto-geban-dimensioni-catalogo.md
+  - CNR - Bandi Di Concorso Con GEBAN (interna):
+      - Guida - I Modelli Dei Bandi: cnr/guida-bandi.md
+      - GEBAN - Dati Tecnici: cnr/geban.md
+      - GEBAN - Dimensioni Nel Catalogo: cnr/presa-atto-geban-dimensioni-catalogo.md
   - Progetto:
       - Project Map: project-map.md
       - ADR 0001 Dati Esterni E Contesti: adr/0001-ownership-dati-esterni-e-onboarding-contesti.md

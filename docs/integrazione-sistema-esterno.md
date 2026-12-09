@@ -2,8 +2,7 @@
 
 Questa pagina descrive, in modo generico, cosa deve fare un sistema esterno per
 usare GEMODO: cosa espone, come si autentica, quali rotte chiama e in che
-ordine. Vale per qualunque sistema e tipo documento. Il primo caso reale, con
-i suoi valori concreti, è [GEBAN](casi/geban.md).
+ordine. Vale per qualunque sistema e tipo documento.
 
 Riferimenti:
 
@@ -39,8 +38,7 @@ di categorizzazione, dimensioni e campi sulle foglie. Forma e regole sono in
 - l'URL deve essere raggiungibile da GEMODO e autorizzato nel suo deploy;
 - in questa versione del contratto il discovery non richiede autenticazione.
 
-Contratto OpenAPI: [`/docs/geban-discovery-endpoint`](/docs/geban-discovery-endpoint).
-Il nome è storico: il contratto è lo stesso per ogni sistema.
+Contratto OpenAPI: [`/docs/discovery`](/docs/discovery).
 
 ## 2. Registrazione in GEMODO
 
@@ -61,8 +59,7 @@ possono dichiarare lo stesso codice (`TIPO_DOCUMENTO_ALTRA_INTEGRAZIONE`).
 
 ## 3. Autenticazione
 
-Ogni chiamata porta un token Bearer emesso dal Keycloak dell'ente (al CNR, con
-ACE):
+Ogni chiamata porta un token Bearer emesso dal Keycloak dell'ente:
 
 ```http
 Authorization: Bearer <access_token>

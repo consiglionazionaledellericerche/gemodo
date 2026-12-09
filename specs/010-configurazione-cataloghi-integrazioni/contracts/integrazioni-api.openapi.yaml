@@ -6,7 +6,7 @@ info:
     Contratto T078, implementato (T081 registro/configurazione/verifica admin,
     T082 resolver builder dal registro, T083 letture manager). La matrice di
     prova avversaria (SSRF/rebinding/concorrenza, T084) resta da completare.
-    Registro inizialmente vuoto, senza seed GEBAN. Un software ha un contesto
+    Registro inizialmente vuoto, senza integrazioni predefinite. Un software ha un contesto
     JWT e un singolo endpoint che puo' restituire piu' tipi documento.
     La verifica usa la forma comune, non gli esempi amministrativi.
     Le letture amministrative dei tipi documento e dell'albero restano live;
@@ -15,7 +15,7 @@ info:
     Policy operativa e scenari in integrazioni-policy.md.
     0.6.0 (010 T103): cancellazione di un'integrazione registrata.
     0.7.0 (001 T090): profilo di accesso dell'integrazione, cioe' quali ruoli
-    ACE del suo contesto concedono quali permessi GEMODO.
+    del suo contesto concedono quali permessi GEMODO.
 servers:
   - url: /api/v1
 security:
@@ -46,7 +46,7 @@ paths:
         content:
           application/json:
             schema: {$ref: '#/components/schemas/IntegrazioneCreate'}
-            example: {codice: GEBAN, nome: GEBAN, codice_contesto: geban}
+            example: {codice: GESTIONALE_BANDI, nome: Gestionale bandi, codice_contesto: bandi}
       responses:
         '201':
           description: Creata in DEFINITO, revisione 1
@@ -120,10 +120,10 @@ paths:
       - {$ref: '#/components/parameters/IntegrazioneId'}
     get:
       operationId: getAccessiIntegrazione
-      summary: Quali ruoli ACE del contesto concedono quali permessi GEMODO
+      summary: Quali ruoli del contesto concedono quali permessi GEMODO
       description: >
-        Il token ACE porta `contexts.<contesto>.roles` con ruoli come
-        `ROLE_MANAGER#geban`; qui il ruolo si scrive senza `#contesto`, che e'
+        Il token dell'utente porta `contexts.<contesto>.roles` con ruoli come
+        `ROLE_MANAGER#bandi`; qui il ruolo si scrive senza `#contesto`, che e'
         quello dell'integrazione. Un contesto senza integrazione registrata, o
         un ruolo non elencato, non concede nulla. `permessi_disponibili` e' il
         catalogo chiuso, con cio' che ciascun permesso consente.
@@ -236,7 +236,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: './geban-discovery-endpoint.openapi.yaml#/components/schemas/StrutturaTipoDocumento'
+                $ref: './discovery-endpoint.openapi.yaml#/components/schemas/StrutturaTipoDocumento'
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
@@ -337,7 +337,7 @@ paths:
           content:
             application/json:
               schema:
-                $ref: './geban-discovery-endpoint.openapi.yaml#/components/schemas/StrutturaTipoDocumento'
+                $ref: './discovery-endpoint.openapi.yaml#/components/schemas/StrutturaTipoDocumento'
         '401': {$ref: '#/components/responses/Unauthorized'}
         '404': {$ref: '#/components/responses/NotFound'}
         '409': {$ref: '#/components/responses/Conflict'}

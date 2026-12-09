@@ -16,17 +16,19 @@ import { DomSanitizer } from '@angular/platform-browser';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { combineLatest } from 'rxjs';
 
+import { RUNTIME_CONFIG } from '../../app/runtime-config';
 import {
   BASE_MANUALE,
   ROTTA_MANUALE,
   type IndiceManuale,
   type PaginaManuale,
+  perEnte,
   rendiPagina,
 } from './manuale';
 
 /**
- * Voce "Documentazione" dell'header: guida utenti, architettura, casi di
- * integrazione, API e progetto, lette da public/manuale/ (copie di docs/ riallineate da
+ * Voce "Documentazione" dell'header: guida utenti, sviluppatori e API, piu' le
+ * sezioni interne dell'ente se configurate, lette da public/manuale/ (copie di docs/ riallineate da
  * scripts/sync-documentazione.mjs). File statici: niente token, niente backend.
  */
 // Menu e pagine hanno nomi fissi: senza ricontrollarli, dopo un deploy il
@@ -47,6 +49,9 @@ export class DocumentazioneComponent {
   private readonly sanitizer = inject(DomSanitizer);
   private readonly destroyRef = inject(DestroyRef);
   private readonly contenuto = viewChild<ElementRef<HTMLElement>>('contenuto');
+  // Le sezioni interne di un ente (GEMODO_DOCUMENTAZIONE_ENTE) si vedono solo
+  // nelle sue installazioni; le altre mostrano la documentazione generica.
+  private readonly ente = inject(RUNTIME_CONFIG, { optional: true })?.documentazioneEnte;
 
   protected readonly indice = signal<IndiceManuale | null>(null);
   protected readonly pagina = signal<PaginaManuale | null>(null);
@@ -62,7 +67,7 @@ export class DocumentazioneComponent {
           return risposta.json() as Promise<IndiceManuale>;
         })
         .then((indice) => {
-          this.indice.set(indice);
+          this.indice.set(perEnte(indice, this.ente));
           combineLatest([this.route.paramMap, this.route.fragment])
             .pipe(takeUntilDestroyed(this.destroyRef))
             .subscribe(([parametri, ancora]) => this.apri(parametri.get('pagina'), ancora));

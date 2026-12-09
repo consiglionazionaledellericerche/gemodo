@@ -6,9 +6,9 @@ Descrive la grammatica generica con cui un sistema esterno dichiara come è
 organizzato il proprio dominio e quali dati servono, come GEMODO la verifica e
 come valida i dati che riceve per generare un documento.
 
-Vale per qualunque sistema, contesto e tipo documento. I valori concreti del
-primo caso, il bando di concorso di GEBAN, sono in [Caso GEBAN](casi/geban.md);
-qui gli esempi sono volutamente generici o di più domini.
+Vale per qualunque sistema, contesto e tipo documento. Gli esempi usano un
+gestionale dei bandi di concorso (contesto `bandi`) e altri domini di fantasia:
+i codici sono illustrativi.
 
 | Versione del contratto discovery | Stato |
 |---|---|
@@ -18,8 +18,8 @@ qui gli esempi sono volutamente generici o di più domini.
 Fonti autorevoli, in ordine:
 
 1. il contratto OpenAPI dell'endpoint discovery, pubblicato su
-   `/docs/geban-discovery-endpoint`
-   (sorgente `specs/010-configurazione-cataloghi-integrazioni/contracts/geban-discovery-endpoint.openapi.yaml`);
+   `/docs/discovery`
+   (sorgente `specs/010-configurazione-cataloghi-integrazioni/contracts/discovery-endpoint.openapi.yaml`);
 2. per la 0.8.0, lo schema
    `specs/014-articolazioni-bando/contracts/discovery-0.8.0.schema.json` e gli
    esempi nella stessa cartella;
@@ -123,8 +123,8 @@ La grammatica non è legata al bando. Le regole sono tre.
   stesso formato.
 
 ```text
-Contesto "geban"
- └─ Integrazione GEBAN ── un solo URL discovery
+Contesto "bandi"
+ └─ Integrazione "Gestionale bandi" ── un solo URL discovery
      ├─ BANDO_CONCORSO            (2 livelli: tipologia, profilo; lingua e livello)
      ├─ AVVISO_MOBILITA           (1 livello, nessuna dimensione)          esempio
      └─ CONTRATTO_COLLABORAZIONE  (3 livelli; dimensione area_geografica)  esempio
@@ -139,11 +139,11 @@ Contesto "altro-ufficio"                                                   esemp
 | Integrazione → tipi documento | Uno o più, tutti nella stessa risposta |
 | Tipo documento → integrazione | Esattamente una |
 | Contesto → integrazioni | Una o più |
-| Permessi | Valgono nel contesto che li concede: chi ha ruoli solo in `geban` non vede i modelli di `altro-ufficio` |
+| Permessi | Valgono nel contesto che li concede: chi ha ruoli solo in `bandi` non vede i modelli di `altro-ufficio` |
 
-**Un solo discovery con tre tipi documento.** Oggi il discovery GEBAN dichiara
-solo `BANDO_CONCORSO`. Gli altri due tipi sono esempi di cosa potrebbe
-aggiungere nella stessa risposta, senza alcuna modifica a GEMODO:
+**Un solo discovery con tre tipi documento.** Il gestionale dei bandi può
+dichiarare solo `BANDO_CONCORSO`. Gli altri due tipi sono esempi di cosa
+potrebbe aggiungere nella stessa risposta, senza alcuna modifica a GEMODO:
 
 - `AVVISO_MOBILITA` ha un solo livello e nessuna dimensione: la foglia è
   direttamente un nodo radice;
@@ -227,7 +227,7 @@ Ogni tipo si cerca nel catalogo per conto proprio, per esempio
 
 **Un altro contesto.** Se gli stessi contratti li gestisse un altro ufficio,
 con il proprio sistema e i propri utenti, `CONTRATTO_COLLABORAZIONE` starebbe
-nel discovery di quel sistema invece che in quello di GEBAN. L'amministratore
+nel discovery di quel sistema invece che in quello del gestionale dei bandi. L'amministratore
 creerebbe un'integrazione nel contesto `altro-ufficio` e il server di identità
 assegnerebbe quel contesto ai suoi utenti. Il JSON avrebbe la stessa forma: cambia solo chi lo
 espone e chi ha i permessi.
@@ -299,8 +299,8 @@ documento. È l'unica parte del contratto che non varia.
 Il passaggio da "scartata" a "non conforme" serve perché un dato che
 l'integratore pensa di inviare non sparisca senza che nessuno se ne accorga.
 Un discovery che usa sui campi solo le chiavi della tabella resta conforme
-anche con la 0.8.0. Il discovery GEBAN di test lo è, verificato il 2026-10-07 e
-di nuovo il 2026-10-26 su tutte le 65 foglie ([Caso GEBAN](casi/geban.md)).
+anche con la 0.8.0. Il primo discovery reale collegato a GEMODO lo è,
+verificato il 2026-10-07 e di nuovo il 2026-10-26 su tutte le sue 65 foglie.
 
 ## Verifica di conformità del discovery
 
@@ -477,7 +477,7 @@ Ogni elemento ha sempre tre chiavi:
 
 I valori stanno dentro `campi`, non accanto a `codice` e `descrizione`, perché
 un sotto-campo può chiamarsi come le chiavi dell'elemento: un campo con codice
-`descrizione` esiste, per esempio, nel caso GEBAN.
+`descrizione` esiste, per esempio, nel primo discovery reale collegato.
 
 ### Validazione degli elementi
 

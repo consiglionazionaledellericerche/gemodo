@@ -32,7 +32,7 @@ KNOWN_ARTIFACTS = [
     ("research.md", "Research"),
     ("quickstart.md", "Quickstart"),
     ("keycloak-jwt.md", "Keycloak JWT"),
-    ("contracts/geban-catalog-api.openapi.yaml", "OpenAPI catalogo"),
+    ("contracts/catalogo-generazione-api.openapi.yaml", "OpenAPI catalogo"),
     ("contracts/quality-readiness-contract.yaml", "Quality contract"),
     ("contracts/mock-geban-scenarios.yaml", "Mock scenarios"),
 ]
@@ -501,7 +501,7 @@ def write_docs_home(specs: list[SpecInfo]) -> None:
         "- [Integrare un sistema esterno](integrazione-sistema-esterno.md) - da qui parte chi deve integrarsi con GEMODO",
         "- [Contratto dati](contratto-dati.md) - grammatica del discovery, piu' tipi documento e contesti, validazione dei dati",
         "- [Riferimento API](riferimento-api.md) - tutte le rotte, permessi, Swagger, codici di errore",
-        "- [Caso GEBAN](casi/geban.md) - la prima integrazione: bandi di concorso",
+        "- [GEBAN: dati tecnici](cnr/geban.md) - la prima integrazione: bandi di concorso (documentazione interna CNR)",
         "- [Matrice flussi integrazione](matrice-flussi-integrazione.md) - casi operativi per contesti, integrazioni, catalogo e generazione",
         "- [Proposta sorgente](spec-kit/source/PROPOSTA-servizio-gestione-modelli-bando.md)",
         "- [Spec Kit Index](spec-kit/index.md)",

@@ -438,13 +438,13 @@ coverage:
     scenario_id: SCENARIO-9
     contract_ref: infra/openapi/README.md
     stato: COPERTO
-    note: regola trasversale applicata gia' a 001 (geban-catalog-api.openapi.yaml)
+    note: regola trasversale applicata gia' a 001 (catalogo-generazione-api.openapi.yaml)
 
   - id: COV-035
     spec_owner: specs/001-catalogo-contratto-geban
     requirement_id: FR-040
     scenario_id: SCENARIO-9
-    contract_ref: specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml
+    contract_ref: specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml
     stato: COPERTO
 
   - id: COV-036

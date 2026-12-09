@@ -22,10 +22,21 @@ export interface SezioneManuale {
   titolo: string;
   pagine: PaginaManuale[];
   collegamenti?: CollegamentoManuale[];
+  /**
+   * Documentazione interna di un ente (per esempio `cnr`): la sezione compare
+   * solo nelle installazioni configurate per quell'ente.
+   */
+  ente?: string;
 }
 
 export interface IndiceManuale {
   sezioni: SezioneManuale[];
+}
+
+/** L'indice senza le sezioni degli altri enti: quelle generiche restano sempre. */
+export function perEnte(indice: IndiceManuale, ente: string | undefined): IndiceManuale {
+  const voluto = ente?.trim().toLowerCase() || undefined;
+  return { sezioni: indice.sezioni.filter((sezione) => !sezione.ente || sezione.ente === voluto) };
 }
 
 export const BASE_MANUALE = '/manuale';

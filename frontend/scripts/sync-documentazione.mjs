@@ -21,10 +21,10 @@ const USCITA = resolve(qui, '../public/manuale');
 // Ordine e titoli del menu. `sorgente` e' relativo a docs/; lo slug e' il nome
 // del file pubblicato e l'ultimo pezzo dell'indirizzo /documentazione/<slug>.
 const CONTRATTI = [
-  ['geban-catalog', 'Catalogo e generazione (sistemi esterni)'],
+  ['catalogo-generazione', 'Catalogo e generazione (sistemi esterni)'],
   ['generazione-documenti', 'Generazione documenti'],
   ['storage-documenti', 'Registro di una generazione'],
-  ['geban-discovery-endpoint', 'Discovery da esporre (sistema esterno)'],
+  ['discovery', 'Discovery da esporre (sistema esterno)'],
   ['builder-modelli', 'Builder: modelli e versioni'],
   ['builder-discovery', 'Builder: struttura dal discovery'],
   ['integrazioni', 'Amministrazione integrazioni'],
@@ -36,7 +36,11 @@ const SEZIONI = [
   {
     codice: 'introduzione',
     titolo: 'Introduzione',
-    pagine: [['cos-e-gemodo.md', "Cos'è GEMODO"]],
+    pagine: [
+      ['cos-e-gemodo.md', "Cos'è GEMODO"],
+      ['linee-guida-agid.md', 'Linee guida AgID, trasparenza e accessibilità'],
+      ['open-data.md', 'Open data e accesso via software'],
+    ],
   },
   {
     codice: 'utenti',
@@ -66,12 +70,17 @@ const SEZIONI = [
       ...CONTRATTI.map(([codice, titolo]) => ({ titolo: `Swagger: ${titolo}`, href: `/docs/${codice}` })),
     ],
   },
+  // Documentazione interna di un ente: nel menu solo dove GEMODO_DOCUMENTAZIONE_ENTE
+  // vale `ente` (src/features/documentazione/manuale.ts, perEnte). Le altre
+  // installazioni vedono solo le sezioni generiche qui sopra.
   {
-    codice: 'casi',
-    titolo: 'Casi di integrazione',
+    codice: 'cnr',
+    titolo: 'CNR: bandi di concorso con GEBAN',
+    ente: 'cnr',
     pagine: [
-      ['casi/geban.md', 'GEBAN: bandi di concorso'],
-      ['presa-atto-geban-dimensioni-catalogo.md', 'GEBAN: dimensioni nel catalogo'],
+      ['cnr/guida-bandi.md', 'Guida: i modelli dei bandi'],
+      ['cnr/geban.md', 'GEBAN: dati tecnici'],
+      ['cnr/presa-atto-geban-dimensioni-catalogo.md', 'GEBAN: dimensioni nel catalogo'],
     ],
   },
 ];
@@ -104,6 +113,7 @@ function attesi() {
         return { slug: slug(sorgente), titolo, sorgente };
       }),
       ...(sezione.collegamenti ? { collegamenti: sezione.collegamenti } : {}),
+      ...(sezione.ente ? { ente: sezione.ente } : {}),
     })),
   };
   file.set('indice.json', JSON.stringify(indice, null, 2) + '\n');
@@ -138,6 +148,9 @@ function ancore(md) {
 function linkRotti() {
   const pagine = SEZIONI.flatMap((sezione) => sezione.pagine.map(([sorgente]) => sorgente));
   const testi = new Map(pagine.map((sorgente) => [sorgente, readFileSync(join(DOCS, sorgente), 'utf8')]));
+  const enteDi = new Map(
+    SEZIONI.flatMap((sezione) => sezione.pagine.map(([sorgente]) => [sorgente, sezione.ente])),
+  );
   const rotti = [];
   for (const [sorgente, md] of testi) {
     const senzaCodice = md.replace(/^```[\s\S]*?^```/gm, '').replace(/`[^`\n]*`/g, '');
@@ -146,6 +159,12 @@ function linkRotti() {
       const [percorso, ancora] = href.split('#');
       const destinazione = percorso ? join(dirname(sorgente), percorso).replaceAll('\\', '/') : sorgente;
       if (!testi.has(destinazione)) continue; // fuori dal manuale: diventa testo
+      // Le pagine di un ente mancano nelle altre installazioni: una pagina
+      // generica che le richiama avrebbe un link verso il nulla.
+      if (enteDi.get(destinazione) && enteDi.get(destinazione) !== enteDi.get(sorgente)) {
+        rotti.push(`${sorgente}: ${href} (pagina interna di un ente, da una pagina generica)`);
+        continue;
+      }
       if (ancora && !ancore(testi.get(destinazione)).has(ancora)) rotti.push(`${sorgente}: ${href}`);
     }
   }

@@ -1,6 +1,6 @@
 # Introduzione a GEMODO
 
-GEMODO è il servizio del CNR che gestisce i **modelli di documento** e li usa
+GEMODO è il servizio che gestisce i **modelli di documento** e li usa
 per **generare documenti PDF** a partire dai dati inviati da un altro sistema.
 Non è legato a un tipo di documento: bandi, avvisi, contratti o altro, purché un
 sistema ne descriva la struttura.
@@ -17,8 +17,8 @@ In breve:
 ## Accesso
 
 Si entra con le credenziali dell'ente. Quello che si vede dipende dai permessi
-assegnati nel proprio **contesto**: per esempio `geban` per i bandi gestiti con
-GEBAN. Un permesso vale solo nel contesto in cui è assegnato.
+assegnati nel proprio **contesto**: per esempio `bandi` per i bandi di concorso
+gestiti da un gestionale. Un permesso vale solo nel contesto in cui è assegnato.
 
 | Permesso | Cosa consente |
 |---|---|
@@ -45,7 +45,7 @@ Le voci che non riguardano il proprio ruolo non compaiono.
 ## Parole che ricorrono
 
 - **Contesto**: l'ambito applicativo a cui appartengono integrazioni e modelli,
-  per esempio `geban`.
+  per esempio `bandi`.
 - **Integrazione**: il collegamento con un sistema esterno. GEMODO ne legge la
   struttura dal vivo a ogni operazione.
 - **Tipo documento**: per esempio `BANDO_CONCORSO`.
@@ -60,14 +60,14 @@ Le voci che non riguardano il proprio ruolo non compaiono.
 - **Versione**: ogni modello ha versioni che passano da bozza a pubblicata. Si
   generano documenti solo da versioni pubblicate.
 
-## Il primo caso: i bandi di GEBAN
+## L'esempio di questa guida: i bandi di concorso
 
-Oggi GEMODO è collegato a **GEBAN** per i **bandi di concorso**: contesto
-`geban`, tipo documento `BANDO_CONCORSO`, categorizzazione per tipologia (per
-esempio "Tempo Determinato") e profilo (per esempio "Ricercatore"), con lingua e
-livello come dimensioni. Gli esempi di questa guida usano spesso questi valori.
-Un altro ufficio o sistema si aggiunge allo stesso modo, con il proprio contesto
-e i propri tipi di documento. Dettagli: [Caso GEBAN](../casi/geban.md).
+Gli esempi di questa guida usano un gestionale dei **bandi di concorso**:
+contesto `bandi`, tipo documento `BANDO_CONCORSO`, categorizzazione per
+tipologia (per esempio "Tempo Determinato") e profilo (per esempio
+"Ricercatore"), con lingua e livello come dimensioni. Un altro ufficio o sistema
+si aggiunge allo stesso modo, con il proprio contesto e i propri tipi di
+documento.
 
 ## Dove andare adesso
 

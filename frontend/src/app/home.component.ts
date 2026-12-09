@@ -48,7 +48,7 @@ const ETICHETTE_STATO: Record<string, string> = {
             <a routerLink="/configurazione" class="home-action featured">
               <span>01</span>
               <strong>Integrazione servizi</strong>
-              <small>Apri GEBAN, verifica endpoint e struttura API.</small>
+              <small>Collega un sistema gestionale, verifica endpoint e struttura API.</small>
             </a>
             <a routerLink="/configurazione/contesti/nuovo" class="home-action">
               <span>02</span>

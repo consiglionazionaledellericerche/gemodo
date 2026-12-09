@@ -3,7 +3,7 @@ info:
   title: GEMODO - Catalogo, modello multiplo (delta 014)
   version: 0.1.0-delta
   description: |
-    Delta da fondere in specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml
+    Delta da fondere in specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml
     prima dell'implementazione (Principio II). Riporta solo cio' che cambia.
     Senza il parametro `multiplo` la ricerca restituisce gli stessi modelli di
     prima della 014 (SC-007).

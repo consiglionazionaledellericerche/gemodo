@@ -25,12 +25,12 @@ abbiano un solo punto da cui partire.
 |---|---|---|---|
 | [`configurazione-cataloghi-api.openapi.yaml`](../../specs/010-configurazione-cataloghi-integrazioni/contracts/configurazione-cataloghi-api.openapi.yaml) | `010` | Amministrazione integrazioni | US1/US2 e lettura dashboard implementate; connessione/verifica US3 pianificate; `/docs/configurazione-cataloghi`, `/redoc/configurazione-cataloghi` |
 | [`builder-discovery-api.openapi.yaml`](../../specs/010-configurazione-cataloghi-integrazioni/contracts/builder-discovery-api.openapi.yaml) | `010` FR-016 | Builder, discovery ricorsiva, creazione modello/versione | Implementato; `/docs/builder-discovery`, `/redoc/builder-discovery` |
-| [`geban-catalog-api.openapi.yaml`](../../specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml) | `001-catalogo-contratto-geban` | GEBAN (catalogo, campi, validazione) | Implementato; `POST /documenti/genera` ritirato (0.6.0, 2026-09-17) a favore di `004` |
+| [`catalogo-generazione-api.openapi.yaml`](../../specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml) | `001-catalogo-contratto-geban` | Sistemi gestionali (catalogo, campi, validazione); pubblicato come `catalogo-generazione` | Implementato; `POST /documenti/genera` ritirato (0.6.0, 2026-09-17) a favore di `004` |
 | [`integrazioni-api.openapi.yaml`](../../specs/010-configurazione-cataloghi-integrazioni/contracts/integrazioni-api.openapi.yaml) | `010` | Registro software, verifica, letture manager | Implementato (T081-T083); `/docs/integrazioni`, `/redoc/integrazioni`; T084 (prove avversarie) aperto |
 | [`generazione-documenti-api.openapi.yaml`](../../specs/004-generazione-documenti-pdf/contracts/generazione-documenti-api.openapi.yaml) | `004-generazione-documenti-pdf` | GEBAN | Implementato con aggiornamenti 013: PDF reale, stessa chiave ripetibile, riferimento nuovo per ogni chiamata; `/docs/generazione-documenti`, `/redoc/generazione-documenti` |
 | [`storage-documenti-api.openapi.yaml`](../../specs/005-storage-idempotenza-consultazione/contracts/storage-documenti-api.openapi.yaml) | `005-storage-idempotenza-consultazione` | ADMIN | Implementato con aggiornamenti 013: sola lettura della riga per riferimento, nessun download; `/docs/storage-documenti`, `/redoc/storage-documenti` |
 | [`registro-attivita-admin.openapi.yaml`](../../specs/013-generazione-registro-verifica/contracts/registro-attivita-admin.openapi.yaml) | `013-generazione-registro-verifica` | ADMIN | Implementato per registro attivita' e CSV; verifica PDF/dati rinviata a spec futura; `/docs/registro-attivita-admin`, `/redoc/registro-attivita-admin` |
-| [`geban-discovery-endpoint.openapi.yaml`](../../specs/010-configurazione-cataloghi-integrazioni/contracts/geban-discovery-endpoint.openapi.yaml) | `010-configurazione-cataloghi-integrazioni` | **Non un'API GEMODO** — contratto che il sistema esterno GEBAN deve implementare (endpoint di discovery per `BANDO_CONCORSO`) | Consegnato al team GEBAN come riferimento (2026-09-15); combinazioni tipologia-profilo e meccanismo esatto del campo `livello` ancora da confermare con loro |
+| [`discovery-endpoint.openapi.yaml`](../../specs/010-configurazione-cataloghi-integrazioni/contracts/discovery-endpoint.openapi.yaml) | `010-configurazione-cataloghi-integrazioni` | **Non un'API GEMODO** — contratto che ogni sistema gestionale implementa (endpoint di discovery); pubblicato come `discovery` | Attivo, versione 0.8.0 |
 | [`builder-modelli-api.openapi.yaml`](../../specs/002-builder-modelli/contracts/builder-modelli-api.openapi.yaml) | `002-builder-modelli` | ADMIN/BUILDER - struttura disponibile, creazione modello/versione, transizioni BOZZA→IN_REVISIONE→APPROVATO→PUBBLICATO | Implementato (007 T006, 2026-09-18); sostituisce la 0.2.0 (CRUD tipi/categorie mai implementato cosi'); `/docs/builder-modelli`, `/redoc/builder-modelli`; nessuna route di archiviazione/sospensione/bozza-derivata |
 
 FR-016: categorie/tipologie esterne non sono piu' API interne del builder;
@@ -79,7 +79,7 @@ reale (non solo scritti a mano):
   (schema `ValidazioneResponse`), coerente coi codici in `errors.md`.
 
 Entrambi sono stati validati con `jsonschema` contro i componenti dello schema
-`specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml` prima di
+`specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml` prima di
 essere committati. Nessun esempio contiene token, secret, password, dati personali
 reali o URL ambientali sensibili (FR-045).
 

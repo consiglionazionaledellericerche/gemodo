@@ -2,8 +2,10 @@
 
 **Fase 0 di** `specs/022-documenti-accessibili-formati-aperti/` | **Data**: 2026-12-09
 
-> **Stato: da analizzare e studiare.** È una ricognizione delle fonti, non una
-> spec approvata: nessuna decisione presa, nessun lavoro pianificato. Le domande
+> **Stato: in sviluppo, fase di analisi (dal 2026-12-09).** È una ricognizione
+> delle fonti, non ancora una spec approvata: nessuna decisione presa. La
+> documentazione pubblica la presenta come lavoro in corso
+> (`docs/linee-guida-agid.md`). Le domande
 > aperte e le fonti non ancora lette sono elencate in fondo.
 
 Domanda: che cosa deve produrre GEMODO perché i documenti che genera (bandi,

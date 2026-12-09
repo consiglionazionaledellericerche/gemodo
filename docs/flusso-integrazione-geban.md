@@ -18,7 +18,7 @@ spec `001`, `002`, `010` e implementato al 2026-09-16.
 
 | Fase | Stato | Dove vive |
 |---|---|---|
-| 1. Definire struttura (tipologie/profili/campi) e generare il contratto per l'integratore | **Solo specificato** (`010`); fatto a mano una volta per GEBAN | `specs/010-configurazione-cataloghi-integrazioni/spec.md`, `docs/adr/0001-esempio-discovery-geban.json`, `specs/010.../contracts/geban-discovery-endpoint.openapi.yaml` |
+| 1. Definire struttura (tipologie/profili/campi) e generare il contratto per l'integratore | **Solo specificato** (`010`); fatto a mano una volta per GEBAN | `specs/010-configurazione-cataloghi-integrazioni/spec.md`, `docs/adr/0001-esempio-discovery-geban.json`, `specs/010.../contracts/discovery-endpoint.openapi.yaml` |
 | 2. Registrare l'endpoint esterno e attivare l'integrazione | **Solo specificato** (`010`), non costruito | `specs/010-configurazione-cataloghi-integrazioni/data-model.md` (entita' `EndpointIntegrazione`) |
 | 3. Creare un modello e salvarlo nel DB | **Reale, testato su Postgres** | `backend/app/builder/`, `backend/app/discovery/` |
 | 4. Pubblicare il modello | **Reale, testato su Postgres** | `backend/app/builder/service.py` |
@@ -67,7 +67,7 @@ inventati):
 3. Il risultato e' pubblicato come contratto OpenAPI vero (non solo un file
    JSON), visibile su Swagger/ReDoc:
    `GET /docs/geban-discovery-endpoint`, `GET /redoc/geban-discovery-endpoint`
-   (sorgente: `specs/010-configurazione-cataloghi-integrazioni/contracts/geban-discovery-endpoint.openapi.yaml`).
+   (sorgente: `specs/010-configurazione-cataloghi-integrazioni/contracts/discovery-endpoint.openapi.yaml`).
    Il file descrive esplicitamente che **non e' un'API GEMODO**: e' il
    contratto che GEBAN deve implementare dal proprio lato.
 

@@ -13,7 +13,7 @@ from app.main import app
 REPO_ROOT = Path(__file__).resolve().parents[3]
 GENERAZIONE = REPO_ROOT / "specs/004-generazione-documenti-pdf/contracts/generazione-documenti-api.openapi.yaml"
 STORAGE = REPO_ROOT / "specs/005-storage-idempotenza-consultazione/contracts/storage-documenti-api.openapi.yaml"
-CATALOGO = REPO_ROOT / "specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml"
+CATALOGO = REPO_ROOT / "specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml"
 REGISTRO_ATTIVITA = REPO_ROOT / "specs/013-generazione-registro-verifica/contracts/registro-attivita-admin.openapi.yaml"
 
 

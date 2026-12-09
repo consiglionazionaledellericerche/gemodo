@@ -17,7 +17,7 @@ stessa forma di un campo, senza `campi` e con `tipo` limitato a `string`,
 `mode="before"` toglie prima le chiavi che iniziano con `_`. Vincoli:
 `campi` solo su `tipo: "array"`, non vuoto, codici unici.
 `VERSIONE_CONTRATTO_DISCOVERY` passa a `"0.8.0"`, insieme a `info.version` del
-contratto `specs/010-.../contracts/geban-discovery-endpoint.openapi.yaml`.
+contratto `specs/010-.../contracts/discovery-endpoint.openapi.yaml`.
 
 **Rationale**: oggi `CampoDiscovery` non dichiara `extra`, quindi Pydantic usa
 `ignore` e una chiave sconosciuta sparisce senza segnale (verificato: il

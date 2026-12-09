@@ -62,7 +62,7 @@ reale della `001` (FR-042). Solo dati demo, nessun segreto o dato reale.
 - [Integrare un sistema esterno](integrazione-sistema-esterno.md)
 - [Indice interattivo dei contratti](/docs) (backend in esecuzione)
 - [API readiness generata](spec-kit/api-readiness.md)
-- [Catalogo OpenAPI 001](spec-kit/specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml)
+- [Catalogo OpenAPI 001](spec-kit/specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml)
 - [Project map](project-map.md)
 
 I seguenti percorsi vivono fuori dalla cartella `docs/` pubblicata dal sito (fanno

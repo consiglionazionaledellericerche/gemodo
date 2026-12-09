@@ -4,7 +4,7 @@
 """Contract test for the 007 T006 rewrite of builder-modelli-api.openapi.yaml.
 
 Same pattern as tests/configurazione/test_integration_contract.py: structural
-validity (including the external $ref into geban-discovery-endpoint.openapi.yaml)
+validity (including the external $ref into discovery-endpoint.openapi.yaml)
 plus success/error examples that actually match their own schemas - the old 0.2.0
 contract had neither (see the commit message for what was wrong with it).
 """

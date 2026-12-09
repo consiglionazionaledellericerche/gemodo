@@ -13,8 +13,9 @@ from __future__ import annotations
 import pytest
 from fastapi.testclient import TestClient
 
+from app.core.settings import get_settings
 from app.main import app
-from app.quality.openapi_docs import PUBLISHED_CONTRACTS
+from app.quality.openapi_docs import CONTRATTI_RINOMINATI, EMITTENTE_SEGNAPOSTO, PUBLISHED_CONTRACTS
 
 pytestmark = pytest.mark.contract
 
@@ -37,10 +38,13 @@ def test_index_lists_every_published_contract(client):
         assert f"/openapi/{spec_id}.yaml" in corpo
 
 
-def test_index_points_to_the_geban_integration_guide(client):
+def test_index_describes_the_flow_of_a_generic_management_system(client):
     corpo = client.get("/docs").text
-    assert "geban" in corpo.lower()
-    # Gli endpoint che GEMODO espone a GEBAN. Dalla 013 il PDF si riceve solo da
+    # L'indice e' letto da chi integra un gestionale qualsiasi: nessun nome di
+    # una singola integrazione.
+    assert "geban" not in corpo.lower()
+    assert "/docs/catalogo-generazione" in corpo and "/docs/discovery" in corpo
+    # Gli endpoint che GEMODO espone a un gestionale. Dalla 013 il PDF si riceve solo da
     # `genera`: la consultazione per riferimento e' degli amministratori.
     for rotta in (
         "/api/v1/catalogo/modelli",
@@ -54,3 +58,24 @@ def test_index_points_to_the_geban_integration_guide(client):
 def test_runtime_explorer_is_still_reachable(client):
     """Lo Swagger dell'app viva resta disponibile, spostato sotto /docs/runtime."""
     assert client.get("/docs/runtime").status_code == 200
+
+
+@pytest.mark.parametrize("vecchio, nuovo", [(v, n) for v, n in CONTRATTI_RINOMINATI.items() if not v.endswith(".openapi")])
+def test_old_contract_addresses_redirect_to_the_new_names(client, vecchio, nuovo):
+    for modello in ("/docs/{}", "/redoc/{}", "/openapi/{}.yaml"):
+        risposta = client.get(modello.format(vecchio), follow_redirects=False)
+        assert risposta.status_code == 301
+        assert risposta.headers["location"] == modello.format(nuovo)
+    assert client.get(f"/docs/{vecchio}").status_code == 200
+
+
+def test_published_contracts_carry_the_configured_issuer_not_the_placeholder(client):
+    emittente = get_settings().keycloak_issuer_url.rstrip("/")
+    for spec_id, percorso in PUBLISHED_CONTRACTS.items():
+        # Nel repository nessun indirizzo di una singola installazione...
+        assert "si.cnr.it" not in percorso.read_text(encoding="utf-8"), spec_id
+        # ...e a chi li legge arriva l'emittente configurato.
+        testo = client.get(f"/openapi/{spec_id}.yaml").text
+        assert EMITTENTE_SEGNAPOSTO not in testo
+        if "authorizationUrl" in testo:
+            assert f"{emittente}/protocol/openid-connect/auth" in testo, spec_id

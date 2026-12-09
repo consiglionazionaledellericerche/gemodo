@@ -8,6 +8,7 @@ import yaml
 from fastapi.testclient import TestClient
 
 from app.main import app
+from app.quality.openapi_docs import contratto_servito
 
 
 def test_builder_docs_share_versioned_contract_and_resolve_external_ref():
@@ -15,7 +16,7 @@ def test_builder_docs_share_versioned_contract_and_resolve_external_ref():
     with TestClient(app) as client:
         source = client.get("/openapi/builder-discovery.yaml")
         assert source.status_code == 200
-        assert source.text == path.read_text()
+        assert source.text == contratto_servito(path)
         contract = yaml.safe_load(source.text)
         for page in ["/docs/builder-discovery", "/redoc/builder-discovery"]:
             response = client.get(page)

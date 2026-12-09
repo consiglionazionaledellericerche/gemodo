@@ -61,7 +61,7 @@
       />
       <div class="form-text">
         Deve coincidere esattamente con il valore emesso dagli sviluppatori nel token di
-        autenticazione, per esempio <code>geban</code>.
+        autenticazione, per esempio <code>bandi</code>.
       </div>
       @if (form.controls.codiceContesto.invalid && form.controls.codiceContesto.touched) {
         <div class="text-danger small">Il nome nel token e' obbligatorio (max 64 caratteri).</div>
@@ -71,7 +71,7 @@
     <div class="mt-3">
       <label for="descrizione" class="form-label">Descrizione</label>
       <textarea id="descrizione" class="form-control" rows="2" readonly>
-Bandi e avvisi di concorso pubblico: tipologie, profili, livelli e campi forniti dal servizio GEBAN.</textarea>
+Bandi e avvisi di concorso pubblico: tipologie, profili, livelli e campi forniti dal sistema gestionale.</textarea>
     </div>
 
     <div class="row g-3 mt-1">
@@ -81,7 +81,7 @@ Bandi e avvisi di concorso pubblico: tipologie, profili, livelli e campi forniti
           id="referente"
           type="text"
           class="form-control"
-          value="dev-geban@cnr.esempio.it"
+          value="referente@ente.example.org"
           readonly
         />
       </div>

@@ -33,7 +33,7 @@ Applicazione web: `backend/app/`, `frontend/src/`, come da
 ## Phase 1: Setup (contratti prima del codice, Principio II)
 
 - [x] T001 [P] Fondere [contracts/catalogo-multiplo.openapi.yaml](./contracts/catalogo-multiplo.openapi.yaml)
-      in `specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml`
+      in `specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml`
       (parametro `multiplo`, campo `multiplo`, `CampoRichiesto.campi`, esempio multiplo)
       *Fatto 2026-10-26: contratto 0.10.0, marcato "in sviluppo" nella descrizione.*
 - [x] T002 [P] Fondere [contracts/builder-multiplo.openapi.yaml](./contracts/builder-multiplo.openapi.yaml)
@@ -44,7 +44,7 @@ Applicazione web: `backend/app/`, `frontend/src/`, come da
       `test_builder_modelli_contract.py` ammette solo rotte che il router ha
       gia', quindi entra nel contratto con T024. Tipi del frontend rigenerati.*
 - [x] T003 [P] Portare `info.version` a 0.8.0 in
-      `specs/010-configurazione-cataloghi-integrazioni/contracts/geban-discovery-endpoint.openapi.yaml`,
+      `specs/010-configurazione-cataloghi-integrazioni/contracts/discovery-endpoint.openapi.yaml`,
       con `campi` sul campo, `SottoCampo` e la regola delle chiavi `_` (allineato a
       [contracts/discovery-0.8.0.schema.json](./contracts/discovery-0.8.0.schema.json))
       *Fatto 2026-10-26: esempio con `articolazioni`, valido per lo schema

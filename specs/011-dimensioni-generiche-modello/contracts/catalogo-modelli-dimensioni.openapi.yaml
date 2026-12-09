@@ -148,7 +148,7 @@ components:
             Invariato come struttura. Cambia il significato: dopo la riscrittura
             di FR-013 un'edizione puo' essere derivata su una dimensione diversa
             dalla lingua, dove la policy la rende obbligatoria. Di conseguenza
-            EdizioneDerivataCatalogo (in 001/contracts/geban-catalog-api.openapi.yaml)
+            EdizioneDerivataCatalogo (in 001/contracts/catalogo-generazione-api.openapi.yaml)
             riceve lo stesso trattamento di questo schema: lingua nullable piu'
             dimensioni. Vedi T043.
           items:

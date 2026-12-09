@@ -6,7 +6,7 @@ restano non pianificati (nessun task qui li implementa).
 - [x] T001 Contratto `contracts/generazione-documenti-api.openapi.yaml`:
       `POST /api/v1/documenti/genera` reale (stato `COMPLETATO`/`FALLITO`/
       `DATI_NON_VALIDI`, riferimento documentale, nome file, hash). Ritirata
-      la versione storica in `001/contracts/geban-catalog-api.openapi.yaml`
+      la versione storica in `001/contracts/catalogo-generazione-api.openapi.yaml`
       (`deprecated: true`, `x-implementation-status: withdrawn`, versione
       0.6.0, stesso pattern di `010/configurazione-cataloghi-api.openapi.yaml`).
 - [x] T002 [P] `backend/app/generazione/renderer.py`: funzione pura

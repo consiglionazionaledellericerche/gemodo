@@ -4,7 +4,7 @@ Aggiornata il 2026-10-06 dopo verifica del codice e dei test di integrazione.
 
 Questa pagina descrive i casi operativi principali quando GEMODO lavora con
 integrazioni, contesti, tipi documento, categorie/tipologie e generazione
-GEBAN. La regola guida e': GEMODO non copia il catalogo esterno come sorgente
+richiesta da un sistema gestionale. La regola guida e': GEMODO non copia il catalogo esterno come sorgente
 di verita', ma persiste modelli, versioni, campi, sezioni, policy e registri
 che produce.
 
@@ -38,8 +38,8 @@ che produce.
 | Ricerca esplicita su tipo documento fuori perimetro | La ricerca e' un filtro esplicito, quindi il rifiuto e' visibile | 403 |
 | Token con piu' contesti | I permessi non si sommano fra contesti: ogni risorsa verifica il proprio | Regolare |
 | Ruoli diretti senza `contexts.<contesto>.roles` | Con isolamento acceso non autorizzano catalogo/generazione | 404/403 secondo rotta |
-| Stessa chiave GEBAN rigenerata con dati diversi | Ogni chiamata produce un PDF nuovo e una riga di registro nuova | Regolare |
-| Stessa chiave GEBAN ripetuta con stessi dati | Non c'e' piu' conflitto idempotente; si registra una nuova chiamata | Regolare |
+| Stessa chiave del gestionale rigenerata con dati diversi | Ogni chiamata produce un PDF nuovo e una riga di registro nuova | Regolare |
+| Stessa chiave del gestionale ripetuta con stessi dati | Non c'e' piu' conflitto idempotente; si registra una nuova chiamata | Regolare |
 | Registro generazioni non scrivibile | Il PDF non viene consegnato | 503 `REGISTRO_GENERAZIONI_NON_DISPONIBILE` |
 | Lettura registro generazioni per riferimento | Solo amministratori GEMODO | 200 admin, 403 non admin |
 | Download PDF dopo generazione | Non esiste piu': GEMODO non conserva il file | 404 |

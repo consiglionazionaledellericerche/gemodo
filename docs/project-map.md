@@ -55,7 +55,7 @@ precedenza. `POST /documenti/genera` non e' piu' simulato: produce un PDF di
 test reale (`backend/app/generazione/`, `fpdf2`) e lo persiste con
 riferimento/stato/download/idempotenza reali (`backend/app/storage/`,
 filesystem locale, migration `0014`). `POST /documenti/genera` storico di
-`001` ritirato (`geban-catalog-api.openapi.yaml` 0.6.0). Dimostrato end-to-end
+`001` ritirato (`catalogo-generazione-api.openapi.yaml` 0.6.0). Dimostrato end-to-end
 in `test_flusso_completo_creazione_pubblicazione_e_generazione_documento`:
 integrazione connessa (010) -> modello dalla foglia live (002) -> pubblicato
 -> generazione reale (004) -> download reale (005). **Non chiuso**:

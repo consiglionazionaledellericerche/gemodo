@@ -156,7 +156,7 @@ def test_il_profilo_di_accesso_geban_e_quello_della_migrazione():
     )
     modulo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modulo)
-    righe = re.findall(r"^\| `(ROLE_\w+)` \| (.+) \|$", _testo("casi/geban.md"), flags=re.M)
+    righe = re.findall(r"^\| `(ROLE_\w+)` \| (.+) \|$", _testo("cnr/geban.md"), flags=re.M)
     documentato = {ruolo: set(re.findall(r"`(\w+)`", permessi)) for ruolo, permessi in righe}
     assert documentato == {ruolo: set(permessi) for ruolo, permessi in modulo._GEBAN_RUOLI.items()}
-    assert all(f"`{client}`" in _testo("casi/geban.md") for client in modulo._GEBAN_CLIENT)
+    assert all(f"`{client}`" in _testo("cnr/geban.md") for client in modulo._GEBAN_CLIENT)

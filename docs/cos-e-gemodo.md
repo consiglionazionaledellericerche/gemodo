@@ -9,14 +9,16 @@ Stato descritto: 9 dicembre 2026.
 
 ## In breve
 
-GEMODO è il servizio del CNR che gestisce i **modelli di documento** e li usa
-per **generare documenti** a partire dai dati di un altro sistema.
+GEMODO è un servizio che gestisce i **modelli di documento** e li usa per
+**generare documenti** a partire dai dati di un altro sistema. È sviluppato dal
+Consiglio Nazionale delle Ricerche e rilasciato come software libero per il
+riuso nella pubblica amministrazione.
 
 Chi scrive il modello lavora una volta sola sul testo: articoli, premesse,
 impaginazione, intestazione. Nei punti in cui il testo cambia da un documento
 all'altro inserisce dei **segnaposto**, per esempio il codice del bando o il
 numero dei posti. Il modello viene revisionato, approvato e pubblicato. Da quel
-momento il sistema gestionale (per esempio GEBAN per i bandi di concorso) invia
+momento il sistema gestionale (per esempio il gestionale dei bandi di concorso) invia
 i dati e riceve il documento finito, senza intervento manuale.
 
 | Senza GEMODO | Con GEMODO |
@@ -36,14 +38,14 @@ dichiarandolo nel discovery del sistema che lo produce, senza sviluppare nulla
 in GEMODO. Un altro ufficio con un altro gestionale si collega allo stesso
 modo, con il proprio **contesto** e i propri permessi.
 
-Il primo caso in uso è GEBAN, con i bandi di concorso, anche multipli (un bando
+Il primo caso in uso riguarda i bandi di concorso, anche multipli (un bando
 con più sottobandi). Dettagli in [Architettura e modularità](architettura.md).
 
 ## Un flusso automatico di pubblicazione
 
 ```text
   Sistema gestionale                     GEMODO                          Chi pubblica
-  (es. GEBAN)
+  (es. bandi di concorso)
   ──────────────────          ───────────────────────────          ─────────────────────
   1. descrive i suoi   ─────> legge tipi, categorie e campi
      documenti                 (discovery, dal vivo)
@@ -62,7 +64,7 @@ con più sottobandi). Dettagli in [Architettura e modularità](architettura.md).
 
 GEMODO è il passo di **composizione**: riceve dati, restituisce un documento.
 Pubblicazione, protocollo e conservazione restano ai sistemi che già li fanno,
-che possono così automatizzare l'intera catena: un bando approvato in GEBAN
+che possono così automatizzare l'intera catena: un bando approvato nel gestionale
 diventa un PDF pronto da pubblicare senza passaggi manuali.
 
 ## Conformità del documento
@@ -90,42 +92,13 @@ Il documento generato è conforme per costruzione, non per controllo a valle.
 - **Storico del modello**: chi ha creato, modificato, approvato, pubblicato e
   quando, con il canale (interfaccia o API).
 
-## Linee guida AgID, trasparenza e accessibilità
+## Regole della PA e dati aperti
 
-GEMODO è progettato per inserirsi nel quadro delle pubbliche amministrazioni.
-I punti che seguono descrivono come il servizio **supporta** ciascun ambito;
-la conformità dell'intero procedimento resta in capo all'ente e ai sistemi che
-pubblicano e conservano.
-
-| Ambito | Riferimento | Che cosa fa GEMODO |
-|---|---|---|
-| Documento informatico | Linee guida AgID sulla formazione, gestione e conservazione dei documenti informatici | Produce un documento con contenuto immodificabile, generato da modello approvato, con riferimento univoco nei metadati e registro della generazione. Consegna il documento al sistema che lo protocolla e lo conserva. |
-| Trasparenza | D.Lgs. 33/2013 (Amministrazione trasparente) | I documenti nascono già completi e uniformi; il gestionale può pubblicarli in automatico nella sezione dedicata, senza ricopiature. |
-| Riuso del software | Linee guida AgID su acquisizione e riuso del software per la PA | Codice, contratti API e documentazione sono pensati per essere riusati da altre amministrazioni ([readiness](open-source-pa-readiness.md); licenza da confermare). |
-| Interfaccia | Linee guida di design dei servizi digitali della PA | L'interfaccia usa Bootstrap Italia, il kit di Designers Italia. |
-| Identità e permessi | Autenticazione centralizzata dell'ente | Accesso con le credenziali dell'ente tramite Keycloak (al CNR, ACE); permessi per contesto, revocabili subito. |
-
-## Open data e accesso via software
-
-Tutto ciò che GEMODO gestisce è leggibile da un programma, in formati aperti e
-documentati, senza passare dall'interfaccia.
-
-| Che cosa | Formato | Stato |
-|---|---|---|
-| Documento generato | PDF, con riferimento documentale nei metadati | Disponibile |
-| Elenco dei modelli pubblicati (catalogo) | JSON, via API | Disponibile |
-| Dati richiesti da un modello | JSON con JSON Schema, via API | Disponibile |
-| Struttura e testo del modello | JSON nel formato aperto `GEMODO_DOCUMENT_V1`, via API | Disponibile |
-| Struttura dei documenti del gestionale | JSON (discovery), via API | Disponibile |
-| Registro attività | JSON e CSV, via API (amministratori) | Disponibile |
-| Descrizione delle API | OpenAPI 3, con Swagger e ReDoc | Disponibile |
-| Altri formati del documento generato (per esempio HTML, ODT o DOCX, PDF/A, JSON del documento compilato) | — | **Non ancora disponibili** |
-
-Poiché il modello è conservato in un formato strutturato e non come file di
-impaginazione, aggiungere un formato di uscita significa aggiungere un modo di
-**disegnare** gli stessi blocchi, non rifare i modelli. La voce *Esporta
-.docx* è già nel menu dell'editor ma è disattivata finché il servizio non la
-offre.
+- [Linee guida AgID, trasparenza e accessibilità](linee-guida-agid.md): come
+  GEMODO sostiene documento informatico, trasparenza, riuso, design e
+  accessibilità, e cosa manca.
+- [Open data e accesso via software](open-data.md): cosa si legge da un
+  programma e in quali formati.
 
 ## Architettura in una figura
 
@@ -142,7 +115,7 @@ offre.
   possiede: non ne tiene una copia propria.
 - GEMODO **non conserva** i documenti generati: li restituisce a chi li ha
   chiesti e ne tiene la traccia.
-- I permessi valgono **per contesto**: chi lavora sui bandi di GEBAN non vede
+- I permessi valgono **per contesto**: chi lavora sui modelli dei bandi non vede
   i modelli di un altro ufficio.
 
 Per i dettagli: [Architettura e modularità](architettura.md).

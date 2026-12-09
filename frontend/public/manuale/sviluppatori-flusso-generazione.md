@@ -47,7 +47,7 @@ possono chiamare le API. Per l'intero flusso il client del sistema deve avere,
 nel contesto, sia `DOCUMENTI_VIEWER` (catalogo) sia `DOCUMENTI_GENERATORE`
 (validazione e generazione).
 
-Ogni chiamata porta un token emesso dall'autenticazione CNR:
+Ogni chiamata porta un token emesso dal server di identità dell'ente (Keycloak):
 
 ```http
 Authorization: Bearer <access_token>
@@ -81,7 +81,7 @@ Lo stesso corpo vale per `valida` e `genera`:
 
 ```json
 {
-  "sistema_richiedente": "GEBAN",
+  "sistema_richiedente": "GESTIONALE_BANDI",
   "external_context_id": "367.501",
   "modello_versione_id": 12,
   "data_riferimento": "2026-12-09",

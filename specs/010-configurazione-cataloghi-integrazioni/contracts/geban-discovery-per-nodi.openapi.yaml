@@ -217,7 +217,7 @@ components:
             campi:
               type: array
               items:
-                $ref: './geban-discovery-endpoint.openapi.yaml#/components/schemas/CampoContrattoDati'
+                $ref: './discovery-endpoint.openapi.yaml#/components/schemas/CampoContrattoDati'
     Errore:
       type: object
       required: [codice, messaggio]

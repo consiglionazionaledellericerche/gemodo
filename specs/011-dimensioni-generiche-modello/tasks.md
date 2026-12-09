@@ -115,7 +115,7 @@ scrivere il valore non c'e' nulla da far rispettare ne' da distinguere.
   `NodoDiscovery.verifica_struttura`: rimuovere «La foglia deve dichiarare almeno
   una lingua possibile», che rendeva non conforme l'intera risposta discovery di
   un tipo documento senza lingua. Allineare
-  `specs/010-configurazione-cataloghi-integrazioni/contracts/geban-discovery-endpoint.openapi.yaml`
+  `specs/010-configurazione-cataloghi-integrazioni/contracts/discovery-endpoint.openapi.yaml`
   (`lingue_possibili` opzionale, `info.version` a `0.6.0`) e
   `VERSIONE_CONTRATTO_DISCOVERY`. **E' un rilassamento**: ogni albero valido con
   la `0.5.0` resta valido e nessuna integrazione deve cambiare nulla, quindi non
@@ -434,7 +434,7 @@ falso.
   testo e il nuovo FR-013 siano leggibili come una sola regola, e annotare in
   `007` il rinvio a FR-013/FR-014 come implementazione.
 - [x] T043 [CONV] **Conflitto con il contratto di `001`**:
-  `specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml`
+  `specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml`
   ha `lingua` in `required` alla riga 320 (`ModelloCatalogo`). Va allineato a
   T027: nullable, piu' il campo `dimensioni`. **Anche
   `EdizioneDerivataCatalogo` (riga 368)** riceve lo stesso trattamento: dopo la

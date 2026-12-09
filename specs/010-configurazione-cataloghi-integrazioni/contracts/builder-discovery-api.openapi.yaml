@@ -33,7 +33,7 @@ paths:
                   nodi:
                     type: array
                     items:
-                      $ref: './geban-discovery-endpoint.openapi.yaml#/components/schemas/NodoCategorizzazione'
+                      $ref: './discovery-endpoint.openapi.yaml#/components/schemas/NodoCategorizzazione'
               example:
                 codice_tipo_documento: BANDO_CONCORSO
                 validita: '2026-09-17T00:00:00Z'
@@ -236,12 +236,12 @@ components:
     KeycloakBearer: {type: http, scheme: bearer, bearerFormat: JWT}
     KeycloakSSO:
       type: oauth2
-      description: Login CNR con Authorization Code e PKCE, come il catalogo operativo.
+      description: Login sul server di identita' con Authorization Code e PKCE, come il catalogo operativo.
       flows:
         authorizationCode:
-          authorizationUrl: https://sso.test.si.cnr.it/auth/realms/cnr/protocol/openid-connect/auth
-          tokenUrl: https://sso.test.si.cnr.it/auth/realms/cnr/protocol/openid-connect/token
+          authorizationUrl: https://keycloak.example.org/realms/ente/protocol/openid-connect/auth
+          tokenUrl: https://keycloak.example.org/realms/ente/protocol/openid-connect/token
           scopes:
             openid: Identita OpenID Connect
-            profile: Profilo utente CNR
-            email: Email utente CNR
+            profile: Profilo utente
+            email: Email utente
