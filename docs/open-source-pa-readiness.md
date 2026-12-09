@@ -53,10 +53,10 @@ Da fare, fuori dal codice (decisioni e azioni del CNR):
 - [x] **Storia dei commit**: mantenuta. Il repository era già pubblico, quindi
   una storia nuova non avrebbe nascosto nulla; `gitleaks` non trova segreti.
   La verifica va ripetuta prima di ogni rilascio.
-- [ ] **Sito GitHub Pages**: il workflow `pages.yml` pubblica con MkDocs una
-  versione della documentazione ferma a luglio 2026. Da disattivare (serve un
-  amministratore dell'organizzazione) o da riattivare dopo aver tolto da
-  `mkdocs.yml` le pagine interne del CNR e di progetto.
+- [x] **Nessun sito GitHub Pages**: tolto il workflow `pages.yml`. La
+  documentazione si legge nell'app (voce Documentazione) e su GitHub, in
+  `docs/`. Resta da togliere la pubblicazione rimasta online dal 28 luglio
+  2026 (*Settings → Pages* del repository, serve un amministratore).
 - [ ] **Indirizzi email**: sostituire il contatto personale in `SECURITY.md`,
   `CODE_OF_CONDUCT.md` e `publiccode.yml` con una casella di servizio, se il
   CNR ne prevede una.
