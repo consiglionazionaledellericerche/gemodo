@@ -12,7 +12,7 @@ import { RUNTIME_CONFIG } from '../runtime-config';
  * Application shell (007 tasks.md T010): layout + navigation only. No feature
  * logic lives here - configurazione/builder route to their own feature areas.
  */
-export const CODICE_SORGENTE_URL = 'https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo';
+export const CODICE_SORGENTE_URL = 'https://github.com/consiglionazionaledellericerche/gemodo';
 
 @Component({
   selector: 'app-shell',

@@ -5,7 +5,7 @@ codice sorgente alle variabili d'ambiente, dalla configurazione di Keycloak al
 primo modello, fino all'esercizio in test e in produzione.
 
 Per lavorare sul codice (sviluppo locale e test) vedi invece il
-[README](https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo#sviluppo).
+[README](https://github.com/consiglionazionaledellericerche/gemodo#sviluppo).
 
 ## In breve
 
@@ -50,7 +50,7 @@ Restano **fuori** da GEMODO, e li fornisce l'ente:
 ## 2. Scaricare il codice e costruire le immagini
 
 ```bash
-git clone https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo.git gemodo
+git clone https://github.com/consiglionazionaledellericerche/gemodo.git gemodo
 cd gemodo
 ```
 
