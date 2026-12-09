@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Scrivere un evento senza mai fermare l'azione che lo produce (013 FR-013).
 
 Le validazioni e gli accessi negati sono informazioni, non condizioni: se il

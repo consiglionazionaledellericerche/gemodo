@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Contract test for the 007 T006 rewrite of builder-modelli-api.openapi.yaml.
 
 Same pattern as tests/configurazione/test_integration_contract.py: structural

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Bando genitore e bando figlio (017): una sola sezione figlio per campo ripetibile.
 
 Via HTTP su PostgreSQL reale.

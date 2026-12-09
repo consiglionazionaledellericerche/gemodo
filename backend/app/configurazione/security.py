@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 from fastapi import Depends
 
 from app.common.security import PrincipalGEMODO, ensure_roles, require_principal

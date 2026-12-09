@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Lettura di una generazione per riferimento (013; il download della 005 non c'e' piu').
 
 GEMODO non conserva i PDF: il documento si riceve solo dalla risposta di

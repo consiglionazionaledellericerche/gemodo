@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import type { FrammentoTesto } from './frammenti';
 
 /** La cornice di pagina di un tipo documento (012 FR-011, T065). */

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """E2E tests: payload non valido, retry idempotente, conflitto idempotente,
 generazione fallita e accesso non autorizzato (E2E-002..E2E-006).
 

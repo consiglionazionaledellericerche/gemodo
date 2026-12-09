@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """VerificaAmbiente service: runs healthchecks and classifies PASS / PARTIAL / FAIL.
 
 FR-008 requires the verification to distinguish a missing prerequisite (service not

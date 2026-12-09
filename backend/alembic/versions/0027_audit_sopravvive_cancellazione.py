@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """L'audit sopravvive alla cancellazione di cio' che racconta (010 T106).
 
 Prima di questa migrazione un'integrazione non si poteva cancellare: il suo

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Nota di variante e unicita' dello slot di categorizzazione (002 FR-019).
 
 `variante` esisteva gia' come colonna ma era cablata a `STANDARD` in

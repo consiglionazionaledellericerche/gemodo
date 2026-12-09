@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import { Component, ElementRef, computed, input, signal, viewChild } from '@angular/core';
 import { RouterLink } from '@angular/router';
 

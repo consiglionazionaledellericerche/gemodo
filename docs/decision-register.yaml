@@ -587,15 +587,18 @@ decisions:
       - specs/005-storage-idempotenza-consultazione
       - specs/006-sicurezza-autorizzazioni-audit
       - specs/007-frontend-builder-consultazione
-    stato: ASSUNTA_PROVVISORIA
-    assunzione_provvisoria: >
-      documentazione testuale navigabile per setup, sviluppo, produzione,
-      architettura, configurazione, sicurezza, contributi, segnalazione
-      vulnerabilita', test, release (docs/open-source-pa-readiness.md); licenza ancora
-      DA_CONFERMARE.
-    impatto: pubblicazione pubblica del repository
+    stato: CONFERMATA
+    assunzione_provvisoria: null
+    impatto: >
+      licenza AGPL-3.0-or-later (come cool-jconon del CNR e come indicato dalle
+      LG AgID sul riuso per il software usato via browser), documentazione
+      CC-BY-4.0, copyright Consiglio Nazionale delle Ricerche con intestazione
+      SPDX nei sorgenti; README, CONTRIBUTING, SECURITY, CODE_OF_CONDUCT e
+      publiccode.yml nella radice. Restano fuori dal codice: repository
+      nell'organizzazione del CNR e onboarding su Developers Italia
+      (docs/open-source-pa-readiness.md).
     fase_bloccante: NESSUNA
-    data_ultima_revisione: 2026-07-07
+    data_ultima_revisione: 2026-12-09
 
   - id: DEC-001-LINGUA-IT-EN
     titolo: Gestione lingua italiano/inglese del bando

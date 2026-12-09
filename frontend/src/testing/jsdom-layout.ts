@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * jsdom non calcola il layout: le misure che ProseMirror chiede per portare
  * il cursore in vista (rettangoli di un intervallo, elemento sotto un punto)

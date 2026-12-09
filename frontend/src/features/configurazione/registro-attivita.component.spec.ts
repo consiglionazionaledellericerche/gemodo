@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';

@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter, RouteReuseStrategy } from '@angular/router';
 import { provideDesignAngularKit } from 'design-angular-kit';

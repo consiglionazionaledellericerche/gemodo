@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Il documento generato diventa una riga del registro delle generazioni (013 T003).
 
 Fino a qui `documento_generato` era l'archivio dei PDF: un file per chiave

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Onboarding end-to-end di un tipo documento diverso da BANDO_CONCORSO (010/T049).
 
 Dimostra che il motore e' generico e non modellato sul dominio dei bandi di

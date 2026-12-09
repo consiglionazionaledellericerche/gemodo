@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * La sezione dei visti di un bando CNR vero, come l'aveva salvata il vecchio
  * editor: una riga del PDF per capoverso (riscontro del 2026-10-02 sulla

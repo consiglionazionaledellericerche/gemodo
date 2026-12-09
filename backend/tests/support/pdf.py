@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Lettura del testo di un PDF prodotto da GEMODO, per le asserzioni dei test.
 
 Dalla 012 il renderer incorpora un font TrueType: il testo nel file e' codificato

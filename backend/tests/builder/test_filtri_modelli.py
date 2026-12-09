@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Filtri dell'elenco modelli applicati lato server (007 FR-028).
 
 La decisione di filtrare nel backend non e' stilistica: `GET /builder/modelli`

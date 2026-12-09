@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Intestazione e pie' di pagina impostati da chi gestisce i modelli (012 T065-T067, T070).
 
 PostgreSQL reale e HTTP. Le prove che contano: il gestore del contesto, senza

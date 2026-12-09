@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Cancellare un'integrazione registrata: 010 T103 e T106.
 
 Il caso da cui nasce: un'integrazione "test" registrata per sbaglio in test

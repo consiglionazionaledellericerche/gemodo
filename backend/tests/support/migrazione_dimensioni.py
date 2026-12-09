@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Fixture SQL allo schema 0019 per verificare la migration 0020."""
 
 from __future__ import annotations

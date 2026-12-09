@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Shared pytest fixtures for loading quality manifests and mock scenarios.
 
 These fixtures load the real, versioned files under ``specs/009-.../contracts`` and

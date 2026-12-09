@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Bounded process-local cache; callers never receive its stored mutable objects."""
 
 from collections import OrderedDict

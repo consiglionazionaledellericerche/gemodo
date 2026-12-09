@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Typed domain models for the quality readiness entities of feature 009.
 
 These models capture the *shape* of the entities documented in

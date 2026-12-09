@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """La lingua del campo diventa facoltativa (contratto discovery 0.7.0).
 
 `campo_modello.lingua` era NOT NULL con default 'IT'. E' lo stesso

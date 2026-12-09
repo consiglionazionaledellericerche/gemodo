@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import { test, expect } from '@playwright/test';
 import { concediAlManager } from './support/accessi';
 import { accedi, creaUtenteUsaEGetta, type UtenteUsaEGetta } from './support/keycloak';

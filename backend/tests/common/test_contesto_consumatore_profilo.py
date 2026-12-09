@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Isolamento per contesto con il flag acceso e il profilo dal database (001 T114, T115).
 
 Come in un ambiente con `GEMODO_ENFORCE_CONTESTO_CONSUMATORE=true`: il profilo

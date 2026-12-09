@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Pure PDF rendering (004 MVP FR-019/020; 003 T018; 012 T012-T017).
 
 No file I/O, no DB, no HTTP - content in, PDF bytes out. The only file read is

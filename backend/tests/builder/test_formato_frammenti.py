@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Il formato a frammenti rifiuta cio' che non e' un documento GEMODO (012 T007/T008, SC-005).
 
 Due livelli. Il validatore da solo, per coprire ogni regola senza un giro HTTP

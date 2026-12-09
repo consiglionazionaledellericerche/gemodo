@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Salvataggio, anteprima e PDF di un bando con sottosezioni in più articoli."""
 
 import pytest

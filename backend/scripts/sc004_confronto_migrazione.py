@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """SC-004: la migrazione 0024 non cambia il testo di nessuna versione pubblicata (012 T011).
 
 Va eseguito **prima** di applicare la migrazione in un ambiente che contenga

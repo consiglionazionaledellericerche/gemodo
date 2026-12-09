@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Verifiche dalle prove in test del 2026-11-12 (018).
 
 Via HTTP su PostgreSQL reale.

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Guard rejecting mock GEBAN scenarios that bypass public GEMODO contracts (FR-012).
 
 The mock GEBAN must exercise exactly the operations GEBAN itself would call -

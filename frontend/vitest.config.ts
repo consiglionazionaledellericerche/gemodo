@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import { defineConfig } from 'vitest/config';
 
 // design-angular-kit's transitive bootstrap-italia is CommonJS-only. Angular's

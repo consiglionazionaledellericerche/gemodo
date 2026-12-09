@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Varianti del modello sulla stessa categorizzazione (002 FR-019, T046).
 
 Il difetto che questi test chiudono era silenzioso e grave: due modelli sulla

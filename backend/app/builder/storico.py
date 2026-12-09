@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Storico di un modello: chi ha fatto cosa, quando, su quale versione e da dove.
 
 Mette insieme gli eventi di audit del modello (`audit_evento_modello`) e le

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Contract test: decision register required fields and statuses (spec 009, US3).
 
 Exercises the real docs/decision-register.yaml against the real validation in

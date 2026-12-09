@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Contratto discovery 0.8.0: campi ripetibili e grammatica chiusa (014 US1, T010-T011).
 
 Il trasporto HTTP e' simulato perche' l'integratore e' un sistema esterno; la

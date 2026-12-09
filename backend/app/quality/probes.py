@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Real healthcheck probes used to wire ``environment_verifier.verifica_ambiente``.
 
 Kept separate from ``environment_verifier`` so the classification logic (PASS/PARTIAL/

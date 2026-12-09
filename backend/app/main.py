@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """FastAPI application entrypoint for the GEMODO backend.
 
 This module wires the minimal application shell required by feature

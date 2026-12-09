@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Manager reads over registered integrations (T083, contract T078).
 
 Owner sequence per ADR 0002: 010 owns the integration/endpoint/verification registry,

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """DTOs returned by the discovery port, independent of the concrete adapter.
 
 The external tree is held in memory, never materialized as local catalog rows.

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Il logo della cornice di pagina: cosa si accetta e come si conserva (012 T066)."""
 
 from __future__ import annotations

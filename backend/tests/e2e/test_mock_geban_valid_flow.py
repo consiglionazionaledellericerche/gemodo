@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """E2E test: mock GEBAN valid flow, catalogo -> campi -> validazione -> generazione -> stato.
 
 Drives the real ``mock-geban/scenario_runner.py`` against the real scenario manifest

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """add tipo_documento.codice_contesto, registro_contratti_dati, audit_evento_modello
 
 Revision ID: 0008

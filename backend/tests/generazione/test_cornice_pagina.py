@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """La cornice di pagina su ogni pagina (012 US3, T044, T048, T068).
 
 Si verifica pagina per pagina sul PDF vero: un blocco compare una volta sola,

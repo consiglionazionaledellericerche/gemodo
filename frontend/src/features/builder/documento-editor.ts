@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * L'interno dell'editor di sezione su ProseMirror (spec 012, T073-T076).
  *

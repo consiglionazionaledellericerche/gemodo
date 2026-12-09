@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Profilo di accesso dell'integrazione: ruoli ACE e client ammessi (001 T088).
 
 Fino a qui chi poteva fare cosa stava in un file, `infra/local/integration-

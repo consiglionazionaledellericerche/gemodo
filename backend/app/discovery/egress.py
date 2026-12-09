@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Destination approval for admin-configured discovery endpoints (T081).
 
 Only an explicitly allowlisted HTTPS origin resolving to a public IP is approved;

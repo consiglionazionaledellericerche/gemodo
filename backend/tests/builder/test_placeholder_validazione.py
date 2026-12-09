@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Placeholder validati contro il contratto dati (003 T010-T013).
 
 Il validatore e' quello della `009`: `DEC-003-CORPO-DOCUMENTO-RIPIANIFICATO`

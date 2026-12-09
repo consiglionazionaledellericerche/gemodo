@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Profilo dell'utente calcolato dal backend (007 FR-034, T114, T115).
 
 Il punto e' che l'interfaccia smetta di indovinare: cio' che questa rotta

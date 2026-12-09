@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Abstract discovery port (Ports & Adapters, DEC-002-PORTS-ADAPTERS-DISCOVERY).
 
 The builder (002) and the configuration admin interface (010) ask this port

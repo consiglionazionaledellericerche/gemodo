@@ -1,8 +1,11 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import Keycloak from 'keycloak-js';
 import { provideDesignAngularKit } from 'design-angular-kit';
-import { ShellComponent } from './shell.component';
+import { CODICE_SORGENTE_URL, ShellComponent } from './shell.component';
 import { RUNTIME_CONFIG } from '../runtime-config';
 import { ProfiloService } from '../auth/profilo.service';
 import { profiloFinto } from '../auth/profilo.testing';
@@ -37,6 +40,13 @@ describe('header applicativo (design handoff)', () => {
     expect(root.querySelector('.brand-link')?.textContent).toContain('GEMODO');
     expect(root.querySelector('.brand-mark')?.textContent).toBe('GM');
     expect(root.querySelector('.app-footer')?.textContent).toContain('GEMODO - CNR');
+  });
+
+  it('links the public source repository in the footer (AgID riuso, Allegato A)', () => {
+    const root = setup([]);
+    const link = root.querySelector<HTMLAnchorElement>('.app-footer a[data-codice-sorgente]');
+    expect(link?.href).toBe(CODICE_SORGENTE_URL);
+    expect(link?.textContent).toContain('AGPL-3.0');
   });
 
   it('shows the admin navigation without the retired Tipi documento entry', () => {

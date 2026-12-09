@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // Proxies /api/* to the real backend so the browser only ever talks to the
 // Angular dev server's own origin (localhost:4200) - no CORS needed, no
 // build-time base URL baked into the bundle. GEMODO_API_BASE_URL is already

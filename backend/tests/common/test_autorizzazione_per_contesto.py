@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Per-context authorization for consumer APIs (001 FR-034..038, 006 FR-014..017).
 
 Gated behind GEMODO_ENFORCE_CONTESTO_CONSUMATORE (default off, see

@@ -1,29 +1,67 @@
 # Readiness Open Source E Riuso PA
 
-Questa pagina raccoglie i requisiti documentali per rendere GEMODO pubblicabile,
-ispezionabile e riusabile da altre pubbliche amministrazioni.
+Che cosa serve perché GEMODO sia pubblicato come software a riuso della
+pubblica amministrazione (art. 69 del Codice dell'amministrazione digitale) e
+che cosa è già fatto. Riferimento: Linee guida AgID su acquisizione e riuso di
+software per la PA, in particolare l'Allegato A (pubblicazione) e l'Allegato B
+(manutenzione).
 
-## Stato
+Stato aggiornato al 9 dicembre 2026.
 
-La readiness e' in preparazione. La licenza definitiva e' `DA_CONFERMARE` prima della
-pubblicazione pubblica.
+## Scelte fatte
 
-## Checklist Minima
+| Tema | Scelta | Perché |
+|---|---|---|
+| Licenza del codice | **AGPL-3.0-or-later** ([LICENSE](https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo/blob/main/LICENSE)) | È la licenza di cool-jconon, l'altro software del CNR per i concorsi, e quella che le linee guida (par. 3.5.3) indicano per il software usato via browser |
+| Licenza della documentazione | **CC-BY-4.0** | Indicata dalle linee guida per la documentazione tecnica |
+| Titolare del copyright | Consiglio Nazionale delle Ricerche | Art. 69 c. 2 CAD: il titolare è l'amministrazione |
+| Intestazione dei sorgenti | `SPDX-FileCopyrightText` e `SPDX-License-Identifier` in ogni file sorgente | Obbligo dell'Allegato A |
+| Scheda per il catalogo | `publiccode.yml` nella radice, validato con il parser ufficiale | Serve al crawler di Developers Italia |
 
-- README con percorso chiaro verso documentazione navigabile.
-- Licenza open source confermata.
-- Guida setup da zero.
-- Guida sviluppo locale.
-- Guida installazione/deployment produzione.
-- Architettura e confini GEBAN/GEMODO/documentale.
-- Configurazione ambiente e variabili principali.
-- Sicurezza, JWT/OIDC, ruoli, claim e autorizzazioni applicative.
-- API documentation con OpenAPI, Swagger/ReDoc, esempi e catalogo errori.
-- Guida test e verifica qualita'.
-- Contributing guide.
-- Security policy per segnalare vulnerabilita'.
-- Changelog e note di release.
-- Verifica assenza di secret, token, credenziali, dati personali reali e URL sensibili.
+## Lista di controllo
+
+Fatto:
+
+- [x] `LICENSE` con il testo integrale della AGPL-3.0.
+- [x] Intestazione SPDX nei file sorgente del progetto (non nei file di terzi:
+  `.specify/` e il prototipo in `design_handoff_modellario/`).
+- [x] `README.md` come chiede l'Allegato A: descrizione non tecnica, schermate,
+  installazione, struttura, stato, copyright, manutentore, contatto per la
+  sicurezza.
+- [x] `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`.
+- [x] `publiccode.yml` valido (`italia/publiccode-parser-go`, nessun errore).
+- [x] Link al codice sorgente nell'interfaccia (piè di pagina).
+- [x] Documentazione in formato testuale versionabile (Markdown in `docs/`).
+- [x] Componenti di terzi inclusi dichiarati (vedi sotto); licenze delle
+  dipendenze compatibili con la AGPL (frontend: MIT, Apache-2.0, BSD; backend:
+  licenze permissive e LGPL-3.0 per fpdf2 e psycopg).
+- [x] Nessun segreto nella storia: `gitleaks` su tutti i 215 commit, nessuna
+  segnalazione (9 dicembre 2026).
+- [x] Tolti dal repository i registri delle revisioni automatiche (`.adev/`) e
+  il rapporto interno sui difetti trovati in revisione.
+
+Da fare, fuori dal codice (decisioni e azioni del CNR):
+
+- [ ] **Repository nell'organizzazione del CNR** (per esempio
+  `github.com/consiglionazionaledellericerche`), con accesso amministrativo
+  dell'ente. Poi aggiornare l'indirizzo in `publiccode.yml`, nel README e in
+  `CODICE_SORGENTE_URL` (`frontend/src/app/shell/shell.component.ts`).
+- [ ] **Storia dei commit**: la storia attuale contiene documenti e
+  configurazioni di lavoro rimossi ora. Per la pubblicazione nel repository
+  istituzionale conviene partire da una storia nuova. La verifica dei
+  segreti va ripetuta subito prima della pubblicazione.
+- [ ] **Indirizzi email**: sostituire il contatto personale in `SECURITY.md`,
+  `CODE_OF_CONDUCT.md` e `publiccode.yml` con una casella di servizio, se il
+  CNR ne prevede una.
+- [ ] **Onboarding su Developers Italia** del repository del CNR, se non già
+  registrato (onboarding.developers.italia.it): lo fa il referente dell'ente.
+- [ ] **Changelog e rilasci**: primo tag di versione con le note di rilascio.
+
+Da tenere dopo la pubblicazione (Allegato B):
+
+- risposta alle issue entro 2 giorni lavorativi;
+- aggiornamento delle dipendenze, con priorità assoluta alla sicurezza;
+- ogni modifica pubblicata prima del collaudo o della produzione.
 
 ## Componenti Di Terze Parti Inclusi
 
@@ -33,6 +71,7 @@ dipendenza, con la loro licenza accanto ai file.
 | Componente | Uso | Licenza | Dove |
 |---|---|---|---|
 | Titillium Web (regular, bold, italic, bold italic) | font dei PDF generati: il core font precedente non sapeva scrivere virgolette curve e lettere accentate (012 research.md R1) | SIL Open Font License 1.1 | `backend/app/generazione/fonts/`, testo integrale in `OFL.txt` |
+| Spec Kit (modelli e script, github/spec-kit) | flusso di specifica in `.specify/` | MIT | `.specify/` |
 
 La OFL consente di incorporare il font nei documenti prodotti e di
 ridistribuirlo insieme al software, a condizione di mantenere il file di
@@ -52,6 +91,7 @@ Le dipendenze installate dai gestori di pacchetti sono dichiarate in
 
 ## Riferimenti
 
-- [AgID - Linee guida acquisizione e riuso software PA](https://www.agid.gov.it/it/design-servizi/riuso-open-source/linee-guida-acquisizione-riuso-software-pa)
-- [Developers Italia - Acquisizione e riuso](https://developers.italia.it/it/riuso.html)
-- [Guida alla pubblicazione open source per PA](https://docs.italia.it/italia/developers-italia/lg-acquisizione-e-riuso-software-per-pa-docs/it/stabile/attachments/allegato-a-guida-alla-pubblicazione-open-source-di-software-realizzato-per-la-pa.html)
+- [AgID - Linee guida acquisizione e riuso software PA](https://docs.italia.it/italia/developers-italia/lg-acquisizione-e-riuso-software-per-pa-docs/it/stabile/index.html)
+- [Allegato A - Guida alla pubblicazione open source](https://docs.italia.it/italia/developers-italia/lg-acquisizione-e-riuso-software-per-pa-docs/it/stabile/attachments/allegato-a-guida-alla-pubblicazione-open-source-di-software-realizzato-per-la-pa.html)
+- [Developers Italia - Riuso](https://developers.italia.it/it/riuso.html)
+- [Specifica publiccode.yml](https://publiccodeyml.github.io/v0/)

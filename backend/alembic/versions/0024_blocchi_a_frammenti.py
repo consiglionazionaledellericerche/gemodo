@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Il testo dei blocchi diventa una sequenza di frammenti (012 FR-016, T009).
 
 `sezione_modello.contenuto` serializza una lista di blocchi. Fino a qui ogni

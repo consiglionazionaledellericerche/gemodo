@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Migrazione 0024: il testo dei blocchi diventa frammenti (012 T009/T010, FR-016).
 
 Su PostgreSQL reale: righe nella forma vecchia, `upgrade`, righe nella forma

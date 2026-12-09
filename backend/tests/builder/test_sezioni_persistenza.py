@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Persistenza delle sezioni di una versione modello (003 T001-T005).
 
 Su PostgreSQL reale: la tabella `sezione_modello` esiste dalla migration

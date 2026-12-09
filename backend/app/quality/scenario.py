@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """ScenarioEndToEnd loading, parsing and validation (spec 009, User Story 2).
 
 ``mock-geban/scenarios/*.yaml`` uses the public, English field names defined by

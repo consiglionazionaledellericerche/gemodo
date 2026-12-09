@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Resolves the discovery adapter for a tipo documento from the registered integration.
 
 T082 (ADR 0002): the source of truth for "which URL serves this tipo documento" is the

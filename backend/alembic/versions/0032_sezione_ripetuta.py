@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Sezione ripetuta per gli elementi di un campo ripetibile (014 FR-016i).
 
 Oltre alla riga di tabella, un modello multiplo puo' ripetere una **sezione

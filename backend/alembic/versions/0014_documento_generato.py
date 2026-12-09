@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Generated-document references for storage/idempotency (005, MVP FR-019/020 slice)."""
 
 from alembic import op
