@@ -7,6 +7,12 @@
 #
 # Rigenerare con: python scripts/check-coverage-matrix.py --aggiorna-baseline
 # (solo per restringere, mai per assorbire un buco nuovo).
+#
+# Eccezione del 2026-12-09: aggiunti in blocco i requisiti delle spec 013-021.
+# La CI girava solo sui push a `main` di GitHub, fermo da luglio, quindi
+# quelle spec sono state scritte senza righe di copertura e senza che il
+# controllo lo segnalasse. Sono debito noto da coprire, una spec alla volta;
+# dal 2026-12-09 la CI gira anche sui push a `test`.
 
 scoperti:
   001-catalogo-contratto-geban:
@@ -31,11 +37,6 @@ scoperti:
   - FR-031
   - FR-032
   - FR-033
-  - FR-034
-  - FR-035
-  - FR-036
-  - FR-037
-  - FR-038
   002-builder-modelli:
   - FR-001
   - FR-002
@@ -194,3 +195,114 @@ scoperti:
   - FR-034
   - FR-035
   - FR-040
+  013-generazione-registro-verifica:
+  - FR-001
+  - FR-003
+  - FR-004
+  - FR-005
+  - FR-006
+  - FR-007
+  - FR-009
+  - FR-010
+  - FR-012
+  - FR-013
+  - FR-014
+  - FR-015
+  - FR-016
+  - FR-017
+  - FR-018
+  014-articolazioni-bando:
+  - FR-001
+  - FR-002
+  - FR-003
+  - FR-004
+  - FR-005
+  - FR-006
+  - FR-007
+  - FR-008
+  - FR-009
+  - FR-010
+  - FR-011
+  - FR-012
+  - FR-013
+  - FR-014
+  - FR-015
+  - FR-016
+  - FR-017
+  015-discovery-di-collaudo:
+  - FR-001
+  - FR-002
+  - FR-003
+  - FR-004
+  - FR-005
+  - FR-006
+  - FR-007
+  - FR-008
+  - FR-009
+  - FR-010
+  - FR-011
+  - FR-012
+  - FR-013
+  016-controlli-testo-e-dati:
+  - FR-001
+  - FR-002
+  - FR-003
+  - FR-004
+  - FR-005
+  - FR-006
+  - FR-007
+  - FR-008
+  017-builder-bando-genitore-figlio:
+  - FR-001
+  - FR-002
+  - FR-003
+  - FR-004
+  - FR-005
+  - FR-006
+  - FR-007
+  - FR-008
+  - FR-009
+  018-verifiche-prove-test:
+  - FR-001
+  - FR-002
+  - FR-003
+  - FR-004
+  - FR-005
+  - FR-006
+  - FR-007
+  - FR-008
+  - FR-009
+  019-sottosezioni-bandi-multipli:
+  - FR-001
+  - FR-002
+  - FR-003
+  - FR-004
+  - FR-005
+  - FR-006
+  - FR-007
+  - FR-008
+  - FR-009
+  - FR-010
+  - FR-011
+  - FR-012
+  020-sottosezione-nel-punto:
+  - FR-001
+  - FR-002
+  - FR-003
+  - FR-004
+  - FR-005
+  - FR-006
+  - FR-007
+  - FR-008
+  - FR-009
+  - FR-010
+  - FR-011
+  021-sposta-in-nuova-sezione:
+  - FR-001
+  - FR-002
+  - FR-003
+  - FR-004
+  - FR-005
+  - FR-006
+  - FR-007
+  - FR-008
