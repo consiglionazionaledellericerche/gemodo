@@ -62,7 +62,7 @@ Da fare, fuori dal codice (decisioni e azioni del CNR):
   CNR ne prevede una.
 - [ ] **Onboarding su Developers Italia** del repository del CNR, se non già
   registrato (onboarding.developers.italia.it): lo fa il referente dell'ente.
-- [ ] **Changelog e rilasci**: primo tag di versione con le note di rilascio.
+- [x] **Changelog e rilasci**: `CHANGELOG.md`, primo rilascio `v0.1.0` (9 dicembre 2026) da `main`.
 
 Da tenere dopo la pubblicazione (Allegato B):
 

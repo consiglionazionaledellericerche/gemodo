@@ -54,7 +54,8 @@ Il sito della documentazione si genera con MkDocs:
 
 **Beta.** GEMODO è in collaudo presso il Consiglio Nazionale delle Ricerche,
 integrato con il sistema di gestione dei bandi. Le funzioni descritte nella
-guida sono attive.
+guida sono attive. Versione attuale: **0.1.0**; le modifiche di ogni versione
+sono in [CHANGELOG.md](CHANGELOG.md).
 
 Limiti noti, descritti in [architettura](docs/architettura.md):
 
