@@ -71,7 +71,7 @@ describe('manuale', () => {
 
   it('opens Swagger and other server pages in a new tab, but not manual routes', () => {
     const [swagger, manuale] = [
-      ...rendi('[s](/docs/geban-catalog) [m](/documentazione/x)').querySelectorAll('a'),
+      ...rendi('[s](/docs/catalogo-generazione) [m](/documentazione/x)').querySelectorAll('a'),
     ];
     expect(swagger.getAttribute('target')).toBe('_blank');
     expect(manuale.getAttribute('target')).toBeNull();

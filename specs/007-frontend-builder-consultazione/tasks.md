@@ -193,7 +193,7 @@ builder-modelli-api.openapi.yaml` contro `backend/app/builder/api.py`:
       macOS - niente array associativi) + output in
       `frontend/src/shared/api-types/*.d.ts`. Verificato per davvero: il
       `$ref` cross-spec di `builder-modelli-api.openapi.yaml` verso
-      `geban-discovery-endpoint.openapi.yaml` (in `010`, non nella stessa
+      `discovery-endpoint.openapi.yaml` (in `010`, non nella stessa
       cartella di `002`) risolto correttamente in `StrutturaTipoDocumento`;
       `tsc --noEmit` pulito sui file generati; `ng build` invariato.
 - [x] T008 _(2026-09-18)_ Implementato il client HTTP condiviso (wrapper
@@ -677,7 +677,7 @@ CTER/VI/IT; la ricerca VI restituisce il modello specifico, la ricerca di un
 livello senza modello restituisce il generico con fallback dichiarato, e il
 catalogo senza lingua annida EN dentro IT.
 
-- [x] T082 [P] [US1] Aggiornare i contratti OpenAPI catalogo e builder con fallback, risposta annidata ed endpoint di derivazione in `specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml` e `specs/002-builder-modelli/contracts/builder-modelli-api.openapi.yaml`
+- [x] T082 [P] [US1] Aggiornare i contratti OpenAPI catalogo e builder con fallback, risposta annidata ed endpoint di derivazione in `specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml` e `specs/002-builder-modelli/contracts/builder-modelli-api.openapi.yaml`
 - [x] T083 [P] [US1] Aggiungere test catalogo per match esatto, fallback esclusivamente `IS NULL`, filtro lingua e annidamento delle edizioni in `backend/tests/catalog/test_catalogo_modelli_api.py` e `backend/tests/builder/test_builder_flow_api.py`
 - [x] T084 [P] [US1] Aggiungere test builder per clonazione atomica, associazione al padre, lingua duplicata e audit in `backend/tests/builder/test_builder_flow_api.py`
 - [x] T085 [US1] Aggiungere migration e mapping ORM per `modello_documento.derivato_da_modello_id` in `backend/alembic/versions/0017_modello_derivato.py` e `backend/app/catalog/models.py`
@@ -685,7 +685,7 @@ catalogo senza lingua annida EN dentro IT.
 - [x] T087 [US1] Implementare endpoint atomico di creazione edizione derivata con copia versione/campi e audit in `backend/app/builder/api.py`, `backend/app/builder/schemas.py`, `backend/app/builder/service.py` e `backend/app/builder/repository.py`
 - [x] T088 [US1] Sostituire la precompilazione del wizard con l'azione dashboard "Crea versione inglese" e stati di conferma/errore in `frontend/src/features/builder/integrazioni-manager.component.ts`, `frontend/src/features/builder/integrazioni-manager.component.html` e relativi test
 - [x] T089 [P] Verificare contratti, migration PostgreSQL, suite backend/frontend interessate e documentare richieste/risposte di prova in `specs/007-frontend-builder-consultazione/quickstart.md`
-- [x] T090 Correggere l'esempio Swagger del catalogo affinche' un'edizione derivata mostri `lingua: EN` in `specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml`
+- [x] T090 Correggere l'esempio Swagger del catalogo affinche' un'edizione derivata mostri `lingua: EN` in `specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml`
 
 ## Riallineamento spunte (2026-09-21)
 

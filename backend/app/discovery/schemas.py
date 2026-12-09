@@ -13,7 +13,7 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator, model_validator
 
-# specs/010-configurazione-cataloghi-integrazioni/contracts/geban-discovery-endpoint.openapi.yaml (info.version)
+# specs/010-configurazione-cataloghi-integrazioni/contracts/discovery-endpoint.openapi.yaml (info.version)
 VERSIONE_CONTRATTO_DISCOVERY = "0.8.0"
 
 TipoScalare = Literal["string", "number", "date", "boolean"]

@@ -33,7 +33,7 @@ paths:
           content:
             application/json:
               schema: {type: array, items: {type: string}}
-              example: [geban]
+              example: [bandi]
         '401': {$ref: '#/components/responses/Unauthorized'}
   /tipi-documento/{codiceTipoDocumento}/struttura-disponibile:
     parameters:
@@ -51,7 +51,7 @@ paths:
           description: Albero discovery corrente del tipo documento
           content:
             application/json:
-              schema: {$ref: '../../010-configurazione-cataloghi-integrazioni/contracts/geban-discovery-endpoint.openapi.yaml#/components/schemas/StrutturaTipoDocumento'}
+              schema: {$ref: '../../010-configurazione-cataloghi-integrazioni/contracts/discovery-endpoint.openapi.yaml#/components/schemas/StrutturaTipoDocumento'}
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFound'}
@@ -1431,10 +1431,10 @@ components:
             additionalProperties: false
             required: [codice, ruoli, permessi]
             properties:
-              codice: {type: string, example: geban}
+              codice: {type: string, example: bandi}
               ruoli:
                 type: array
-                items: {type: string, example: 'ROLE_MANAGER#geban'}
+                items: {type: string, example: 'ROLE_MANAGER#bandi'}
               permessi:
                 type: array
                 items: {$ref: '#/components/schemas/PermessoProfilo'}

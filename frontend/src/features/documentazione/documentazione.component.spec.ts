@@ -5,6 +5,7 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 
+import { RUNTIME_CONFIG } from '../../app/runtime-config';
 import { DocumentazioneComponent } from './documentazione.component';
 import type { IndiceManuale } from './manuale';
 
@@ -21,7 +22,13 @@ const indice: IndiceManuale = {
       codice: 'api',
       titolo: 'API',
       pagine: [{ slug: 'contratto-dati', titolo: 'Contratto dati', sorgente: 'contratto-dati.md' }],
-      collegamenti: [{ titolo: 'Swagger: catalogo', href: '/docs/geban-catalog' }],
+      collegamenti: [{ titolo: 'Swagger: catalogo', href: '/docs/catalogo-generazione' }],
+    },
+    {
+      codice: 'cnr',
+      titolo: 'CNR: bandi',
+      ente: 'cnr',
+      pagine: [{ slug: 'cnr-guida-bandi', titolo: 'Guida CNR', sorgente: 'cnr/guida-bandi.md' }],
     },
   ],
 };
@@ -30,9 +37,10 @@ const pagine: Record<string, string> = {
   '/manuale/utenti-introduzione.md':
     '# Introduzione\n\nVedi il [contratto](../contratto-dati.md#regole).\n',
   '/manuale/contratto-dati.md': '# Contratto dati\n\n## Regole\n\nTesto.\n',
+  '/manuale/cnr-guida-bandi.md': '# Guida CNR\n',
 };
 
-async function apri(url: string) {
+async function apri(url: string, documentazioneEnte?: string) {
   vi.stubGlobal(
     'fetch',
     vi.fn(async (percorso: string) =>
@@ -43,6 +51,10 @@ async function apri(url: string) {
   );
   TestBed.configureTestingModule({
     providers: [
+      {
+        provide: RUNTIME_CONFIG,
+        useValue: { keycloakIssuerUrl: '', keycloakClientId: '', documentazioneEnte },
+      },
       provideRouter([
         { path: 'documentazione', component: DocumentazioneComponent },
         { path: 'documentazione/:pagina', component: DocumentazioneComponent },
@@ -70,8 +82,21 @@ describe('Documentazione', () => {
     const { root } = await apri('/documentazione');
     const titoli = [...root.querySelectorAll('.manuale-sezione-titolo')].map((h) => h.textContent);
     expect(titoli).toEqual(['Per gli utenti', 'API']);
-    const swagger = root.querySelector('.manuale-sezione a[href="/docs/geban-catalog"]')!;
+    const swagger = root.querySelector('.manuale-sezione a[href="/docs/catalogo-generazione"]')!;
     expect(swagger.getAttribute('target')).toBe('_blank');
+  });
+
+  it("hides another body's internal sections, and shows them where that body is configured", async () => {
+    const generica = await apri('/documentazione/cnr-guida-bandi');
+    const titoli = (root: HTMLElement) =>
+      [...root.querySelectorAll('.manuale-sezione-titolo')].map((h) => h.textContent);
+    expect(titoli(generica.root)).not.toContain('CNR: bandi');
+    expect(generica.root.querySelector('.alert')!.textContent).toContain('Pagina non trovata');
+
+    TestBed.resetTestingModule();
+    const cnr = await apri('/documentazione/cnr-guida-bandi', ' CNR ');
+    expect(titoli(cnr.root)).toContain('CNR: bandi');
+    expect(cnr.root.querySelector('.manuale-contenuto h1')!.textContent).toBe('Guida CNR');
   });
 
   it('revalidates the menu and the pages with the server, never a stale browser copy', async () => {

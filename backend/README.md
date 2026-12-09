@@ -13,6 +13,6 @@ uv sync
 uv run gemodo-quality verifica-ambiente      # healthcheck reali dell'ambiente locale
 uv run pytest                                 # suite di test reale
 uv run uvicorn app.main:app --reload          # backend su http://localhost:8000
-# http://localhost:8000/docs/geban-catalog    -> Swagger UI del contratto 001
-# http://localhost:8000/redoc/geban-catalog   -> ReDoc dello stesso contratto
+# http://localhost:8000/docs/catalogo-generazione    -> Swagger UI del contratto 001
+# http://localhost:8000/redoc/catalogo-generazione   -> ReDoc dello stesso contratto
 ```

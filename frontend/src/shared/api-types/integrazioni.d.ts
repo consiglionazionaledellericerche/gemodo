@@ -61,8 +61,8 @@ export interface paths {
             cookie?: never;
         };
         /**
-         * Quali ruoli ACE del contesto concedono quali permessi GEMODO
-         * @description Il token ACE porta `contexts.<contesto>.roles` con ruoli come `ROLE_MANAGER#geban`; qui il ruolo si scrive senza `#contesto`, che e' quello dell'integrazione. Un contesto senza integrazione registrata, o un ruolo non elencato, non concede nulla. `permessi_disponibili` e' il catalogo chiuso, con cio' che ciascun permesso consente.
+         * Quali ruoli del contesto concedono quali permessi GEMODO
+         * @description Il token dell'utente porta `contexts.<contesto>.roles` con ruoli come `ROLE_MANAGER#bandi`; qui il ruolo si scrive senza `#contesto`, che e' quello dell'integrazione. Un contesto senza integrazione registrata, o un ruolo non elencato, non concede nulla. `permessi_disponibili` e' il catalogo chiuso, con cio' che ciascun permesso consente.
          */
         get: operations["getAccessiIntegrazione"];
         /**
@@ -363,13 +363,13 @@ export interface components {
             messaggio: string;
             dettagli?: Record<string, never>[] | null;
         };
-        /** @description Un nodo dell'albero, a qualunque livello. Ha SEMPRE `codice` e `descrizione`; ha POI o `figli` (per scendere di un altro livello, stesso schema ricorsivo) o `campi` (se e' un nodo foglia) - mai entrambi, mai nessuno dei due. Il numero di livelli non e' fissato dal contratto: per `BANDO_CONCORSO` sono due (tipologia, poi profilo), un altro tipo documento potrebbe averne uno solo, tre o piu' - vedi il secondo esempio (`ALTRO_TIPO_DOCUMENTO_ESEMPIO`, tre livelli) qui sopra. `figli`/`campi` restano le uniche chiavi strutturali fisse (necessarie per un parsing ricorsivo deterministico lato GEMODO, indipendentemente da quanti livelli ci sono); il nome concettuale di ciascun livello (tipologia, profilo, o qualunque cosa abbia senso per il vostro dominio) e' invece libero e va nel campo `tipo_livello` sotto - puramente informativo, non usato per il parsing. */
+        /** @description Un nodo dell'albero, a qualunque livello. Ha SEMPRE `codice` e `descrizione`; ha POI o `figli` (per scendere di un altro livello, stesso schema ricorsivo) o `campi` (se e' un nodo foglia) - mai entrambi, mai nessuno dei due. Il numero di livelli non e' fissato dal contratto: per `BANDO_CONCORSO` sono due (tipologia, poi profilo), un altro tipo documento potrebbe averne uno solo, tre o piu' - vedi il secondo esempio (`ALTRO_TIPO_DOCUMENTO_ESEMPIO`, tre livelli) qui sopra. `figli`/`campi` restano le uniche chiavi strutturali fisse (necessarie per un parsing ricorsivo deterministico lato GEMODO, indipendentemente da quanti livelli ci sono); il nome concettuale di ciascun livello (tipologia, profilo, o qualunque cosa abbia senso per il dominio del gestionale) e' invece libero e va nel campo `tipo_livello` sotto - puramente informativo, non usato per il parsing. */
         NodoCategorizzazione: {
-            /** @example TD */
+            /** @example TEMPO_DETERMINATO */
             codice: string;
-            /** @example Tempo Determinato */
+            /** @example Tempo determinato */
             descrizione: string;
-            /** @description Nome del livello di categorizzazione a cui appartiene questo nodo (es. `"tipologia"`, `"profilo"`, o un nome del vostro dominio). Puramente informativo/leggibile per chi consulta la risposta - GEMODO non lo usa per decidere come camminare l'albero (quello dipende solo da `figli`/`campi`). Opzionale. */
+            /** @description Nome del livello di categorizzazione a cui appartiene questo nodo (es. `"tipologia"`, `"profilo"`, o un nome del dominio del gestionale). Puramente informativo/leggibile per chi consulta la risposta - GEMODO non lo usa per decidere come camminare l'albero (quello dipende solo da `figli`/`campi`). Opzionale. */
             tipo_livello?: string | null;
             /**
              * @description Attributo profilo-dipendente (generalizza il caso "livello", vedi `Attributo Profilo` in `specs/010-configurazione-cataloghi-integrazioni/spec.md`). Opzionale, ha senso solo su un nodo foglia (con `campi`).
@@ -588,9 +588,9 @@ export interface operations {
             content: {
                 /**
                  * @example {
-                 *       "codice": "GEBAN",
-                 *       "nome": "GEBAN",
-                 *       "codice_contesto": "geban"
+                 *       "codice": "GESTIONALE_BANDI",
+                 *       "nome": "Gestionale bandi",
+                 *       "codice_contesto": "bandi"
                  *     }
                  */
                 "application/json": components["schemas"]["IntegrazioneCreate"];

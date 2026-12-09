@@ -12,10 +12,10 @@ documentazione. Base di tutte le rotte: `/api/v1`.
 
 | Contratto | Cosa descrive | Swagger UI | ReDoc | YAML |
 |---|---|---|---|---|
-| `geban-catalog` | Catalogo, campi richiesti, validazione, generazione: le rotte per i sistemi esterni | [apri](/docs/geban-catalog) | [apri](/redoc/geban-catalog) | [scarica](/openapi/geban-catalog.yaml) |
+| `catalogo-generazione` | Catalogo, campi richiesti, validazione, generazione: le rotte per i sistemi esterni | [apri](/docs/catalogo-generazione) | [apri](/redoc/catalogo-generazione) | [scarica](/openapi/catalogo-generazione.yaml) |
 | `generazione-documenti` | Generazione del PDF e sue risposte | [apri](/docs/generazione-documenti) | [apri](/redoc/generazione-documenti) | [scarica](/openapi/generazione-documenti.yaml) |
 | `storage-documenti` | Lettura del registro di una generazione per riferimento | [apri](/docs/storage-documenti) | [apri](/redoc/storage-documenti) | [scarica](/openapi/storage-documenti.yaml) |
-| `geban-discovery-endpoint` | Il discovery che **il sistema esterno** deve esporre (non è una rotta GEMODO) | [apri](/docs/geban-discovery-endpoint) | [apri](/redoc/geban-discovery-endpoint) | [scarica](/openapi/geban-discovery-endpoint.yaml) |
+| `discovery` | Il discovery che **il sistema esterno** deve esporre (non è una rotta GEMODO) | [apri](/docs/discovery) | [apri](/redoc/discovery) | [scarica](/openapi/discovery.yaml) |
 | `builder-modelli` | Builder: contesti, modelli, versioni, sezioni, anteprima, cornice, profilo | [apri](/docs/builder-modelli) | [apri](/redoc/builder-modelli) | [scarica](/openapi/builder-modelli.yaml) |
 | `builder-discovery` | Struttura disponibile e creazione di modelli e versioni dal discovery | [apri](/docs/builder-discovery) | [apri](/redoc/builder-discovery) | [scarica](/openapi/builder-discovery.yaml) |
 | `integrazioni` | Amministrazione delle integrazioni, accessi, verifica, policy | [apri](/docs/integrazioni) | [apri](/redoc/integrazioni) | [scarica](/openapi/integrazioni.yaml) |
@@ -48,10 +48,10 @@ dagli stessi file YAML versionati nelle spec: non possono divergere dal contratt
 
 | Metodo | Rotta | Permesso | Contratto |
 |---|---|---|---|
-| GET | `/api/v1/catalogo/modelli` | Viewer | `geban-catalog`, `builder-modelli` |
-| GET | `/api/v1/catalogo/modelli/{modelloVersioneId}/campi-richiesti` | Viewer | `geban-catalog` |
-| POST | `/api/v1/documenti/valida` | Generatore | `geban-catalog` |
-| POST | `/api/v1/documenti/genera` | Generatore | `geban-catalog`, `generazione-documenti` |
+| GET | `/api/v1/catalogo/modelli` | Viewer | `catalogo-generazione`, `builder-modelli` |
+| GET | `/api/v1/catalogo/modelli/{modelloVersioneId}/campi-richiesti` | Viewer | `catalogo-generazione` |
+| POST | `/api/v1/documenti/valida` | Generatore | `catalogo-generazione` |
+| POST | `/api/v1/documenti/genera` | Generatore | `catalogo-generazione`, `generazione-documenti` |
 
 Guida d'uso: [Integrare un sistema esterno](integrazione-sistema-esterno.md).
 
@@ -230,7 +230,7 @@ Il catalogo storico, con i codici ritirati, è in `infra/openapi/errors.md`.
   `DOCUMENTI_GENERATORE`, ma con l'isolamento per contesto attivo (deploy) il
   controllo sul contesto chiede `DOCUMENTI_VIEWER`. Un profilo di accesso che
   concede solo `DOCUMENTI_GENERATORE` può validare e generare ma non cercare nel
-  catalogo. Il profilo GEBAN concede entrambi, quindi oggi non ha effetti.
+  catalogo. Un profilo che concede entrambi non ne risente.
 
 - Il contratto `configurazione-cataloghi` dichiara ancora
   `POST …/tipi-documento/{codice}/endpoint-integrazione` e `…/verifica`, che il

@@ -111,7 +111,7 @@ da questo incremento.
 | Principle | Check | Result |
 |---|---|---|
 | Boundary Ownership | Il piano non prevede letture/scritture DB GEBAN; GEBAN passa contesto e payload tramite API. | PASS |
-| Contract-First Integration | Le API sono documentate in `contracts/geban-catalog-api.openapi.yaml` prima dei task. | PASS |
+| Contract-First Integration | Le API sono documentate in `contracts/catalogo-generazione-api.openapi.yaml` prima dei task. | PASS |
 | Configurable Document Models | Tipi, categorie, modelli, versioni e campi richiesti sono dati persistiti/configurati. | PASS |
 | Versioning, Traceability, Reproducibility | Le API operative usano `modello_versione_id`; validazione verifica stato pubblicato corrente. | PASS |
 | Security, Audit, Controlled AI | La feature implementa JWT Bearer Keycloak minimo sulle API operative; audit completo e autorizzazioni fini restano in spec 006. | PASS |
@@ -137,7 +137,7 @@ specs/001-catalogo-contratto-geban/
 ├── data-model.md
 ├── quickstart.md
 ├── contracts/
-│   └── geban-catalog-api.openapi.yaml
+│   └── catalogo-generazione-api.openapi.yaml
 ├── checklists/
 │   └── requirements.md
 └── tasks.md
@@ -219,7 +219,7 @@ Decisioni chiave:
 Output:
 
 - [data-model.md](./data-model.md)
-- [contracts/geban-catalog-api.openapi.yaml](./contracts/geban-catalog-api.openapi.yaml)
+- [contracts/catalogo-generazione-api.openapi.yaml](./contracts/catalogo-generazione-api.openapi.yaml)
 - [quickstart.md](./quickstart.md)
 
 ## Post-Design Constitution Check
@@ -250,7 +250,7 @@ Output:
 task, quando le scelte implementative esatte — nomi endpoint di dependency injection,
 schema di risposta errore — saranno fissate):
 
-- Aggiornamento di `contracts/geban-catalog-api.openapi.yaml` con `PROFILO_INTEGRAZIONE_NON_ABILITATO`.
+- Aggiornamento di `contracts/catalogo-generazione-api.openapi.yaml` con `PROFILO_INTEGRAZIONE_NON_ABILITATO`.
 - Nuovi scenari in `quickstart.md` per il perimetro per-profilo e la distinzione
   contesto proprietario/Applicazione.
 - Migration Alembic (`0008` e successive) per `codice_contesto`, registro contratti

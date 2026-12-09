@@ -17,7 +17,7 @@ from pathlib import Path
 
 from fastapi import APIRouter, HTTPException
 from fastapi.openapi.docs import get_redoc_html, get_swagger_ui_html, get_swagger_ui_oauth2_redirect_html
-from fastapi.responses import HTMLResponse, PlainTextResponse
+from fastapi.responses import HTMLResponse, PlainTextResponse, RedirectResponse
 
 from app.core.settings import get_settings
 
@@ -32,16 +32,16 @@ PUBLISHED_CONTRACTS: dict[str, Path] = {
     / "010-configurazione-cataloghi-integrazioni"
     / "contracts"
     / "configurazione-cataloghi-api.openapi.yaml",
-    "geban-catalog": REPO_ROOT
+    "catalogo-generazione": REPO_ROOT
     / "specs"
     / "001-catalogo-contratto-geban"
     / "contracts"
-    / "geban-catalog-api.openapi.yaml",
-    "geban-discovery-endpoint": REPO_ROOT
+    / "catalogo-generazione-api.openapi.yaml",
+    "discovery": REPO_ROOT
     / "specs"
     / "010-configurazione-cataloghi-integrazioni"
     / "contracts"
-    / "geban-discovery-endpoint.openapi.yaml",
+    / "discovery-endpoint.openapi.yaml",
     "builder-discovery": REPO_ROOT
     / "specs"
     / "010-configurazione-cataloghi-integrazioni"
@@ -75,7 +75,20 @@ PUBLISHED_CONTRACTS: dict[str, Path] = {
 }
 
 # Relative references keep their repository filename in the published contract.
-PUBLISHED_CONTRACTS["geban-discovery-endpoint.openapi"] = PUBLISHED_CONTRACTS["geban-discovery-endpoint"]
+PUBLISHED_CONTRACTS["discovery-endpoint.openapi"] = PUBLISHED_CONTRACTS["discovery"]
+
+# Nomi con cui i contratti erano pubblicati prima del 2026-12-09: i link gia'
+# distribuiti agli integratori portano al nome attuale invece di rompersi.
+CONTRATTI_RINOMINATI: dict[str, str] = {
+    "geban-catalog": "catalogo-generazione",
+    "geban-discovery-endpoint": "discovery",
+    "geban-discovery-endpoint.openapi": "discovery-endpoint.openapi",
+}
+
+# Emittente Keycloak scritto nei contratti come segnaposto: chi pubblica i
+# contratti lo sostituisce con quello configurato, cosi' "Authorize" di Swagger
+# UI porta al server di identita' dell'installazione e i file restano generici.
+EMITTENTE_SEGNAPOSTO = "https://keycloak.example.org/realms/ente"
 
 router = APIRouter(tags=["quality"])
 
@@ -87,10 +100,22 @@ def _resolve(spec_id: str) -> Path:
     return path
 
 
-@router.get("/openapi/{spec_id}.yaml", include_in_schema=False)
-def get_openapi_source(spec_id: str) -> PlainTextResponse:
-    path = _resolve(spec_id)
-    return PlainTextResponse(path.read_text(encoding="utf-8"), media_type="application/yaml")
+def _rinviato(spec_id: str, percorso: str) -> RedirectResponse | None:
+    nuovo = CONTRATTI_RINOMINATI.get(spec_id)
+    return RedirectResponse(percorso.format(nuovo), status_code=301) if nuovo else None
+
+
+def contratto_servito(path: Path) -> str:
+    """Il contratto come in repository, con l'emittente dell'installazione al posto del segnaposto."""
+    emittente = get_settings().keycloak_issuer_url.rstrip("/")
+    return path.read_text(encoding="utf-8").replace(EMITTENTE_SEGNAPOSTO, emittente)
+
+
+@router.get("/openapi/{spec_id}.yaml", include_in_schema=False, response_model=None)
+def get_openapi_source(spec_id: str) -> PlainTextResponse | RedirectResponse:
+    if rinvio := _rinviato(spec_id, "/openapi/{}.yaml"):
+        return rinvio
+    return PlainTextResponse(contratto_servito(_resolve(spec_id)), media_type="application/yaml")
 
 
 @router.get("/docs/oauth2-redirect.html", include_in_schema=False)
@@ -98,10 +123,10 @@ def get_swagger_default_oauth2_redirect() -> HTMLResponse:
     return get_swagger_ui_oauth2_redirect_html()
 
 
-# Cosa GEMODO espone a GEBAN, e cosa GEBAN deve esporre a GEMODO. L'elenco vive
+# Cosa GEMODO espone a un gestionale, e cosa il gestionale deve esporre a GEMODO. L'elenco vive
 # qui e non in una pagina scritta a mano perche' un contratto aggiunto sopra
 # deve comparire nell'indice senza che nessuno se lo ricordi.
-FLUSSO_GEBAN = [
+FLUSSO_GESTIONALE = [
     ("GET", "/api/v1/catalogo/modelli", "Cerca i modelli pubblicati per tipo documento, percorso, livello e lingua"),
     ("GET", "/api/v1/catalogo/modelli/{modelloVersioneId}/campi-richiesti", "Il contratto dati della versione: quali campi inviare"),
     ("POST", "/api/v1/documenti/valida", "Verifica i dati senza produrre nulla"),
@@ -116,7 +141,7 @@ def _voci_indice() -> list[tuple[str, str]]:
 
 @router.get("/docs", include_in_schema=False)
 def get_docs_index() -> HTMLResponse:
-    """Indice unico della documentazione API: contratti, esploratori e flusso GEBAN."""
+    """Indice unico della documentazione API: contratti, esploratori e flusso di un gestionale."""
     contratti = "\n".join(
         f"""<tr><td><code>{spec_id}</code><div class="file">{nome}</div></td>
         <td><a href="/docs/{spec_id}">Swagger UI</a></td>
@@ -127,7 +152,7 @@ def get_docs_index() -> HTMLResponse:
     flusso = "\n".join(
         f"""<tr><td><span class="m {metodo.lower()}">{metodo}</span></td>
         <td><code>{rotta}</code></td><td>{descrizione}</td></tr>"""
-        for metodo, rotta, descrizione in FLUSSO_GEBAN
+        for metodo, rotta, descrizione in FLUSSO_GESTIONALE
     )
     return HTMLResponse(f"""<!doctype html>
 <html lang="it"><head><meta charset="utf-8">
@@ -163,17 +188,17 @@ def get_docs_index() -> HTMLResponse:
   <p>Contratti OpenAPI versionati, serviti esattamente come sono in repository.</p>
 </header>
 <main>
-  <h2>Il flusso di GEBAN</h2>
+  <h2>Il flusso di un sistema gestionale</h2>
   <p class="nota">Le rotte che un sistema esterno usa per arrivare dal catalogo al
   documento. Tutte richiedono un token Bearer di Keycloak. Il contratto completo,
-  con schemi ed esempi, e' <a href="/docs/geban-catalog">geban-catalog</a> per le
+  con schemi ed esempi, e' <a href="/docs/catalogo-generazione">catalogo-generazione</a> per le
   prime quattro e <a href="/docs/storage-documenti">storage-documenti</a> per le
   due di consultazione.</p>
   <table><thead><tr><th>Metodo</th><th>Rotta</th><th>A cosa serve</th></tr></thead>
   <tbody>{flusso}</tbody></table>
   <p class="nota">Nella direzione opposta, il sistema esterno deve esporre a GEMODO
   il proprio endpoint di discovery, nella forma descritta da
-  <a href="/docs/geban-discovery-endpoint">geban-discovery-endpoint</a>.</p>
+  <a href="/docs/discovery">discovery</a>.</p>
 
   <h2>Tutti i contratti pubblicati</h2>
   <table><thead><tr><th>Contratto</th><th colspan="3">Consultazione</th></tr></thead>
@@ -188,8 +213,10 @@ def get_docs_index() -> HTMLResponse:
 </main></body></html>""")
 
 
-@router.get("/docs/{spec_id}", include_in_schema=False)
-def get_spec_swagger_ui(spec_id: str) -> HTMLResponse:
+@router.get("/docs/{spec_id}", include_in_schema=False, response_model=None)
+def get_spec_swagger_ui(spec_id: str) -> HTMLResponse | RedirectResponse:
+    if rinvio := _rinviato(spec_id, "/docs/{}"):
+        return rinvio
     _resolve(spec_id)
     settings = get_settings()
     return get_swagger_ui_html(
@@ -210,7 +237,9 @@ def get_spec_swagger_oauth2_redirect(spec_id: str) -> HTMLResponse:
     return get_swagger_ui_oauth2_redirect_html()
 
 
-@router.get("/redoc/{spec_id}", include_in_schema=False)
-def get_spec_redoc(spec_id: str) -> HTMLResponse:
+@router.get("/redoc/{spec_id}", include_in_schema=False, response_model=None)
+def get_spec_redoc(spec_id: str) -> HTMLResponse | RedirectResponse:
+    if rinvio := _rinviato(spec_id, "/redoc/{}"):
+        return rinvio
     _resolve(spec_id)
     return get_redoc_html(openapi_url=f"/openapi/{spec_id}.yaml", title=f"GEMODO - {spec_id} - ReDoc")

@@ -67,7 +67,7 @@ seed_demo:
     contains_real_or_sensitive_data: false
 
 contracts:
-  - contract_ref: specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml
+  - contract_ref: specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml
     spec_owner: specs/001-catalogo-contratto-geban
     success_examples:
       - infra/openapi/examples/catalog-success.json
@@ -81,7 +81,7 @@ contracts:
       - mock-geban/payloads/bando-concorso-invalid.json
 
 api_documentation:
-  - openapi_ref: specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml
+  - openapi_ref: specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml
     api_scope: GEBAN
     spec_owner: specs/001-catalogo-contratto-geban
     endpoints:

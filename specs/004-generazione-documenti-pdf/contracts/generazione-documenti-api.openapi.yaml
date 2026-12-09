@@ -4,7 +4,7 @@ info:
   version: 0.4.0
   description: >
     Sostituisce la risposta simulata storica di 001 (GenerazioneDocumentoResponse,
-    ora ritirata in geban-catalog-api.openapi.yaml). Produce un PDF reale; dal
+    ora ritirata in catalogo-generazione-api.openapi.yaml). Produce un PDF reale; dal
     2026-10-07 il PDF non porta piu' la marcatura TEST ne' il titolo del modello
     (il titolo resta nei metadati). Una sola chiamata basta per ottenere il file.
     Dalla 0.4.0 (spec 013) GEMODO non conserva il PDF e non blocca piu' le

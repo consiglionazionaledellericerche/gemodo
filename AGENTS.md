@@ -12,7 +12,7 @@ Le pagine in `docs/` descrivono il sistema per integratori, utenti e agenti. Pri
 - `docs/contratto-dati.md`: discovery (un discovery per integrazione, con piu' tipi documento), campi, conformita', validazione dei dati, campi ripetibili 0.8.0 proposti (spec 014).
 - `docs/integrazione-sistema-esterno.md`: flusso generico per un sistema esterno.
 - `docs/riferimento-api.md`: tutte le rotte con permessi e contratti OpenAPI, codici di errore, lacune note.
-- `docs/casi/geban.md`: valori concreti di GEBAN (prima integrazione).
+- `docs/cnr/geban.md`: valori concreti di GEBAN (prima integrazione), documentazione interna CNR; `docs/cnr/guida-bandi.md`: guida passo passo per i gestori CNR.
 
 Regole:
 

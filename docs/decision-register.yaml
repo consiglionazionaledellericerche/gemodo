@@ -390,7 +390,7 @@ decisions:
       demo-bando-concorso-standard-v1) restano etichette leggibili nei manifest di
       qualita', non il formato dell'API.
     impatto: >
-      contratto API della 001 (specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml,
+      contratto API della 001 (specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml,
       v0.2.0); rischio residuo: se GEBAN richiedera' un identificativo stringa, sara'
       un cambio breaking sul contratto pubblicato, da coordinare come nuova versione
       major dell'OpenAPI, non una modifica silenziosa.
@@ -436,7 +436,7 @@ decisions:
       introduce nuovi codici errore funzionali (distinzione fuori-perimetro vs nel
       perimetro senza modello) da documentare esplicitamente, non un'estensione
       silenziosa. Rischio residuo: il contratto OpenAPI pubblicato
-      (specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml) va
+      (specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml) va
       aggiornato in modo coordinato con GEBAN quando i nuovi codici errore vengono
       introdotti in implementazione.
     fase_bloccante: PLAN

@@ -1,7 +1,11 @@
 <header class="mm-page-header mb-3">
   <div>
     <div class="mm-testata">
-      <h1>{{ modalitaModifica ? 'Modifica policy dati' : 'Policy dati da struttura GEBAN' }}</h1>
+      <h1>
+        {{
+          modalitaModifica ? 'Modifica policy dati' : 'Policy dati dalla struttura del gestionale'
+        }}
+      </h1>
       <nav class="mm-breadcrumb" aria-label="Percorso">
         <a routerLink="/configurazione">Impostazioni</a>
         <span class="mx-1">/</span>
@@ -41,10 +45,10 @@
     <legend>Carica o esporta come JSON</legend>
     <p class="td-hint">
       Più veloce che compilare riga per riga: incolla qui un JSON con tipologie/profili/campi (anche
-      dall'esempio ricevuto da GEBAN) e premi "Applica JSON" - riempie automaticamente la form
-      sotto, dove poi puoi correggere a mano quali campi sono obbligatori. "Esporta" fa il percorso
-      inverso: prende quello che hai compilato nella form e lo mostra qui come JSON, da copiare o
-      salvare.
+      dall'esempio ricevuto dal sistema gestionale) e premi "Applica JSON" - riempie automaticamente
+      la form sotto, dove poi puoi correggere a mano quali campi sono obbligatori. "Esporta" fa il
+      percorso inverso: prende quello che hai compilato nella form e lo mostra qui come JSON, da
+      copiare o salvare.
     </p>
     <textarea
       class="form-control td-mono td-json-textarea"
@@ -304,7 +308,7 @@
       <legend>Campi del contratto dati</legend>
       <p class="td-hint">
         "Obbligatorio" marca i campi che il payload di generazione deve sempre contenere; i campi
-        non spuntati restano opzionali nel contratto dati esposto a GEBAN.
+        non spuntati restano opzionali nel contratto dati esposto al sistema gestionale.
       </p>
       @for (campo of campi.controls; track $index) {
         <div

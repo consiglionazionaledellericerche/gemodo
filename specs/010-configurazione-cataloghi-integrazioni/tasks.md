@@ -83,7 +83,7 @@ fanno parte dei prerequisiti bloccanti per rispettare il gate contract-first.
       fisso di livelli (es. "sempre tipologia poi profilo") — coerente con
       `NodoCategorizzazione` in
       `specs/010-configurazione-cataloghi-integrazioni/contracts/
-      geban-discovery-endpoint.openapi.yaml`. L'unica parte a forma fissa e'
+      discovery-endpoint.openapi.yaml`. L'unica parte a forma fissa e'
       il singolo campo (`CampoContrattoDati`), letto solo sui nodi foglia.
       L'adapter HTTP e' ora verificato anche sul vero endpoint GEBAN;
       la selezione runtime dell'adapter nel builder resta T041. `AdapterLocale`
@@ -1014,7 +1014,7 @@ zero, e' possibile?". Risposta misurata: **no**. Vedi FR-029 e `002` FR-018.
       `(codice_contesto, codice)`
 
 - [x] T114 (`discovery/schemas.py`, `discovery/adapter_http.py`, `builder/service.py`,
-      migration `0021`, contratto `geban-discovery-endpoint.openapi.yaml` 0.7.0;
+      migration `0021`, contratto `discovery-endpoint.openapi.yaml` 0.7.0;
       test in `backend/tests/discovery/test_discovery.py`,
       `backend/tests/builder/test_builder_flow_api.py`,
       `backend/tests/integration/test_migrazione_campo_senza_lingua_0021.py`)

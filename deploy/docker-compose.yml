@@ -19,6 +19,7 @@ services:
     environment:
       KEYCLOAK_ISSUER_URL: ${KEYCLOAK_ISSUER_URL:?impostare KEYCLOAK_ISSUER_URL}
       KEYCLOAK_CLIENT_ID: ${KEYCLOAK_FRONTEND_CLIENT_ID:-gemodo-frontend}
+      GEMODO_DOCUMENTAZIONE_ENTE: ${GEMODO_DOCUMENTAZIONE_ENTE:-}
     ports:
       - "${GEMODO_PORTA:-8080}:80"
     depends_on:

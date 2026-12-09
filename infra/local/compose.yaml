@@ -84,6 +84,7 @@ services:
       GEMODO_API_BASE_URL: http://backend:8000
       KEYCLOAK_ISSUER_URL: ${KEYCLOAK_ISSUER_URL:-https://sso.test.si.cnr.it/auth/realms/cnr}
       KEYCLOAK_CLIENT_ID: ${KEYCLOAK_FRONTEND_CLIENT_ID:-gemodo-frontend}
+      GEMODO_DOCUMENTAZIONE_ENTE: ${GEMODO_DOCUMENTAZIONE_ENTE:-cnr}
     ports:
       - "4200:4200"
     depends_on:

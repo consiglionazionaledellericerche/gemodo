@@ -37,7 +37,7 @@ design-angular-kit / Bootstrap Italia. Nessuna dipendenza nuova
 e [`contracts/builder-multiplo.openapi.yaml`](./contracts/builder-multiplo.openapi.yaml),
 da fondere nei contratti pubblicati (`backend/app/quality/openapi_docs.py`)
 prima del codice. Discovery: `info.version` 0.8.0 nel contratto
-`geban-discovery-endpoint.openapi.yaml` e schema in
+`discovery-endpoint.openapi.yaml` e schema in
 [`contracts/discovery-0.8.0.schema.json`](./contracts/discovery-0.8.0.schema.json).
 Formato: [`contracts/formato-tabella.md`](./contracts/formato-tabella.md).
 Catalogo errori: un codice nuovo, `CODICE_ELEMENTO_DUPLICATO`

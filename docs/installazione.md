@@ -103,9 +103,8 @@ accesso** (passo 6): Keycloak dice *chi è* l'utente, GEMODO decide *che cosa
 può fare*. Un ruolo diretto da solo non basta per lavorare sui modelli: serve
 il ruolo **dentro un contesto**.
 
-> Al CNR il claim `contexts` lo produce il sistema di autorizzazione dell'ente
-> ([caso GEBAN](casi/geban.md#accessi)). Se il vostro realm lo produce già,
-> saltate la parte sul claim.
+> Se nel vostro ente il claim `contexts` lo produce già un sistema di
+> autorizzazione collegato al realm, saltate la parte sul claim.
 
 ### 3.1 Con lo script (consigliato)
 
@@ -194,8 +193,8 @@ e compilare `deploy/.env`. Il file non va nel repository (è in `.gitignore`).
 | `KEYCLOAK_ISSUER_URL` | `https://sso.ente.example.org/realms/ente` | Deve coincidere **esattamente** con il campo `iss` dei token. Le chiavi di firma si leggono da `<issuer>/protocol/openid-connect/certs` |
 
 Il compose si ferma con un messaggio se mancano. Attenzione: fuori dal compose
-i valori predefiniti nel codice puntano all'ambiente di prova del CNR, quindi
-vanno sempre impostati.
+i valori predefiniti nel codice puntano all'ambiente di prova di chi sviluppa
+GEMODO, quindi vanno sempre impostati.
 
 ### Identità
 
@@ -203,6 +202,7 @@ vanno sempre impostati.
 |---|---|---|
 | `KEYCLOAK_AUDIENCE` | `gemodo-backend` | Client da cui si leggono i ruoli applicativi |
 | `KEYCLOAK_FRONTEND_CLIENT_ID` | `gemodo-frontend` | Client di login dell'interfaccia |
+| `GEMODO_DOCUMENTAZIONE_ENTE` | vuoto | Codice di un ente (per esempio `cnr`) le cui pagine interne compaiono nel menu Documentazione. Vuoto: solo la documentazione generica |
 | `GEMODO_ALLOWED_INTERACTIVE_CLIENTS` | `gemodo-frontend` | Client di login ammessi, separati da virgola. Gli altri client (per esempio quello di un gestionale) si ammettono dal profilo di accesso |
 | `KEYCLOAK_JWKS_URL` | vuoto | Solo se le chiavi non stanno nel percorso standard |
 

@@ -15,10 +15,15 @@ export interface RuntimeConfig {
   readonly keycloakClientId: string;
   /**
    * Link to the separately-deployed external documentation (deploy/coolify-test/,
-   * GEBAN discovery/auth docs) shown in the shell footer. Undefined/empty hides
+   * integration-specific docs) shown in the shell footer. Undefined/empty hides
    * the link - only set once that deployment has a real URL.
    */
   readonly externalDocsUrl?: string;
+  /**
+   * Codice dell'ente (per esempio `cnr`) le cui sezioni interne compaiono nel
+   * menu Documentazione. Vuoto: solo la documentazione generica.
+   */
+  readonly documentazioneEnte?: string;
 }
 
 export const RUNTIME_CONFIG = new InjectionToken<RuntimeConfig>('RUNTIME_CONFIG');

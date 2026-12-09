@@ -34,7 +34,7 @@ stata generalizzata: e' stata cancellata da `010` FR-016.
 
 **Input**: Design documents from `specs/001-catalogo-contratto-geban/`
 
-**Prerequisites**: `plan.md`, `spec.md`, `research.md`, `data-model.md`, `contracts/geban-catalog-api.openapi.yaml`, `quickstart.md`
+**Prerequisites**: `plan.md`, `spec.md`, `research.md`, `data-model.md`, `contracts/catalogo-generazione-api.openapi.yaml`, `quickstart.md`
 
 **Tests**: Included. The feature is contract-first and the plan requires pytest, httpx/FastAPI TestClient and Testcontainers PostgreSQL (or a real local PostgreSQL when Testcontainers/Docker is unavailable).
 
@@ -298,7 +298,7 @@ invalid payload produce predictable error codes and messages.
 **Purpose**: Align documentation, contracts and quickstart validation.
 
 - [x] T068 [P] Update OpenAPI examples reflecting `lingua`/`bando_inglese` in
-      `specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml`
+      `specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml`
       (structure already updated 2026-07-29; add runtime-verified examples once the
       endpoints exist)
 - [x] T069 [P] Update quickstart with concrete local FastAPI commands, replacing the
@@ -638,7 +638,7 @@ trovato il 2026-09-14 (allow-list mai collegata alle route reali) e' chiuso.
 ## Phase 10: Polish & Cross-Cutting Concerns (secondo incremento)
 
 - [ ] T103 [P] Aggiornare
-      `specs/001-catalogo-contratto-geban/contracts/geban-catalog-api.openapi.yaml`
+      `specs/001-catalogo-contratto-geban/contracts/catalogo-generazione-api.openapi.yaml`
       con `PROFILO_INTEGRAZIONE_NON_ABILITATO` (esempio errore, status 403)
 - [ ] T104 [P] Aggiungere uno scenario dedicato in
       `specs/001-catalogo-contratto-geban/quickstart.md` per il perimetro
@@ -652,7 +652,7 @@ trovato il 2026-09-14 (allow-list mai collegata alle route reali) e' chiuso.
       `docs/decision-register.yaml` per riflettere lo stato effettivamente
       implementato (oggi descrivono solo la direzione confermata)
 - [x] T108 *(2026-09-15, `DEC-001-RITIRO-ENDPOINT-CLASSIFICAZIONE`; verificato il 2026-09-22: le tre operazioni non sono nel contratto, le route non sono in `backend/app/catalog/api.py`, i due file di test non esistono e nessun consumatore le referenzia. Il manifest `infra/local/quality-readiness.local.yaml` le dichiarava ancora: corretto, con un contract test che ora confronta gli endpoint dichiarati con le `paths` dell'OpenAPI)* Ritirare da
-      `contracts/geban-catalog-api.openapi.yaml` le tre operazioni
+      `contracts/catalogo-generazione-api.openapi.yaml` le tre operazioni
       `listTipiDocumento`, `listProfiliDocumento`, `getClassificazioneDocumento`
       (`/catalogo/tipi-documento`, `/catalogo/tipi-documento/{codice}/profili`,
       `/catalogo/tipi-documento/{codice}/classificazione`), rimuovere le relative

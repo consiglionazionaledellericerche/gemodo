@@ -133,7 +133,7 @@ specs/010-configurazione-cataloghi-integrazioni/
 ├── data-model.md
 ├── contracts/
 │   ├── configurazione-cataloghi-api.openapi.yaml   # API amministrativa GEMODO (FR-001..FR-009), gate pre-runtime
-│   └── geban-discovery-endpoint.openapi.yaml       # contratto che GEBAN deve implementare (non un'API GEMODO), consegnato 2026-09-15 come deliverable manuale prima ancora dell'implementazione di FR-006
+│   └── discovery-endpoint.openapi.yaml       # contratto che GEBAN deve implementare (non un'API GEMODO), consegnato 2026-09-15 come deliverable manuale prima ancora dell'implementazione di FR-006
 └── tasks.md
 ```
 
@@ -291,7 +291,7 @@ Output:
 
 - [data-model.md](./data-model.md)
 - [contracts/configurazione-cataloghi-api.openapi.yaml](./contracts/configurazione-cataloghi-api.openapi.yaml)
-- [contracts/geban-discovery-endpoint.openapi.yaml](./contracts/geban-discovery-endpoint.openapi.yaml)
+- [contracts/discovery-endpoint.openapi.yaml](./contracts/discovery-endpoint.openapi.yaml)
 
 Pending planned outputs, tracked in `tasks.md`:
 

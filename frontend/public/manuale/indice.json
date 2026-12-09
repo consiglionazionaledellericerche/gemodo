@@ -8,6 +8,16 @@
           "slug": "cos-e-gemodo",
           "titolo": "Cos'è GEMODO",
           "sorgente": "cos-e-gemodo.md"
+        },
+        {
+          "slug": "linee-guida-agid",
+          "titolo": "Linee guida AgID, trasparenza e accessibilità",
+          "sorgente": "linee-guida-agid.md"
+        },
+        {
+          "slug": "open-data",
+          "titolo": "Open data e accesso via software",
+          "sorgente": "open-data.md"
         }
       ]
     },
@@ -89,7 +99,7 @@
         },
         {
           "titolo": "Swagger: Catalogo e generazione (sistemi esterni)",
-          "href": "/docs/geban-catalog"
+          "href": "/docs/catalogo-generazione"
         },
         {
           "titolo": "Swagger: Generazione documenti",
@@ -101,7 +111,7 @@
         },
         {
           "titolo": "Swagger: Discovery da esporre (sistema esterno)",
-          "href": "/docs/geban-discovery-endpoint"
+          "href": "/docs/discovery"
         },
         {
           "titolo": "Swagger: Builder: modelli e versioni",
@@ -126,20 +136,26 @@
       ]
     },
     {
-      "codice": "casi",
-      "titolo": "Casi di integrazione",
+      "codice": "cnr",
+      "titolo": "CNR: bandi di concorso con GEBAN",
       "pagine": [
         {
-          "slug": "casi-geban",
-          "titolo": "GEBAN: bandi di concorso",
-          "sorgente": "casi/geban.md"
+          "slug": "cnr-guida-bandi",
+          "titolo": "Guida: i modelli dei bandi",
+          "sorgente": "cnr/guida-bandi.md"
         },
         {
-          "slug": "presa-atto-geban-dimensioni-catalogo",
+          "slug": "cnr-geban",
+          "titolo": "GEBAN: dati tecnici",
+          "sorgente": "cnr/geban.md"
+        },
+        {
+          "slug": "cnr-presa-atto-geban-dimensioni-catalogo",
           "titolo": "GEBAN: dimensioni nel catalogo",
-          "sorgente": "presa-atto-geban-dimensioni-catalogo.md"
+          "sorgente": "cnr/presa-atto-geban-dimensioni-catalogo.md"
         }
-      ]
+      ],
+      "ente": "cnr"
     }
   ]
 }

@@ -3,8 +3,8 @@
 Questa pagina descrive GEMODO come sistema generico: cosa fa, da quali parti è
 composto, quali concetti gestisce, cosa conserva e cosa legge dal vivo, e
 soprattutto **come si estende a nuovi tipi di documento e a nuovi sistemi senza
-modificare il codice**. I casi concreti, a partire da GEBAN, sono nella sezione
-[Casi di integrazione](casi/geban.md).
+modificare il codice**. Gli esempi usano un gestionale dei bandi di concorso,
+con contesto `bandi`: il primo caso reale per cui GEMODO è nato.
 
 Stato descritto: 2026-10-07.
 
@@ -39,7 +39,7 @@ a chi li ha chiesti e ne tiene una traccia verificabile.
 | **Frontend** | Builder dei modelli, area di amministrazione, documentazione. Non ha logica di autorizzazione propria: mostra ciò che il backend autorizza. |
 | **Backend** | API, autorizzazione, lettura del discovery, validazione, impaginazione e generazione del PDF, registri. |
 | **PostgreSQL** | Configurazione, modelli e versioni, policy, registri. Le migrazioni sono applicate dal backend all'avvio. |
-| **Server di identità (Keycloak)** | Autentica utenti e sistemi; il token porta i ruoli applicativi e, nel claim `contexts`, i ruoli per contesto. Al CNR il claim lo popola ACE ([caso GEBAN](casi/geban.md)). |
+| **Server di identità (Keycloak)** | Autentica utenti e sistemi; il token porta i ruoli applicativi e, nel claim `contexts`, i ruoli per contesto. Lo popola il sistema di autorizzazione dell'ente, o Keycloak stesso ([Installare e configurare](installazione.md#3-preparare-keycloak)). |
 | **Endpoint discovery** | Uno per integrazione, esposto dal sistema esterno: descrive il suo dominio. |
 
 Il backend accede al discovery attraverso una **porta** (`PortaDiscovery`) con un
@@ -51,7 +51,7 @@ locale.
 ## 3. Modello concettuale
 
 ```text
-Contesto (es. "geban")
+Contesto (es. "bandi")
  └─ Integrazione  ── URL discovery, profilo di accesso (ruoli, client)
      └─ Tipo documento (es. BANDO_CONCORSO)         ┐
          └─ Albero di categorizzazione, profondità  │ letti dal vivo
@@ -126,10 +126,10 @@ ripiego.
 
 Esempi:
 
-- **Un tipo in più nello stesso sistema.** GEBAN aggiunge
+- **Un tipo in più nello stesso sistema.** Il gestionale dei bandi aggiunge
   `CONTRATTO_COLLABORAZIONE` al proprio discovery, accanto a `BANDO_CONCORSO`.
   Un discovery dichiara quanti tipi documento vuole: alla verifica successiva
-  il nuovo tipo è disponibile ai gestori del contesto `geban`.
+  il nuovo tipo è disponibile ai gestori del contesto `bandi`.
 - **Un altro ufficio con un proprio sistema.** Il sistema espone il suo
   discovery nello stesso formato. L'amministratore crea l'integrazione nel
   contesto di quell'ufficio e la verifica, e i gestori di quel contesto creano i

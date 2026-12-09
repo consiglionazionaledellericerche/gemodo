@@ -10,8 +10,8 @@ Tutto si trova sotto **Impostazioni**.
 1. **Dati del contesto**:
     - nome del contesto e sigla;
     - **nome del contesto nel token**: deve coincidere con il contesto che il
-      sistema di autenticazione CNR mette nel token degli utenti e dei sistemi,
-      per esempio `geban`, altrimenti nessuno riceverà permessi qui;
+      sistema di autenticazione dell'ente mette nel token degli utenti e dei
+      sistemi, per esempio `bandi`, altrimenti nessuno riceverà permessi qui;
     - referente tecnico e dimensioni previste.
 2. **Struttura di esempio**: si descrive la forma attesa (tipologie, profili,
    campi) e GEMODO genera il JSON da consegnare al team che deve costruire
@@ -52,8 +52,8 @@ Decide chi può fare cosa nel contesto dell'integrazione.
   consultazione, generazione, gestione modelli.
 - **Client ammessi**: i sistemi (client tecnici) autorizzati a chiamare le API
   per questo contesto, oltre al client di accesso di GEMODO.
-- **Copia il profilo di**: parte dal profilo di un'altra integrazione, per
-  esempio GEBAN.
+- **Copia il profilo di**: parte dal profilo di un'altra integrazione già
+  configurata.
 
 Le modifiche valgono dalla richiesta successiva: una revoca è immediata.
 
@@ -99,7 +99,7 @@ Lo storico è visibile solo agli amministratori e mostra, dal più recente:
   rimosse, passaggi di stato, eliminazione, documenti generati;
 - **su quale versione** e **da dove**: *Interfaccia* se l'azione è stata fatta
   da GEMODO, *API* se è arrivata da un altro sistema (per esempio una
-  generazione chiesta da GEBAN).
+  generazione chiesta dal gestionale dei bandi).
 
 In cima, **Chi ci ha lavorato** riassume le persone con il numero di azioni e
 l'ultima; un clic su una persona filtra l'elenco. Si può filtrare anche per tipo

@@ -184,7 +184,7 @@ example:
       resettable: true
       contains_real_or_sensitive_data: false
   api_documentation:
-    - openapi_ref: infra/openapi/geban-catalog-api.openapi.yaml
+    - openapi_ref: infra/openapi/catalogo-generazione-api.openapi.yaml
       api_scope: GEBAN
       spec_owner: specs/001-catalogo-contratto-geban
       endpoints:
