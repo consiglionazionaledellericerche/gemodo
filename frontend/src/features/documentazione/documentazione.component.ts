@@ -29,6 +29,11 @@ import {
  * integrazione, API e progetto, lette da public/manuale/ (copie di docs/ riallineate da
  * scripts/sync-documentazione.mjs). File statici: niente token, niente backend.
  */
+// Menu e pagine hanno nomi fissi: senza ricontrollarli, dopo un deploy il
+// browser mostrava la copia vecchia dalla sua cache. Con l'ETag di nginx, se
+// non sono cambiati il server risponde 304 senza ritrasmetterli.
+const RICONTROLLA: RequestInit = { cache: 'no-cache' };
+
 @Component({
   selector: 'app-documentazione',
   standalone: true,
@@ -51,7 +56,7 @@ export class DocumentazioneComponent {
 
   constructor() {
     afterNextRender(() => {
-      fetch(`${BASE_MANUALE}/indice.json`)
+      fetch(`${BASE_MANUALE}/indice.json`, RICONTROLLA)
         .then((risposta) => {
           if (!risposta.ok) throw new Error(String(risposta.status));
           return risposta.json() as Promise<IndiceManuale>;
@@ -81,7 +86,7 @@ export class DocumentazioneComponent {
     }
     const numero = ++this.richiesta;
     this.errore.set(null);
-    fetch(`${BASE_MANUALE}/${pagina.slug}.md`)
+    fetch(`${BASE_MANUALE}/${pagina.slug}.md`, RICONTROLLA)
       .then((risposta) => {
         if (!risposta.ok) throw new Error(String(risposta.status));
         return risposta.text();
