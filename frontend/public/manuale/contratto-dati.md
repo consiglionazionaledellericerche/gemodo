@@ -228,8 +228,8 @@ Ogni tipo si cerca nel catalogo per conto proprio, per esempio
 **Un altro contesto.** Se gli stessi contratti li gestisse un altro ufficio,
 con il proprio sistema e i propri utenti, `CONTRATTO_COLLABORAZIONE` starebbe
 nel discovery di quel sistema invece che in quello di GEBAN. L'amministratore
-creerebbe un'integrazione nel contesto `altro-ufficio` e ACE assegnerebbe quel
-contesto ai suoi utenti. Il JSON avrebbe la stessa forma: cambia solo chi lo
+creerebbe un'integrazione nel contesto `altro-ufficio` e il server di identità
+assegnerebbe quel contesto ai suoi utenti. Il JSON avrebbe la stessa forma: cambia solo chi lo
 espone e chi ha i permessi.
 
 ## Regole del nodo

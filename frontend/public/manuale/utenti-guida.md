@@ -26,7 +26,7 @@ Stato descritto: 9 dicembre 2026.
 
 ## 1. Accedere e preparare il collegamento (amministratori)
 
-Si entra con le credenziali CNR. La pagina iniziale mostra solo le azioni
+Si entra con le credenziali dell'ente (al CNR, quelle istituzionali). La pagina iniziale mostra solo le azioni
 permesse dal proprio ruolo.
 
 ![Pagina iniziale per un amministratore](../img/guida/01-home.png)

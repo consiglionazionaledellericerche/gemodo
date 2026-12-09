@@ -24,6 +24,7 @@ nav:
       - Creare E Pubblicare Un Modello: utenti/modelli.md
       - Amministrare Integrazioni E Contesti: utenti/amministrazione.md
   - Per Gli Sviluppatori:
+      - Installare E Configurare: installazione.md
       - Integrare GEMODO In Un Flusso Di Generazione: sviluppatori/flusso-generazione.md
       - Architettura E Modularita: architettura.md
       - Integrare Un Sistema Esterno: integrazione-sistema-esterno.md

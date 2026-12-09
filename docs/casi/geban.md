@@ -81,6 +81,12 @@ Note di compatibilità usate da GEBAN e accettate dal contratto:
 
 ## Accessi
 
+Al CNR il claim `contexts` del token, da cui GEMODO legge i ruoli per contesto
+([installazione, passo 3](../installazione.md#3-preparare-keycloak)), lo popola
+**ACE**, il sistema di autorizzazione centralizzato dell'ente: assegna agli utenti
+un contesto (qui `geban`) con i loro ruoli. Un'altra amministrazione ottiene lo
+stesso claim con un mapper di Keycloak.
+
 Il profilo di accesso dell'integrazione GEBAN, impostato dalla migrazione
 `0028` e modificabile da interfaccia:
 

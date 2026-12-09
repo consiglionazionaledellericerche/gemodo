@@ -42,6 +42,11 @@
       "titolo": "Per gli sviluppatori",
       "pagine": [
         {
+          "slug": "installazione",
+          "titolo": "Installare e configurare",
+          "sorgente": "installazione.md"
+        },
+        {
           "slug": "sviluppatori-flusso-generazione",
           "titolo": "Integrare GEMODO in un flusso di generazione",
           "sorgente": "sviluppatori/flusso-generazione.md"

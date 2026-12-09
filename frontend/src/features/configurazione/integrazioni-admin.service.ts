@@ -37,7 +37,7 @@ export class IntegrazioniAdminService {
     return this.api.put<IntegrazioneAdmin>(`${BASE}/${id}`, request);
   }
 
-  /** 001 T090: quali ruoli ACE del contesto concedono quali permessi GEMODO. */
+  /** 001 T090: quali ruoli del contesto concedono quali permessi GEMODO. */
   accessi(id: string): Observable<AccessiIntegrazione> {
     return this.api.get<AccessiIntegrazione>(`${BASE}/${id}/accessi`);
   }

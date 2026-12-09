@@ -103,7 +103,7 @@ pubblicano e conservano.
 | Trasparenza | D.Lgs. 33/2013 (Amministrazione trasparente) | I documenti nascono già completi e uniformi; il gestionale può pubblicarli in automatico nella sezione dedicata, senza ricopiature. |
 | Riuso del software | Linee guida AgID su acquisizione e riuso del software per la PA | Codice, contratti API e documentazione sono pensati per essere riusati da altre amministrazioni ([readiness](open-source-pa-readiness.md); licenza da confermare). |
 | Interfaccia | Linee guida di design dei servizi digitali della PA | L'interfaccia usa Bootstrap Italia, il kit di Designers Italia. |
-| Identità e permessi | Autenticazione centralizzata CNR | Accesso con le credenziali CNR (Keycloak/ACE); permessi per contesto, revocabili subito. |
+| Identità e permessi | Autenticazione centralizzata dell'ente | Accesso con le credenziali dell'ente tramite Keycloak (al CNR, ACE); permessi per contesto, revocabili subito. |
 
 ## Open data e accesso via software
 
@@ -134,7 +134,7 @@ offre.
                                                       │
  Sistema gestionale ── API con token ─────────────────┼──> servizio GEMODO (Python) ──> PostgreSQL
                                                       │          │
- Autenticazione CNR (Keycloak/ACE) <──────────────────┘          └──> discovery di ogni
+ Server di identità (Keycloak) <──────────────────────┘          └──> discovery di ogni
                                                                       sistema collegato
 ```
 

@@ -1,0 +1,74 @@
+# GEMODO - installazione in test o in produzione.
+#
+# Guida passo per passo: docs/installazione.md
+#
+#   cp deploy/gemodo.env.example deploy/.env      # poi compilare i valori
+#   docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
+#
+# Il servizio `frontend` risponde sulla porta GEMODO_PORTA (default 8080) e
+# inoltra al backend /api, /docs, /redoc e /openapi. Davanti va un reverse proxy
+# con HTTPS (quello dell'ente): GEMODO non gestisce certificati.
+
+name: gemodo
+
+services:
+  frontend:
+    build:
+      context: ../frontend
+      target: production
+    environment:
+      KEYCLOAK_ISSUER_URL: ${KEYCLOAK_ISSUER_URL:?impostare KEYCLOAK_ISSUER_URL}
+      KEYCLOAK_CLIENT_ID: ${KEYCLOAK_FRONTEND_CLIENT_ID:-gemodo-frontend}
+    ports:
+      - "${GEMODO_PORTA:-8080}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-gemodo}:${POSTGRES_PASSWORD:?impostare POSTGRES_PASSWORD}@${GEMODO_DB_HOST:-postgres}:${GEMODO_DB_PORT:-5432}/${POSTGRES_DB:-gemodo}
+      GEMODO_DB_HOST: ${GEMODO_DB_HOST:-postgres}
+      GEMODO_DB_PORT: ${GEMODO_DB_PORT:-5432}
+      KEYCLOAK_ISSUER_URL: ${KEYCLOAK_ISSUER_URL:?impostare KEYCLOAK_ISSUER_URL}
+      KEYCLOAK_AUDIENCE: ${KEYCLOAK_AUDIENCE:-gemodo-backend}
+      KEYCLOAK_FRONTEND_CLIENT_ID: ${KEYCLOAK_FRONTEND_CLIENT_ID:-gemodo-frontend}
+      GEMODO_ALLOWED_INTERACTIVE_CLIENTS: ${GEMODO_ALLOWED_INTERACTIVE_CLIENTS:-gemodo-frontend}
+      KEYCLOAK_JWKS_URL: ${KEYCLOAK_JWKS_URL:-}
+      GEMODO_USE_MOCK_PRINCIPAL: "false"
+      GEMODO_ENFORCE_CONTESTO_CONSUMATORE: "true"
+      GEMODO_ALLOW_DATABASE_RESET: ${GEMODO_ALLOW_DATABASE_RESET:-false}
+      GEMODO_INTEGRAZIONI_ALLOWLIST: ${GEMODO_INTEGRAZIONI_ALLOWLIST:-}
+      GEMODO_INTEGRAZIONI_ALLOWLIST_PRIVATO: ${GEMODO_INTEGRAZIONI_ALLOWLIST_PRIVATO:-}
+      GEMODO_CORS_ALLOWED_ORIGINS: ${GEMODO_CORS_ALLOWED_ORIGINS:-}
+    depends_on:
+      - postgres
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # Per un PostgreSQL esterno: togliere questo servizio (e `depends_on` sopra)
+  # e impostare GEMODO_DB_HOST / GEMODO_DB_PORT.
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-gemodo}
+      POSTGRES_USER: ${POSTGRES_USER:-gemodo}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?impostare POSTGRES_PASSWORD}
+    volumes:
+      - gemodo-dati:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-gemodo} -d ${POSTGRES_DB:-gemodo}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+volumes:
+  gemodo-dati:

@@ -23,4 +23,6 @@ RUN uv sync --frozen --no-dev
 
 EXPOSE 8000
 
-CMD ["sh", "-c", "until pg_isready -h postgres -p 5432; do sleep 2; done; uv run alembic upgrade head && uv run uvicorn app.main:app --host 0.0.0.0 --port 8000"]
+# Aspetta il database, applica le migrazioni, avvia le API. Host e porta del
+# database sono configurabili per chi usa un PostgreSQL esterno al compose.
+CMD ["sh", "-c", "until pg_isready -h \"${GEMODO_DB_HOST:-postgres}\" -p \"${GEMODO_DB_PORT:-5432}\"; do sleep 2; done; uv run alembic upgrade head && uv run uvicorn app.main:app --host 0.0.0.0 --port 8000"]
