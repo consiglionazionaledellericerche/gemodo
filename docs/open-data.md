@@ -2,29 +2,52 @@
 
 Per la presentazione generale vedi [Cos'è GEMODO](cos-e-gemodo.md).
 
-Tutto ciò che GEMODO gestisce è leggibile da un programma, in formati aperti e
-documentati, senza passare dall'interfaccia.
+Stato descritto: 9 dicembre 2026.
 
-| Che cosa | Formato | Stato |
+Questa pagina distingue due cose:
+
+- l'**accesso via software**: le informazioni che GEMODO espone tramite API,
+  in formati aperti e documentati, a sistemi autenticati;
+- i **dati aperti**: dati pubblicati con licenza aperta e metadati, ai sensi
+  delle Linee guida AgID sui dati aperti. GEMODO oggi non produce dati aperti.
+
+## Accesso via software
+
+Tutte le rotte richiedono un token OpenID Connect e i permessi del contesto.
+
+| Informazione | Formato | Rotta o contratto |
 |---|---|---|
-| Documento generato | PDF, con riferimento documentale nei metadati | Disponibile |
-| Elenco dei modelli pubblicati (catalogo) | JSON, via API | Disponibile |
-| Dati richiesti da un modello | JSON con JSON Schema, via API | Disponibile |
-| Struttura e testo del modello | JSON nel formato aperto `GEMODO_DOCUMENT_V1`, via API | Disponibile |
-| Struttura dei documenti del gestionale | JSON (discovery), via API | Disponibile |
-| Registro attività | JSON e CSV, via API (amministratori) | Disponibile |
-| Descrizione delle API | OpenAPI 3, con Swagger e ReDoc | Disponibile |
-| Altri formati del documento generato (per esempio HTML, ODT o DOCX, PDF/A, JSON del documento compilato) | — | **Non ancora disponibili** |
+| Documento generato | PDF, con riferimento documentale nei metadati | `POST /api/v1/documenti/genera` |
+| Modelli pubblicati (catalogo) | JSON | `GET /api/v1/catalogo/modelli` |
+| Campi richiesti da una versione del modello | JSON: elenco dei campi (tipo, obbligatorietà, vincoli) e JSON Schema per la validazione dei dati (proprietà `schema`) | `GET /api/v1/catalogo/modelli/{modelloVersioneId}/campi-richiesti` |
+| Struttura e testo del modello | JSON nel formato `GEMODO_DOCUMENT_V1` ([formato documentale](formato-documentale.md)) | contratto `builder-modelli` |
+| Struttura dei documenti del sistema collegato | JSON (discovery, [contratto dati](contratto-dati.md)) | contratto `builder-discovery` |
+| Registro attività | JSON e CSV, solo amministratori | contratto `registro-attivita-admin` |
+| Descrizione delle API | OpenAPI 3, con Swagger UI e ReDoc | `/docs` |
 
-Poiché il modello è conservato in un formato strutturato e non come file di
-impaginazione, aggiungere un formato di uscita significa aggiungere un modo di
-**disegnare** gli stessi blocchi, non rifare i modelli. La voce *Esporta
-.docx* è già nel menu dell'editor ma è disattivata finché il servizio non la
-offre.
+Rotte, permessi e codici di errore: [Riferimento API](riferimento-api.md).
 
-Il percorso verso le 5 stelle dei dati aperti (CSV per le tabelle, JSON-LD,
-Linked Open Data) è descritto in
-[Linee guida AgID, trasparenza e accessibilità](linee-guida-agid.md#accessibilita-e-formati-aperti-spec-022-in-sviluppo):
-è una spec in sviluppo.
+## Formati del documento generato
 
-Le rotte e i contratti delle API sono nel [Riferimento API](riferimento-api.md).
+| Formato | Stato |
+|---|---|
+| PDF | Disponibile. Non conforme a PDF/UA (vedi sotto) |
+| PDF/UA, PDF/A | Non disponibili |
+| HTML | Non disponibile |
+| ODT | Non disponibile. La voce *Esporta .docx* dell'editor è disattivata; l'Allegato B delle Linee guida AgID sui dati aperti indica ODF (ODT) come formato aperto per i documenti |
+| CSV delle tabelle | Non disponibile |
+| JSON dei dati del documento | Non restituito: i dati sono presenti solo nella richiesta di generazione |
+
+Il modello è conservato come struttura a blocchi e non come file di
+impaginazione: un nuovo formato di uscita richiede un nuovo componente di
+resa degli stessi blocchi, senza modifiche ai modelli esistenti.
+
+## Dati aperti
+
+Le Linee guida AgID sui dati aperti (determinazione AgID n. 183/2023,
+Requisito 2) richiedono i dati in formato aperto almeno al livello 3 del
+modello a cinque stelle; un PDF vale il livello 1. Il percorso verso il
+livello 3 e i livelli 4 e 5 (CSV, JSON, JSON-LD, Linked Open Data), con i
+riferimenti normativi, è in
+[Linee guida AgID, trasparenza e accessibilità](linee-guida-agid.md#accessibilita-e-formati-aperti-spec-022-in-sviluppo)
+(spec 022, in sviluppo, fase di analisi).
