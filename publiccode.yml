@@ -5,7 +5,7 @@
 publiccodeYmlVersion: '0'
 
 name: GEMODO
-url: 'https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo'
+url: 'https://github.com/consiglionazionaledellericerche/gemodo'
 softwareVersion: 0.1.0
 releaseDate: '2026-12-09'
 developmentStatus: beta
@@ -55,8 +55,8 @@ description:
     shortDescription: >-
       Modelli di documento versionati, compilati da altri software con i
       propri dati per generare documenti PDF conformi.
-    documentation: 'https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo/tree/main/docs'
-    apiDocumentation: 'https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo/blob/main/docs/riferimento-api.md'
+    documentation: 'https://github.com/consiglionazionaledellericerche/gemodo/tree/main/docs'
+    apiDocumentation: 'https://github.com/consiglionazionaledellericerche/gemodo/blob/main/docs/riferimento-api.md'
     longDescription: >
       GEMODO permette a un ufficio di scrivere una volta il modello di un
       documento, per esempio un bando di concorso, e di lasciare che sia un

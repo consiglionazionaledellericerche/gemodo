@@ -87,7 +87,7 @@ aggiornamenti e backup.
 In sintesi, con un Keycloak già disponibile:
 
 ```bash
-git clone https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo.git gemodo && cd gemodo
+git clone https://github.com/consiglionazionaledellericerche/gemodo.git gemodo && cd gemodo
 
 # client, ruoli e claim "contexts" nel realm dell'ente
 KC_ADMIN_PASSWORD='...' python3 deploy/keycloak/configura_keycloak.py \

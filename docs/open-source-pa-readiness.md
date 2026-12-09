@@ -12,7 +12,7 @@ Stato aggiornato al 9 dicembre 2026.
 
 | Tema | Scelta | Perché |
 |---|---|---|
-| Licenza del codice | **AGPL-3.0-or-later** ([LICENSE](https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo/blob/main/LICENSE)) | È la licenza di cool-jconon, l'altro software del CNR per i concorsi, e quella che le linee guida (par. 3.5.3) indicano per il software usato via browser |
+| Licenza del codice | **AGPL-3.0-or-later** ([LICENSE](https://github.com/consiglionazionaledellericerche/gemodo/blob/main/LICENSE)) | È la licenza di cool-jconon, l'altro software del CNR per i concorsi, e quella che le linee guida (par. 3.5.3) indicano per il software usato via browser |
 | Licenza della documentazione | **CC-BY-4.0** | Indicata dalle linee guida per la documentazione tecnica |
 | Titolare del copyright | Consiglio Nazionale delle Ricerche | Art. 69 c. 2 CAD: il titolare è l'amministrazione |
 | Intestazione dei sorgenti | `SPDX-FileCopyrightText` e `SPDX-License-Identifier` in ogni file sorgente | Obbligo dell'Allegato A |
@@ -45,14 +45,18 @@ Fatto:
 
 Da fare, fuori dal codice (decisioni e azioni del CNR):
 
-- [ ] **Repository nell'organizzazione del CNR** (per esempio
-  `github.com/consiglionazionaledellericerche`), con accesso amministrativo
-  dell'ente. Poi aggiornare l'indirizzo in `publiccode.yml`, nel README e in
-  `CODICE_SORGENTE_URL` (`frontend/src/app/shell/shell.component.ts`).
-- [ ] **Storia dei commit**: la storia attuale contiene documenti e
-  configurazioni di lavoro rimossi ora. Per la pubblicazione nel repository
-  istituzionale conviene partire da una storia nuova. La verifica dei
-  segreti va ripetuta subito prima della pubblicazione.
+- [x] **Repository nell'organizzazione del CNR**: trasferito il 9 dicembre 2026
+  in [`github.com/consiglionazionaledellericerche/gemodo`](https://github.com/consiglionazionaledellericerche/gemodo);
+  indirizzo aggiornato in `publiccode.yml`, nel README, nella guida di
+  installazione e in `CODICE_SORGENTE_URL`. Il lavoro quotidiano e i deploy
+  restano sul repository di baltig.
+- [x] **Storia dei commit**: mantenuta. Il repository era già pubblico, quindi
+  una storia nuova non avrebbe nascosto nulla; `gitleaks` non trova segreti.
+  La verifica va ripetuta prima di ogni rilascio.
+- [ ] **Sito GitHub Pages**: il workflow `pages.yml` pubblica con MkDocs una
+  versione della documentazione ferma a luglio 2026. Da disattivare (serve un
+  amministratore dell'organizzazione) o da riattivare dopo aver tolto da
+  `mkdocs.yml` le pagine interne del CNR e di progetto.
 - [ ] **Indirizzi email**: sostituire il contatto personale in `SECURITY.md`,
   `CODE_OF_CONDUCT.md` e `publiccode.yml` con una casella di servizio, se il
   CNR ne prevede una.
