@@ -21,6 +21,7 @@ import { ApiClient } from '../../shared/api-client';
 import { AnteprimaPdfComponent } from './anteprima-pdf.component';
 import type { VoceSegnaposto } from './menu-segnaposto.component';
 import { MenuTabellaComponent } from './menu-tabella.component';
+import { GuidaBuilderComponent } from './guida-builder.component';
 import { CorniceAnteprimaComponent } from './cornice-anteprima.component';
 import { NOMI_MASCHERE, urlCornice, type CorniceModello } from './cornice.model';
 import {
@@ -179,6 +180,7 @@ const AZIONI_VERSIONE: Record<string, AzioneVersione> = {
     EditorSezioneComponent,
     CorniceAnteprimaComponent,
     MenuTabellaComponent,
+    GuidaBuilderComponent,
   ],
   host: {
     // Annulla e ripeti anche quando il fuoco e' su un pulsante della toolbar.
@@ -235,6 +237,7 @@ const AZIONI_VERSIONE: Record<string, AzioneVersione> = {
             Crea versione inglese
           </button>
         }
+        <app-guida-builder [iniziale]="multiplo() ? 'multiplo' : 'converti'" />
         <details class="altre-azioni" data-altre-azioni #altreAzioni>
           <summary class="btn btn-sm">Altre azioni</summary>
           <div class="menu-azioni" role="menu">

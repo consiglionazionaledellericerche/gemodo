@@ -1,12 +1,28 @@
 {
   "sezioni": [
     {
+      "codice": "introduzione",
+      "titolo": "Introduzione",
+      "pagine": [
+        {
+          "slug": "cos-e-gemodo",
+          "titolo": "Cos'è GEMODO",
+          "sorgente": "cos-e-gemodo.md"
+        }
+      ]
+    },
+    {
       "codice": "utenti",
       "titolo": "Per gli utenti",
       "pagine": [
         {
+          "slug": "utenti-guida",
+          "titolo": "Guida illustrata passo passo",
+          "sorgente": "utenti/guida.md"
+        },
+        {
           "slug": "utenti-introduzione",
-          "titolo": "Introduzione a GEMODO",
+          "titolo": "Accesso, permessi e menu",
           "sorgente": "utenti/introduzione.md"
         },
         {
@@ -22,9 +38,14 @@
       ]
     },
     {
-      "codice": "architettura",
-      "titolo": "Architettura e integrazione",
+      "codice": "sviluppatori",
+      "titolo": "Per gli sviluppatori",
       "pagine": [
+        {
+          "slug": "sviluppatori-flusso-generazione",
+          "titolo": "Integrare GEMODO in un flusso di generazione",
+          "sorgente": "sviluppatori/flusso-generazione.md"
+        },
         {
           "slug": "architettura",
           "titolo": "Architettura e modularita",
@@ -49,29 +70,7 @@
           "slug": "formato-documentale",
           "titolo": "Formato documentale",
           "sorgente": "formato-documentale.md"
-        }
-      ]
-    },
-    {
-      "codice": "casi",
-      "titolo": "Casi di integrazione",
-      "pagine": [
-        {
-          "slug": "casi-geban",
-          "titolo": "GEBAN: bandi di concorso",
-          "sorgente": "casi/geban.md"
         },
-        {
-          "slug": "presa-atto-geban-dimensioni-catalogo",
-          "titolo": "GEBAN: dimensioni nel catalogo",
-          "sorgente": "presa-atto-geban-dimensioni-catalogo.md"
-        }
-      ]
-    },
-    {
-      "codice": "api",
-      "titolo": "API",
-      "pagine": [
         {
           "slug": "riferimento-api",
           "titolo": "Riferimento API",
@@ -118,6 +117,22 @@
         {
           "titolo": "Swagger: Registro attivita",
           "href": "/docs/registro-attivita-admin"
+        }
+      ]
+    },
+    {
+      "codice": "casi",
+      "titolo": "Casi di integrazione",
+      "pagine": [
+        {
+          "slug": "casi-geban",
+          "titolo": "GEBAN: bandi di concorso",
+          "sorgente": "casi/geban.md"
+        },
+        {
+          "slug": "presa-atto-geban-dimensioni-catalogo",
+          "titolo": "GEBAN: dimensioni nel catalogo",
+          "sorgente": "presa-atto-geban-dimensioni-catalogo.md"
         }
       ]
     },

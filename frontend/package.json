@@ -13,7 +13,8 @@
     "format:check": "prettier --check \"src/**/*.{ts,html,scss}\"",
     "format": "prettier --write \"src/**/*.{ts,html,scss}\"",
     "docs:sync": "node scripts/sync-documentazione.mjs",
-    "docs:check": "node scripts/sync-documentazione.mjs --check"
+    "docs:check": "node scripts/sync-documentazione.mjs --check",
+    "docs:screenshot": "playwright test -c playwright.guida.config.ts"
   },
   "private": true,
   "packageManager": "npm@11.4.2",

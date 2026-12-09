@@ -31,23 +31,35 @@ const CONTRATTI = [
 
 const SEZIONI = [
   {
+    codice: 'introduzione',
+    titolo: 'Introduzione',
+    pagine: [['cos-e-gemodo.md', "Cos'è GEMODO"]],
+  },
+  {
     codice: 'utenti',
     titolo: 'Per gli utenti',
     pagine: [
-      ['utenti/introduzione.md', 'Introduzione a GEMODO'],
+      ['utenti/guida.md', 'Guida illustrata passo passo'],
+      ['utenti/introduzione.md', 'Accesso, permessi e menu'],
       ['utenti/modelli.md', 'Creare e pubblicare un modello'],
       ['utenti/amministrazione.md', 'Amministrare integrazioni e contesti'],
     ],
   },
   {
-    codice: 'architettura',
-    titolo: 'Architettura e integrazione',
+    codice: 'sviluppatori',
+    titolo: 'Per gli sviluppatori',
     pagine: [
+      ['sviluppatori/flusso-generazione.md', 'Integrare GEMODO in un flusso di generazione'],
       ['architettura.md', 'Architettura e modularita'],
       ['integrazione-sistema-esterno.md', 'Integrare un sistema esterno'],
       ['contratto-dati.md', 'Contratto dati'],
       ['matrice-flussi-integrazione.md', 'Matrice flussi integrazione'],
       ['formato-documentale.md', 'Formato documentale'],
+      ['riferimento-api.md', 'Riferimento API'],
+    ],
+    collegamenti: [
+      { titolo: 'Indice dei contratti', href: '/docs' },
+      ...CONTRATTI.map(([codice, titolo]) => ({ titolo: `Swagger: ${titolo}`, href: `/docs/${codice}` })),
     ],
   },
   {
@@ -56,15 +68,6 @@ const SEZIONI = [
     pagine: [
       ['casi/geban.md', 'GEBAN: bandi di concorso'],
       ['presa-atto-geban-dimensioni-catalogo.md', 'GEBAN: dimensioni nel catalogo'],
-    ],
-  },
-  {
-    codice: 'api',
-    titolo: 'API',
-    pagine: [['riferimento-api.md', 'Riferimento API']],
-    collegamenti: [
-      { titolo: 'Indice dei contratti', href: '/docs' },
-      ...CONTRATTI.map(([codice, titolo]) => ({ titolo: `Swagger: ${titolo}`, href: `/docs/${codice}` })),
     ],
   },
   {
@@ -94,6 +97,16 @@ const SEZIONI = [
 
 const slug = (sorgente) => sorgente.replace(/\.md$/, '').replaceAll('/', '-');
 
+// Le immagini delle pagine (`![testo](img/...)`), relative a docs/: si copiano
+// con lo stesso percorso, e il manuale le chiede a /manuale/<percorso>.
+function immagini(sorgente, md) {
+  const senzaCodice = md.replace(/^```[\s\S]*?^```/gm, '');
+  return [...senzaCodice.matchAll(/!\[[^\]]*\]\(([^)\s]+)\)/g)]
+    .map(([, src]) => src)
+    .filter((src) => !/^[a-z]+:/i.test(src) && !src.startsWith('/'))
+    .map((src) => join(dirname(sorgente), src).replaceAll('\\', '/'));
+}
+
 function attesi() {
   const file = new Map();
   const indice = {
@@ -101,7 +114,12 @@ function attesi() {
       codice: sezione.codice,
       titolo: sezione.titolo,
       pagine: sezione.pagine.map(([sorgente, titolo]) => {
-        file.set(`${slug(sorgente)}.md`, readFileSync(join(DOCS, sorgente), 'utf8'));
+        const md = readFileSync(join(DOCS, sorgente), 'utf8');
+        file.set(`${slug(sorgente)}.md`, md);
+        for (const percorso of immagini(sorgente, md)) {
+          if (!existsSync(join(DOCS, percorso))) throw new Error(`immagine inesistente: ${sorgente}: ${percorso}`);
+          file.set(percorso, readFileSync(join(DOCS, percorso)));
+        }
         return { slug: slug(sorgente), titolo, sorgente };
       }),
       ...(sezione.collegamenti ? { collegamenti: sezione.collegamenti } : {}),
@@ -153,19 +171,54 @@ function linkRotti() {
   return rotti;
 }
 
-const rotti = linkRotti();
+// La guida passo passo del builder (src/features/builder/guida-builder.contenuti.ts)
+// rimanda a docs/utenti/guida.md per ancora e mostra le sue schermate: entrambe devono
+// esistere, o il collegamento si rompe senza che nessuno se ne accorga.
+function guidaBuilderRotta() {
+  const sorgente = readFileSync(resolve(qui, '../src/features/builder/guida-builder.contenuti.ts'), 'utf8');
+  const guida = readFileSync(join(DOCS, 'utenti/guida.md'), 'utf8');
+  const ids = ancore(guida);
+  const rotti = [];
+  for (const [, ancora] of sorgente.matchAll(/ancora: '([^']+)'/g)) {
+    if (!ids.has(ancora)) rotti.push(`guida-builder: ancora inesistente in docs/utenti/guida.md: #${ancora}`);
+  }
+  for (const [, immagine] of sorgente.matchAll(/immagine: '([^']+)'/g)) {
+    const percorso = `img/guida/${immagine}.png`;
+    if (!immagini('utenti/guida.md', guida).includes(percorso)) {
+      rotti.push(`guida-builder: schermata non usata da docs/utenti/guida.md, quindi non copiata: ${percorso}`);
+    }
+  }
+  return rotti;
+}
+
+const rotti = [...linkRotti(), ...guidaBuilderRotta()];
 if (rotti.length) {
-  for (const link of rotti) console.error(`ancora inesistente: ${link}`);
+  for (const link of rotti) console.error(link.startsWith('guida-builder') ? link : `ancora inesistente: ${link}`);
   process.exit(1);
 }
 
+// Tutti i file sotto public/manuale, con il percorso relativo.
+function presenti(cartella = USCITA, prefisso = '') {
+  if (!existsSync(cartella)) return [];
+  return readdirSync(cartella, { withFileTypes: true }).flatMap((voce) =>
+    voce.isDirectory()
+      ? presenti(join(cartella, voce.name), `${prefisso}${voce.name}/`)
+      : [`${prefisso}${voce.name}`],
+  );
+}
+
+const uguale = (nome, contenuto) => {
+  const percorso = join(USCITA, nome);
+  if (!existsSync(percorso)) return false;
+  return typeof contenuto === 'string'
+    ? readFileSync(percorso, 'utf8') === contenuto
+    : readFileSync(percorso).equals(contenuto);
+};
+
 const voluti = attesi();
 if (process.argv.includes('--check')) {
-  const presenti = existsSync(USCITA) ? readdirSync(USCITA) : [];
-  const diversi = [...voluti].filter(
-    ([nome, testo]) => !existsSync(join(USCITA, nome)) || readFileSync(join(USCITA, nome), 'utf8') !== testo,
-  );
-  const superflui = presenti.filter((nome) => !voluti.has(nome));
+  const diversi = [...voluti].filter(([nome, contenuto]) => !uguale(nome, contenuto));
+  const superflui = presenti().filter((nome) => !voluti.has(nome));
   if (diversi.length || superflui.length) {
     for (const [nome] of diversi) console.error(`non allineato: public/manuale/${nome}`);
     for (const nome of superflui) console.error(`superfluo: public/manuale/${nome}`);
@@ -176,6 +229,9 @@ if (process.argv.includes('--check')) {
 } else {
   rmSync(USCITA, { recursive: true, force: true });
   mkdirSync(USCITA, { recursive: true });
-  for (const [nome, testo] of voluti) writeFileSync(join(USCITA, nome), testo);
+  for (const [nome, contenuto] of voluti) {
+    mkdirSync(dirname(join(USCITA, nome)), { recursive: true });
+    writeFileSync(join(USCITA, nome), contenuto);
+  }
   console.log(`public/manuale riallineato (${voluti.size} file)`);
 }

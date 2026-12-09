@@ -2,6 +2,7 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { ApiClient } from '../../shared/api-client';
+import { GuidaBuilderComponent } from './guida-builder.component';
 import type { ApiError } from '../../shared/api-error';
 import type { components } from '../../shared/api-types/integrazioni';
 type Nodo = components['schemas']['NodoCategorizzazione'];
@@ -44,7 +45,7 @@ type ModelloOccupante = {
 
 @Component({
   standalone: true,
-  imports: [FormsModule, RouterLink],
+  imports: [FormsModule, RouterLink, GuidaBuilderComponent],
   styleUrl: './modello-crea.component.scss',
   template: `
     <header class="mm-testata testata-2a">
@@ -56,6 +57,7 @@ type ModelloOccupante = {
         <span aria-hidden="true">/</span>
         <strong>Nuovo modello</strong>
       </nav>
+      <app-guida-builder class="ms-auto" iniziale="crea" />
     </header>
     <ol class="stepper-2a" aria-label="Fasi di creazione">
       <li class="step attivo" aria-current="step"><span class="dot">1</span>Categorizzazione</li>
