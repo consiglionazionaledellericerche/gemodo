@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """T083: manager reads over registered integrations (contract T078).
 
 Real Postgres + a real local HTTP server for the "connected" integration; no mock of

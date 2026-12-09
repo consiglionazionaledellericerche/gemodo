@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Dal modello composto al PDF con i valori dentro (003 T018/T019/T021).
 
 Percorso intero su PostgreSQL reale e HTTP: compone le sezioni, pubblica,

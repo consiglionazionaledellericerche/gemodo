@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Anteprima PDF della bozza (012 US4, T034-T039).
 
 Il cuore della storia e' FR-010: l'anteprima **non e' una generazione**. Lo si

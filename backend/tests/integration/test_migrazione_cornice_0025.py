@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Migrazione 0025: la cornice di pagina sul tipo documento (012 T043).
 
 Su PostgreSQL reale: i tipi documento esistenti restano senza cornice, una

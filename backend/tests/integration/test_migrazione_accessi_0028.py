@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Migrazione 0028: il profilo di accesso nel database (001 T088).
 
 Su PostgreSQL reale: un'integrazione di contesto `geban` gia' registrata

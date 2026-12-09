@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """La numerazione delle voci di elenco, calcolata in resa (012 FR-015, T029, T031, T032).
 
 Il contenuto dichiara solo livello e tipo di marcatore; `1.`, `a)` li scrive

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Migrazione 0026: cornice a maschere e logo caricato (012 T065, T066).
 
 Su PostgreSQL reale: una cornice salvata nella forma della 0025 diventa

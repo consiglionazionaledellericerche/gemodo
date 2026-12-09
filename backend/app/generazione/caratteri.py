@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Il testo dei valori come lo stampa il PDF, e i caratteri che non sa stampare (016).
 
 I valori arrivano dal sistema esterno. Il suo editor puo' salvare gli spazi

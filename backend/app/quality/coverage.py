@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """MatriceCopertura validation (spec 009, User Story 3, FR-016).
 
 Bridges scenarios, requirements, contracts and spec owners so every minimum e2e

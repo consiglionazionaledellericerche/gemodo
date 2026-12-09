@@ -1,0 +1,98 @@
+# This repository adheres to the publiccode.yml standard by including this
+# metadata file that makes public software easily discoverable.
+# More info at https://github.com/publiccodeyml/publiccode.yml
+
+publiccodeYmlVersion: '0'
+
+name: GEMODO
+url: 'https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo'
+softwareVersion: 0.1.0
+releaseDate: '2026-12-09'
+developmentStatus: beta
+softwareType: standalone/web
+
+platforms:
+  - web
+  - linux
+
+categories:
+  - document-management
+
+organisation:
+  uri: 'urn:x-italian-pa:cnr'
+  name: Consiglio Nazionale delle Ricerche
+
+legal:
+  license: AGPL-3.0-or-later
+  mainCopyrightOwner: Consiglio Nazionale delle Ricerche
+
+maintenance:
+  type: internal
+  contacts:
+    - name: Daniele Ramacci
+      email: daniele.ramacci@cnr.it
+      affiliation: Consiglio Nazionale delle Ricerche
+
+localisation:
+  localisationReady: false
+  availableLanguages:
+    - it
+
+dependsOn:
+  open:
+    - name: PostgreSQL
+      versionMin: '16'
+      optional: false
+    - name: Keycloak
+      optional: false
+
+intendedAudience:
+  scope:
+    - government
+
+description:
+  it:
+    shortDescription: >-
+      Modelli di documento versionati, compilati da altri software con i
+      propri dati per generare documenti PDF conformi.
+    documentation: 'https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo/tree/main/docs'
+    apiDocumentation: 'https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo/blob/main/docs/riferimento-api.md'
+    longDescription: >
+      GEMODO permette a un ufficio di scrivere una volta il modello di un
+      documento, per esempio un bando di concorso, e di lasciare che sia un
+      altro software a generare i documenti veri, compilando il modello con i
+      propri dati.
+
+
+      Chi redige lavora in un editor simile a un programma di videoscrittura:
+      incolla il testo di un documento già pubblicato, lo divide in sezioni e
+      inserisce i segnaposto dove andranno i dati. Il modello passa per
+      revisione e pubblicazione ed è versionato. Da quel momento il sistema
+      gestionale collegato chiede a GEMODO il documento compilato e riceve un
+      PDF conforme al modello approvato.
+
+
+      I campi disponibili non sono scritti nel codice: ogni sistema collegato
+      li dichiara con un endpoint di discovery, quindi GEMODO gestisce
+      qualsiasi tipo di documento. Per i bandi con più sottobandi, una parte
+      del testo si ripete automaticamente per ciascun sottobando. Ogni
+      operazione è registrata in un registro delle attività.
+
+
+      L'accesso usa OpenID Connect (Keycloak); le API sono documentate con
+      OpenAPI. Il primo caso d'uso è la generazione dei bandi di concorso del
+      Consiglio Nazionale delle Ricerche.
+    features:
+      - Editor di modelli con sezioni e segnaposto
+      - Conversione di un documento esistente incollandone il testo
+      - Ciclo di vita del modello con bozza, revisione e pubblicazione
+      - Generazione di PDF da dati inviati via API
+      - Campi dichiarati dal sistema collegato tramite discovery
+      - Sezioni ripetute automaticamente per i bandi multipli
+      - Validazione dei dati prima della generazione
+      - Registro delle attività esportabile in CSV
+    screenshots:
+      - docs/img/guida/11-segnaposto-inseriti.png
+      - docs/img/guida/20-figlio-compilato.png
+      - docs/img/guida/12-anteprima.png
+

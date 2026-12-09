@@ -1,218 +1,185 @@
-# CNR GEBAN - Builder Modelli GEMODO
+# GEMODO
 
-Repository di progetto per il servizio Gestione Modelli e Generazione Documenti
-integrato con GEBAN.
+**Gestione modelli e generazione documenti per la pubblica amministrazione.**
 
-## Stato Del Progetto
+[![Licenza: AGPL v3](https://img.shields.io/badge/licenza-AGPL--3.0--or--later-blue.svg)](LICENSE)
+[![publiccode.yml](https://img.shields.io/badge/publiccode.yml-presente-green.svg)](publiccode.yml)
 
-Il repository usa GitHub Spec Kit per guidare specifiche, piano tecnico e task.
-Il documento sorgente iniziale e':
+GEMODO permette a un ufficio di scrivere una volta il **modello** di un documento
+(per esempio un bando di concorso) e di lasciare che sia un altro software a
+**generare** i documenti veri, compilando il modello con i propri dati.
 
-- `PROPOSTA-servizio-gestione-modelli-bando.md`
+Chi redige lavora in un editor simile a un programma di videoscrittura: incolla
+il testo di un bando già pubblicato, lo divide in sezioni e inserisce i
+**segnaposto** (numero dei posti, sede, scadenza…) dove andranno i dati. Il
+modello passa poi per revisione e pubblicazione. Da quel momento il gestionale
+collegato (per il CNR, il sistema dei bandi) chiede a GEMODO il documento
+compilato e riceve un PDF pronto, sempre conforme al modello approvato.
 
-Branch:
+## Per che cosa si usa
 
-- `main`: produzione
-- `test`: sviluppo/test/Coolify
+- **Uniformità**: tutti i documenti dello stesso tipo escono dallo stesso
+  modello approvato, con lo stesso impianto e le stesse formule.
+- **Meno errori**: i dati non si ricopiano a mano; GEMODO controlla che ci
+  siano tutti quelli richiesti prima di generare il documento.
+- **Qualsiasi tipo di documento**: i campi disponibili non sono scritti nel
+  codice, li dichiara ogni sistema collegato. Il bando di concorso è il primo
+  caso, non l'unico.
+- **Bandi multipli**: una parte del testo si ripete da sola per ogni
+  sottobando (sede, profilo, numero di posti).
+- **Tracciabilità**: ogni modello è versionato e ogni operazione finisce in un
+  registro delle attività.
 
-Feature attiva:
+| Editor del modello | Bando multiplo con sezione ripetuta |
+|---|---|
+| ![Editor con il testo diviso in sezioni](docs/img/guida/11-segnaposto-inseriti.png) | ![Sezione bando figlio](docs/img/guida/20-figlio-compilato.png) |
 
-- `specs/001-catalogo-contratto-geban`
+## Documentazione
 
-La feature `009-fondamenta-mock-test-qualita` e' completa (`T001-T064`) e ha preparato
-fondamenta, mock, test, profili di integrazione, modello documentale controllato,
-documentazione API e readiness open source/PA. La feature `001-catalogo-contratto-geban`
-implementa catalogo GEBAN, contratto campi, validazione payload e sicurezza JWT minima
-per le route operative. La
-feature `002-builder-modelli` ha stati/versioni confermati, piano e task aggiornati, e
-gate `TASKS` verde. La feature `003-sezioni-placeholder-versionamento`:
-formato visuale controllato confermato, piano e task aggiornati al 2026-07-31, e gate
-`TASKS` verde.
+La documentazione completa è in [`docs/`](docs/) e si legge anche dentro
+l'applicazione, dal collegamento **Documentazione** in alto a destra.
 
-## Provare Il Backend In Locale
+- [Cos'è GEMODO](docs/cos-e-gemodo.md): panoramica e architettura in breve.
+- [Guida illustrata](docs/utenti/guida.md): creare, convertire e pubblicare un
+  modello, passo per passo, con le schermate.
+- [Integrare un sistema esterno](docs/sviluppatori/flusso-generazione.md): il
+  flusso di generazione in sei chiamate.
+- [Architettura](docs/architettura.md), [contratto dati](docs/contratto-dati.md)
+  e [riferimento API](docs/riferimento-api.md).
+
+Il sito della documentazione si genera con MkDocs:
+`python3 scripts/generate-spec-docs.py && mkdocs serve`.
+
+## Stato del progetto
+
+**Beta.** GEMODO è in collaudo presso il Consiglio Nazionale delle Ricerche,
+integrato con il sistema di gestione dei bandi. Le funzioni descritte nella
+guida sono attive.
+
+Limiti noti, descritti in [architettura](docs/architettura.md):
+
+- il documento generato è un **PDF non ancora accessibile** (senza tag
+  PDF/UA): l'adeguamento a formati accessibili e aperti è in studio in
+  [`specs/022`](specs/022-documenti-accessibili-formati-aperti/research.md);
+- l'esportazione in formato modificabile è disattivata;
+- l'interfaccia è solo in italiano.
+
+## Come è fatto
+
+| Componente | Tecnologia |
+|---|---|
+| Backend e API | Python 3.12, FastAPI, SQLAlchemy, Alembic |
+| Database | PostgreSQL 16 |
+| Frontend | Angular 21, Bootstrap Italia, editor ProseMirror |
+| Identità | Keycloak (OpenID Connect); nessuna password gestita da GEMODO |
+| Generazione PDF | fpdf2, font Titillium Web |
+| Esecuzione | container Docker |
+
+Nessun componente commerciale è richiesto.
+
+## Installazione
+
+### Requisiti
+
+- Docker con Docker Compose, per l'ambiente completo;
+- per sviluppare: [uv](https://docs.astral.sh/uv/) (Python 3.12), Node.js 22 o
+  superiore con npm.
+
+### Ambiente locale completo
 
 ```bash
+docker compose -f infra/local/compose.yaml --profile offline-keycloak up --build
+```
+
+Avvia database, backend (http://localhost:8000), frontend
+(http://localhost:4200), un discovery dimostrativo e un Keycloak locale
+(http://localhost:8080, amministratore `admin`/`admin`, realm `gemodo-local`).
+Per usare il Keycloak locale invece di quello predefinito impostare
+`KEYCLOAK_ISSUER_URL=http://localhost:8080/realms/gemodo-local`; utenti e ruoli
+si creano dalla console di Keycloak. Dettagli in
+[`infra/local/keycloak/README.md`](infra/local/keycloak/README.md).
+
+### Sviluppo
+
+```bash
+# backend
 cd backend
 uv sync
-
-uv run gemodo-quality verifica-ambiente      # healthcheck reali dell'ambiente locale
-uv run pytest                                 # suite di test reale (109 test)
-uv run uvicorn app.main:app --reload          # backend acceso su http://localhost:8000
-# http://localhost:8000/docs/geban-catalog    -> Swagger UI del contratto 001
-# http://localhost:8000/redoc/geban-catalog   -> ReDoc dello stesso contratto
-
-uv run python ../mock-geban/scenario_runner.py --scenario E2E-001 \
-  --payload bando-concorso-valid.json         # piano di uno scenario mock GEBAN
-```
-
-Comandi rapidi per le API `001` in locale, con principal mock solo per sviluppo/test:
-
-```bash
-cd backend
-export GEMODO_USE_MOCK_PRINCIPAL=true
 uv run alembic upgrade head
-uv run uvicorn app.main:app --reload
+uv run uvicorn app.main:app --reload   # API su :8000, Swagger su :8000/docs/runtime
 
-curl -s "http://localhost:8000/api/v1/catalogo/modelli?tipo_documento=BANDO_CONCORSO&profilo=COLLABORATORE_TECNICO_ER&codice_tipologia=TD"
-curl -s http://localhost:8000/api/v1/catalogo/modelli/1/campi-richiesti
+# frontend
+cd frontend
+npm ci
+npm start                              # http://localhost:4200
 ```
 
-Manifest e strumenti di qualita' principali:
-
-Dal 2026-09-17 il catalogo esterno locale e le API di classificazione sono
-dismessi (`010` FR-016, migration `0009`). Prima del deploy fare backup DB:
-il downgrade richiede un ripristino. Il builder usa discovery HTTP risolta
-dal registro integrazioni (`010`, `POST /api/v1/configurazione/integrazioni`,
-CONNESSO dopo verifica); senza integrazione connessa risponde 503/409, mai
-con dati di seed.
-Modelli GEMODO, versioni e relativi contratti restano persistenti.
-Configurazione e prova: [incremento discovery](specs/010-configurazione-cataloghi-integrazioni/incremento-discovery.md).
-
-- `infra/local/quality-readiness.local.yaml`: readiness complessiva della feature 009.
-- `infra/local/integration-profiles.local.yaml`: profili di integrazione GEBAN/GEMODO.
-- `infra/local/document-models/`: modello documentale controllato demo.
-- `mock-geban/`: mock del sistema chiamante GEBAN, scenari e payload demo.
-- `docs/decision-register.yaml`: registro delle decisioni aperte (§17 proposta).
-- `docs/quality-coverage-matrix.yaml`: matrice requisiti/scenari/contratti/owner.
-
-## Documentazione Navigabile
-
-La documentazione web viene generata dagli artefatti Spec Kit e dai file in `docs/`.
-
-Per generare e vedere il sito in locale:
+### Test
 
 ```bash
-python3 scripts/generate-spec-docs.py
-mkdocs serve
+cd backend && uv run pytest            # usa Testcontainers: serve Docker
+cd frontend && npm test && npm run lint
+cd frontend && npm run docs:check      # documentazione dell'app allineata a docs/
 ```
 
-Entrate principali:
+Backend, lint e test del frontend girano anche in CI ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)).
 
-- `docs/index.md`: home della documentazione.
-- `docs/spec-kit/index.md`: indice generato delle spec.
-- `docs/spec-kit/active-feature.md`: feature attiva e blocco di partenza.
-- `docs/spec-kit/roadmap.md`: lettura per fasi e stato artefatti.
-- `docs/spec-kit/api-readiness.md`: copertura OpenAPI e API mancanti.
-- `docs/spec-kit/decisions-and-vincoli.md`: decisioni chiarite, vincoli e blocchi.
-- `docs/project-map.md`: mappa proposta -> spec owner.
-- `docs/api-documentation.md`: regole API, OpenAPI, Swagger/ReDoc ed esempi.
-- `docs/open-source-pa-readiness.md`: checklist riuso open source/PA.
+### Configurazione
 
-I file generati sotto `docs/spec-kit/` non vanno modificati a mano: rigenerare la
-documentazione dopo ogni modifica agli artefatti Spec Kit.
+Tutti i parametri dell'ente sono variabili d'ambiente; un esempio completo è
+[`deploy/coolify.env.example`](deploy/coolify.env.example).
 
-## Flusso Spec Kit
+| Variabile | A cosa serve |
+|---|---|
+| `DATABASE_URL` | connessione PostgreSQL |
+| `KEYCLOAK_ISSUER_URL`, `KEYCLOAK_AUDIENCE` | server di identità e destinatario dei token |
+| `KEYCLOAK_FRONTEND_CLIENT_ID` | client pubblico usato dal frontend |
+| `GEMODO_INTEGRAZIONI_ALLOWLIST` | indirizzi di discovery che un amministratore può collegare |
+| `GEMODO_CORS_ALLOWED_ORIGINS` | siti autorizzati a chiamare le API dal browser |
+| `GEMODO_USE_MOCK_PRINCIPAL` | **solo sviluppo**: salta il login; deve essere `false` altrove |
 
-Usare le skill installate in `.agents/skills/` tramite l'agente AI:
+## Struttura del repository
 
 ```text
-$speckit-constitution  # principi globali del progetto
-$speckit-specify       # specifica funzionale di una feature
-$speckit-clarify       # chiarimenti mirati prima del piano
-$speckit-plan          # piano tecnico, data model, contratti
-$speckit-checklist     # checklist qualita' requisiti
-$speckit-tasks         # task implementativi
-$speckit-analyze       # coerenza spec/plan/tasks
-$speckit-implement     # implementazione
-$speckit-converge      # riallineamento finale
+backend/     API FastAPI, dominio, migrazioni, test
+frontend/    applicazione Angular, test unitari ed end-to-end
+docs/        documentazione (anche mostrata nell'app); docs/adr/ le decisioni
+specs/       specifiche funzionali di ogni incremento, con piano e task
+infra/local/ ambiente locale: compose, Keycloak, discovery di prova
+mock-geban/  simulatore del sistema chiamante, scenari e dati demo
+deploy/      esempio di configurazione per il deploy
+scripts/     generazione del sito di documentazione e controlli
 ```
 
-## Regole Di Base
+Branch: `main` per i rilasci, `test` per lo sviluppo.
 
-- La costituzione vive in `.specify/memory/constitution.md`.
-- La mappa completa proposta -> aree -> spec vive in `docs/project-map.md`.
-- Le feature vivono in `specs/<numero>-<nome-feature>/`.
-- `PROPOSTA-servizio-gestione-modelli-bando.md` resta la fonte iniziale da cui
-  estrarre specifiche piu' piccole.
-- Lo stack tecnico corrente e' backend Python FastAPI, PostgreSQL/Alembic e frontend
-  Angular.
-- Il frontend Angular vive in `frontend/` (vedi `frontend/README.md`); le schermate
-  disegnate in `design_handoff_modellario/` vanno seguite come da FR-026 della spec 007.
-- Non implementare codice prima di avere almeno `spec.md`, `plan.md` e
-  `tasks.md` per la feature corrente.
-- Non implementare endpoint pubblici o di integrazione prima di avere OpenAPI versionato,
-  esempi JSON pubblicabili, catalogo errori e documentazione interattiva locale/test.
-- Gli esempi e la documentazione pubblicabile devono usare solo dati demo e non devono
-  contenere token, secret, credenziali, dati personali reali o URL ambientali sensibili.
+## Contribuire
 
-## Spec Di Copertura
+Segnalazioni e proposte sono benvenute: leggi [CONTRIBUTING.md](CONTRIBUTING.md)
+e il [codice di condotta](CODE_OF_CONDUCT.md).
 
-```text
-specs/001-catalogo-contratto-geban/
-specs/002-builder-modelli/
-specs/003-sezioni-placeholder-versionamento/
-specs/004-generazione-documenti-pdf/
-specs/005-storage-idempotenza-consultazione/
-specs/006-sicurezza-autorizzazioni-audit/
-specs/007-frontend-builder-consultazione/
-specs/008-ai-mcp-readiness/
-specs/009-fondamenta-mock-test-qualita/
-```
+**Vulnerabilità di sicurezza: non aprire una issue pubblica.** Scrivi a
+**daniele.ramacci@cnr.it**, come spiegato in [SECURITY.md](SECURITY.md).
 
-La feature attiva per il prossimo comando Spec Kit e':
+## Licenza e copyright
 
-```text
-specs/001-catalogo-contratto-geban
-```
+Copyright © 2026 **Consiglio Nazionale delle Ricerche**.
 
-## Prossimo Blocco Di Sviluppo
+- Il codice è rilasciato con licenza **GNU Affero General Public License v3.0
+  o successiva** ([LICENSE](LICENSE)): chi lo modifica e lo offre come
+  servizio in rete deve rendere disponibili le modifiche.
+- La documentazione in `docs/` è rilasciata con licenza
+  [Creative Commons Attribuzione 4.0](https://creativecommons.org/licenses/by/4.0/deed.it)
+  (CC-BY-4.0).
+- Componenti di terzi inclusi nel repository: font Titillium Web (SIL Open Font
+  License 1.1, in `backend/app/generazione/fonts/`). Le dipendenze installate
+  dai gestori di pacchetti mantengono le proprie licenze.
 
-Per il codice applicativo la `001` ora fornisce la base API usabile da GEBAN per catalogo,
-campi richiesti e validazione payload. Il prossimo blocco applicativo resta `002`, poi
-`003`; la `003` riusa modello versione, pubblicazione, errori comuni e validazione JWT
-condivisa.
+## Manutenzione
 
-Dopo la `001`, prima di produrre un PDF vero servono, nell'ordine:
+Manutenzione interna del Consiglio Nazionale delle Ricerche.
+Referente: Daniele Ramacci (daniele.ramacci@cnr.it).
 
-1. Implementare la `002-builder-modelli` seguendo i 64 task aggiornati, con API builder
-   protette da Keycloak e dominio catalogo condiviso con la `001`.
-2. Implementare la `003-sezioni-placeholder-versionamento` seguendo i 69 task aggiornati,
-   con `GEMODO_DOCUMENT_V1`, placeholder validati e campi complessi strutturati.
-3. Completare il flusso Spec Kit (`plan` + `tasks`, dove mancanti o superati) per
-   `006-sicurezza-autorizzazioni-audit`, `004-generazione-documenti-pdf` e
-   `005-storage-idempotenza-consultazione`.
-4. Solo allora sostituire lo stub `POST /documenti/genera` con generazione PDF reale,
-   stato e download: lo stub attuale valida token/dati e restituisce solo un messaggio
-   placeholder del futuro link.
-
-GitHub Pages esegue `scripts/generate-spec-docs.py` nel workflow
-`.github/workflows/pages.yml` prima di pubblicare il sito.
-
-## Deploy Coolify Test
-
-Per pubblicare l'ambiente DEV su `dev-gemodo.concorsi.cnr.it`, usare in Coolify la
-modalita' Docker Compose:
-
-```text
-Build Pack: Docker Compose
-Base Directory: /
-Docker Compose Location: /docker-compose.coolify.yml
-Domains for frontend: http://dev-gemodo.concorsi.cnr.it:80
-```
-
-Il compose applicativo avvia:
-
-- `frontend`: pagina pubblica Nginx con link a Swagger/ReDoc/OpenAPI e proxy verso il backend.
-- `backend`: FastAPI GEMODO, migration Alembic all'avvio, API `001` protette da Keycloak.
-- `postgres`: database persistente per catalogo, contratti dati e seed demo.
-
-Non impostare port mapping host manuali: il servizio `frontend` espone internamente la
-porta `80` e Coolify genera la route del proxy verso quella porta. Le route `/api`,
-`/docs`, `/redoc`, `/openapi` e `/health` vengono inoltrate al backend.
-
-Variabili Coolify di riferimento:
-
-```text
-deploy/coolify.env.example
-```
-
-In test reale lasciare `GEMODO_USE_MOCK_PRINCIPAL=false`; il mock principal serve solo
-per prove locali senza Keycloak. La home DEV usa login SSO CNR con client pubblico
-`gemodo-frontend`; Swagger catalogo usa lo stesso client con Authorization Code + PKCE.
-Per far funzionare le chiamate API con token utente, il client Keycloak `gemodo-frontend`
-deve avere redirect URI e web origin per `https://dev-gemodo.concorsi.cnr.it/*`, audience
-`gemodo-backend` nel token, e l'utente deve avere ruoli client su `gemodo-backend`
-coerenti con l'endpoint (`DOCUMENTI_VIEWER` e, per validazione, `DOCUMENTI_GENERATORE`).
-Se le API sono chiamate direttamente dal browser di un'app esterna, aggiungere
-l'origine a `GEMODO_CORS_ALLOWED_ORIGINS` (es. `https://geban.test.si.cnr.it`;
-`http://localhost:4200` solo per collaudi locali).
+GEMODO è descritto per il catalogo del software a riuso di
+[Developers Italia](https://developers.italia.it) nel file
+[publiccode.yml](publiccode.yml).

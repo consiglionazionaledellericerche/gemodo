@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """La struttura definita dall'amministratore usa la stessa grammatica del discovery (014 FR-006, T014)."""
 
 from __future__ import annotations

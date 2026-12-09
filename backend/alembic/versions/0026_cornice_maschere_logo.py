@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Cornice di pagina a maschere e logo caricato (012 T065, T066).
 
 La forma del 2026-10-01 mattina (`logo_ref`, `intestazione` e `pie_pagina`

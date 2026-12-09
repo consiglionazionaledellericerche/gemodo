@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Cornice di pagina sul tipo documento (012 FR-011, T043).
 
 Logo, intestazione e pie' di pagina che si ripetono su ogni pagina

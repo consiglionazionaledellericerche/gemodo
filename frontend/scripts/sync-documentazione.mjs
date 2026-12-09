@@ -1,4 +1,7 @@
 #!/usr/bin/env node
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 // Copia in public/manuale/ le pagine di docs/ mostrate dalla voce "Documentazione"
 // e ne scrive l'indice. La fonte resta docs/ (anche per mkdocs): il frontend si
 // costruisce con contesto Docker `frontend/`, che non vede ../docs, quindi le
@@ -68,29 +71,6 @@ const SEZIONI = [
     pagine: [
       ['casi/geban.md', 'GEBAN: bandi di concorso'],
       ['presa-atto-geban-dimensioni-catalogo.md', 'GEBAN: dimensioni nel catalogo'],
-    ],
-  },
-  {
-    codice: 'progetto',
-    titolo: 'Progetto',
-    pagine: [
-      ['project-map.md', 'Mappa del progetto'],
-      ['adr/0001-ownership-dati-esterni-e-onboarding-contesti.md', 'ADR 0001: dati esterni e contesti'],
-      ['adr/0002-integrazioni-contesti-modelli-test.md', 'ADR 0002: integrazioni e contesti'],
-      ['adr/0003-accesso-utenti-contesti-ace.md', 'ADR 0003: accesso tramite ACE'],
-      ['api-documentation.md', 'Regole per documentare le API'],
-      ['frontend-server-test.md', 'Collaudo sul server di test'],
-      ['pulizia-modelli.md', 'Demo ed eliminazione modelli'],
-      ['decision-workflow.md', 'Aggiornare le decisioni aperte'],
-      ['open-source-pa-readiness.md', 'Riuso PA e open source'],
-    ],
-  },
-  {
-    codice: 'archivio',
-    titolo: 'Archivio',
-    pagine: [
-      ['flusso-integrazione-geban.md', 'Flusso integrazione GEBAN (storico)'],
-      ['discovery-per-nodi-esempio.md', 'Discovery per nodi (proposta)'],
     ],
   },
 ];

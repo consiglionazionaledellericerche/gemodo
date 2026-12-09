@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Cancello di coerenza fra requisiti delle spec e matrice di copertura.
 
 Nasce dalla riconciliazione del 2026-09-22: le spec `007` e `010` erano le piu'

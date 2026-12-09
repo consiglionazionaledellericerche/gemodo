@@ -31,3 +31,6 @@ node_modules/
 
 # Storage locale documenti generati (005, GEMODO_STORAGE_DIR di default)
 /data/documenti-generati/
+
+# Registri locali delle revisioni automatiche (non vanno nel repository pubblico)
+.adev/

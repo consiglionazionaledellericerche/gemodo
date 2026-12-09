@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Gli eventi che non stanno in un altro registro: validazioni, accessi negati (013)."""
 
 from __future__ import annotations

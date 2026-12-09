@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Modello multiplo: creazione, riga e sezione ripetute, validazione, generazione, catalogo (014).
 
 Passa dalle API HTTP contro PostgreSQL reale, come il resto della cartella. Il

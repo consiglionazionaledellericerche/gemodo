@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 /**
  * KEYCLOAK_ISSUER_URL (infra/local/keycloak/README.md, already the backend's own env
  * var) bundles server url + realm in one string, e.g.

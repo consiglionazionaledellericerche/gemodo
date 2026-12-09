@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """La documentazione di riferimento dice cio' che il codice fa (verifica del 2026-10-07).
 
 `docs/` e' letta da integratori, utenti e agenti come fonte: una tabella di rotte

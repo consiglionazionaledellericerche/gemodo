@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Profilo di accesso delle integrazioni, nel database: 001 T088-T092.
 
 Il caso da cui nasce: un contesto registrato dall'interfaccia (`test`) non

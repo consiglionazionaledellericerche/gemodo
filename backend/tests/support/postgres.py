@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """PostgreSQL per i test di integrazione.
 
 I test che vogliono un database vero usano ``postgres_database_url``.

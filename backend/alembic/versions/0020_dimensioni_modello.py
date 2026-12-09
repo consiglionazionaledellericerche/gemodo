@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """I valori di dimensione escono dalle colonne dedicate (011, DEC-011-PERSISTENZA-DIMENSIONI).
 
 `modello_documento.lingua` e `modello_documento.livello_professionale`

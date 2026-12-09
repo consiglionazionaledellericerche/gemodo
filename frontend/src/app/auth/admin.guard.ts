@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
 import { createAuthGuard, type AuthGuardData } from 'keycloak-angular';

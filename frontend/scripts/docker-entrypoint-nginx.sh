@@ -1,4 +1,7 @@
 #!/bin/sh
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # Production entrypoint: regenerate runtime-config.json from the container's
 # real env vars at startup (into nginx's served directory, not `public/` -
 # see genera-runtime-config.sh for why this can't be baked in at build time)

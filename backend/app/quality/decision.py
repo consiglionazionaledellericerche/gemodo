@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """DecisioneAperta validation and state transitions (spec 009, User Story 3).
 
 FR-006, FR-007, FR-017, FR-018: every open decision must carry an owner and a

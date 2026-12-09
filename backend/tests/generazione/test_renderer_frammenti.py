@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """La resa dei frammenti nel PDF (012 T012-T018).
 
 Il PDF si legge con un parser vero (`tests/support/pdf.py`): il testo per

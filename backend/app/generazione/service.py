@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Generazione dei documenti (004) con il registro delle generazioni al posto dell'archivio (013)."""
 
 from __future__ import annotations

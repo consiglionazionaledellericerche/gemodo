@@ -1,4 +1,7 @@
 #!/usr/bin/env python3
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Mock GEBAN scenario runner (skeleton).
 
 Resolves an E2E-00X scenario (``mock-geban/scenarios/minimum-e2e.yaml``) into an

@@ -109,16 +109,16 @@ api_documentation:
 
 open_source_reuse:
   readme: README.md
-  license: DA_CONFERMARE
-  setup: docs/open-source-pa-readiness.md
-  development: docs/open-source-pa-readiness.md
-  production: docs/open-source-pa-readiness.md
-  architecture: docs/open-source-pa-readiness.md
-  configuration: docs/open-source-pa-readiness.md
-  security: docs/open-source-pa-readiness.md
-  contributing: docs/open-source-pa-readiness.md
-  vulnerability_reporting: docs/open-source-pa-readiness.md
-  tests: docs/open-source-pa-readiness.md
+  license: AGPL-3.0-or-later
+  setup: README.md
+  development: README.md
+  production: README.md
+  architecture: docs/architettura.md
+  configuration: README.md
+  security: SECURITY.md
+  contributing: CONTRIBUTING.md
+  vulnerability_reporting: SECURITY.md
+  tests: README.md
   releases: docs/open-source-pa-readiness.md
   contains_secrets: false
   contains_real_personal_data: false

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Migrazione 0027: l'audit sopravvive alla cancellazione (010 T106).
 
 Su PostgreSQL reale: prima della 0027 un'integrazione con il suo evento di

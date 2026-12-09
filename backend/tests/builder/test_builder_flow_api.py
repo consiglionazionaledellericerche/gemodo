@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Real end-to-end test of the builder write API against a real Postgres DB.
 
 Covers the flow the product owner asked for on 2026-09-15: an authorized

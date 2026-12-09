@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Integration tests: coverage matrix mapping scenarios to requirements and contracts.
 
 Exercises the real docs/quality-coverage-matrix.yaml against the real validation in

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Registro delle generazioni (013; prima archivio dei PDF, 005).
 
 GEMODO consegna il PDF e non lo conserva. Di ogni chiamata a `genera` resta una

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """In-memory fake GEMODO client for exercising the mock-GEBAN scenario runner.
 
 Specs 001/004/005/006 have not implemented the real GEMODO HTTP API yet (no

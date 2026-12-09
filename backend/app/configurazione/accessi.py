@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Il profilo di accesso delle integrazioni, letto dal database (001 T089).
 
 Traduce ruoli e client di ogni integrazione negli stessi oggetti che prima

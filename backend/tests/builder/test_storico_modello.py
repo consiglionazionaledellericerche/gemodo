@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Storico di un modello e autore nell'elenco (richiesta dell'utente 2026-10-07).
 
 Test HTTP reali contro PostgreSQL: gli eventi letti sono quelli che il builder

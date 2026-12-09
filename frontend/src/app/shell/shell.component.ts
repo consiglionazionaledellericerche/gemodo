@@ -1,3 +1,6 @@
+// SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import Keycloak from 'keycloak-js';
@@ -9,6 +12,8 @@ import { RUNTIME_CONFIG } from '../runtime-config';
  * Application shell (007 tasks.md T010): layout + navigation only. No feature
  * logic lives here - configurazione/builder route to their own feature areas.
  */
+export const CODICE_SORGENTE_URL = 'https://github.com/DanieleRamacci/cnr-builder-modelli-gemodo';
+
 @Component({
   selector: 'app-shell',
   standalone: true,
@@ -31,6 +36,9 @@ export class ShellComponent {
   // Undefined until the separately-deployed docs (deploy/coolify-test/) have a
   // real URL - see GEMODO_EXTERNAL_DOCS_URL in scripts/genera-runtime-config.sh.
   protected readonly externalDocsUrl = inject(RUNTIME_CONFIG).externalDocsUrl;
+  // Le linee guida AgID sul riuso (Allegato A) chiedono il link al repository
+  // nell'interfaccia del software. Chi pubblica un fork aggiorna questo indirizzo.
+  protected readonly codiceSorgenteUrl = CODICE_SORGENTE_URL;
 
   // UI-only (spec.md FR-023): hides the link, never the real authorization -
   // adminGuard + the backend's require_admin are what actually protect the route.

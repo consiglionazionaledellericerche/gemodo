@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """L'indice della documentazione API deve elencare ogni contratto pubblicato.
 
 Senza questo test l'indice diventa una lista scritta a mano che si scorda un

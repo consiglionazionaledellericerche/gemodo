@@ -1,4 +1,7 @@
 #!/usr/bin/env bash
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 # Regenerates public/runtime-config.json from container env vars at container
 # startup (not build time) - the browser fetches this once at bootstrap
 # (frontend/src/app/runtime-config.ts), before Keycloak is configured. Angular's

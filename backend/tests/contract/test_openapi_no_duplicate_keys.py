@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """I contratti OpenAPI non devono contenere chiavi duplicate.
 
 `yaml.safe_load` accetta un mapping con la stessa chiave due volte e tiene

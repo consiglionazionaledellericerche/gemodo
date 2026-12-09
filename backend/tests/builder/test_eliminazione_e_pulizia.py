@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Eliminazione logica e riuso: 010 FR-029 e 002 FR-018.
 
 Entrambi i difetti coperti qui sono stati trovati il 2026-09-22 rispondendo a una

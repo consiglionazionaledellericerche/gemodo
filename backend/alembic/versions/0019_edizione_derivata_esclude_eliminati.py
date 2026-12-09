@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Free the (source model, language) slot when a derived edition is deleted.
 
 ``0017`` created ``uq_modello_derivato_padre_lingua`` as a plain unique constraint

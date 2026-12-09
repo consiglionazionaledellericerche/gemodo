@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Dimensioni generiche del modello (011): il caso `CONTRATTI`, end-to-end.
 
 Copre i task T013, T014, T020, T021, T024, T025, T026, T037, T038 e T039 di

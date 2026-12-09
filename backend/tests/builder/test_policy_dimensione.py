@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Policy per dimensione della categorizzazione (002, DEC-002-POLICY, T065-T067).
 
 Oggi il comportamento e' scritto a mano: la lingua esige sempre una scelta

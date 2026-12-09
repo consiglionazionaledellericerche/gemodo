@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Alembic environment: reads the connection string from DATABASE_URL (never hardcoded).
 
 See backend/alembic/README.md for schema ownership and infra/local/compose.yaml /

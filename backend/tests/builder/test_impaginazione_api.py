@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Le pagine dell'anteprima, per l'editor (012 T080).
 
 `GET .../impaginazione` e' la misura dell'anteprima: deve dire tante pagine

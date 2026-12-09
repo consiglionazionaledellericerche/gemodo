@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Consiglio Nazionale delle Ricerche
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 """Integration tests: blocking critical decisions before implementation readiness.
 
 Exercises the real ``app.quality.readiness_gate`` logic, first with small synthetic
