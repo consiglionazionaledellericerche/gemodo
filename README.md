@@ -1,38 +1,123 @@
 # GEMODO
 
-**Gestione modelli e generazione documenti per la pubblica amministrazione.**
+**Gestione dei modelli di documento e generazione automatica di PDF per la
+pubblica amministrazione.**
 
 [![Licenza: AGPL v3](https://img.shields.io/badge/licenza-AGPL--3.0--or--later-blue.svg)](LICENSE)
 [![publiccode.yml](https://img.shields.io/badge/publiccode.yml-presente-green.svg)](publiccode.yml)
 
-GEMODO permette a un ufficio di scrivere una volta il **modello** di un documento
-(per esempio un bando di concorso) e di lasciare che sia un altro software a
-**generare** i documenti veri, compilando il modello con i propri dati.
+## L'obiettivo
 
-Chi redige lavora in un editor simile a un programma di videoscrittura: incolla
-il testo di un bando già pubblicato, lo divide in sezioni e inserisce i
-**segnaposto** (numero dei posti, sede, scadenza…) dove andranno i dati. Il
-modello passa poi per revisione e pubblicazione. Da quel momento il gestionale
-collegato (per il CNR, il sistema dei bandi) chiede a GEMODO il documento
-compilato e riceve un PDF pronto, sempre conforme al modello approvato.
+GEMODO è un modulo che fa una cosa sola: **gestisce i modelli dei documenti e
+li usa per generare i documenti veri**.
 
-## Per che cosa si usa
+1. Chi redige scrive una volta il **modello** del documento: il testo fisso,
+   l'impaginazione e, nei punti in cui il contenuto cambia da un documento
+   all'altro, le **etichette** (segnaposto) dei dati.
+2. Il modello passa per revisione e approvazione, poi viene **pubblicato**.
+3. Un **software gestionale**, tramite le API, legge quali dati quel modello
+   richiede, invia i **dati variabili** del singolo documento e riceve il
+   **PDF** già composto.
 
-- **Uniformità**: tutti i documenti dello stesso tipo escono dallo stesso
-  modello approvato, con lo stesso impianto e le stesse formule.
-- **Meno errori**: i dati non si ricopiano a mano; GEMODO controlla che ci
-  siano tutti quelli richiesti prima di generare il documento.
-- **Qualsiasi tipo di documento**: i campi disponibili non sono scritti nel
-  codice, li dichiara ogni sistema collegato. Il bando di concorso è il primo
-  caso, non l'unico.
-- **Bandi multipli**: una parte del testo si ripete da sola per ogni
-  sottobando (sede, profilo, numero di posti).
-- **Tracciabilità**: ogni modello è versionato e ogni operazione finisce in un
-  registro delle attività.
+Il documento entra così in un **flusso automatizzato**: nessuna ricopiatura a
+mano, dati controllati prima della generazione, testo sempre conforme al
+modello approvato. Il risultato è meno lavoro, meno errori e documenti pronti
+per gli obblighi di pubblicazione (albo, Amministrazione trasparente,
+protocollo e conservazione), che restano ai sistemi che già li svolgono.
 
-| Editor del modello | Bando multiplo con sezione ripetuta |
+```mermaid
+flowchart LR
+    R(["Redattore"]) -- "1. scrive il modello<br/>con le etichette" --> G
+    subgraph G["GEMODO"]
+        M["Modelli pubblicati"]
+        P["Generazione PDF"]
+    end
+    S["Software gestionale"] -- "2. legge i dati richiesti<br/>dal modello (API)" --> M
+    S -- "3. invia i dati variabili<br/>del documento (API)" --> P
+    P -- "4. restituisce il PDF" --> S
+    S -- "5. pubblica e conserva" --> A["Albo, Amministrazione trasparente,<br/>protocollo, conservazione"]
+```
+
+## Un esempio: i bandi di concorso
+
+Un ufficio pubblica ogni anno decine di bandi simili tra loro. Con GEMODO:
+
+- il redattore scrive il modello del bando, per esempio per una tipologia
+  *Tempo determinato* e un profilo *Ricercatore*, con le etichette
+  `codice_bando`, `numero_posti`, `sede_lavoro`, `responsabile_procedimento`;
+- quando nel gestionale dei bandi un concorso è pronto, il gestionale cerca il
+  modello pubblicato per quella tipologia e quel profilo, invia i dati del
+  concorso e riceve il bando in PDF;
+- se il bando ha più articolazioni (più sedi o più tematiche), la parte del
+  testo che le descrive si ripete da sola per ognuna;
+- se un dato cambia, il gestionale rigenera il documento in pochi secondi.
+
+Il bando di concorso è il primo caso d'uso, nato al CNR. Non è l'unico: lo
+stesso meccanismo vale per avvisi, contratti, decreti, nomine o qualsiasi
+altro documento.
+
+## Qualsiasi tipo di documento: discovery e contesti
+
+GEMODO non contiene nel codice nessun tipo di documento, nessuna categoria e
+nessun campo: li **legge** dal software che li gestisce.
+
+- Ogni software collegato espone un endpoint di **discovery** con una
+  [struttura definita](docs/contratto-dati.md). Il discovery dichiara i **tipi
+  di documento**, l'albero delle loro **categorie** (per esempio tipologia e
+  profilo) e, per ogni categoria, i **dati** che ogni documento contiene, con
+  il loro tipo e se sono obbligatori.
+- Ogni software lavora in un proprio **contesto**: l'ambito che raccoglie la
+  sua integrazione, i suoi tipi di documento, i suoi modelli e i permessi dei
+  suoi utenti. Un ufficio vede e modifica solo i modelli del proprio contesto.
+- I dati che si possono usare nei modelli sono quindi **definiti a priori** dal
+  software che li possiede: chi redige sceglie tra quelli, e ogni modello
+  dello stesso tipo usa le stesse etichette.
+
+Così più software, di uffici diversi, possono affidare a GEMODO la generazione
+dei propri documenti: ognuno con il proprio contesto, senza sviluppare nulla in
+GEMODO e con modelli costruiti in modo **standard**.
+
+```mermaid
+flowchart LR
+    subgraph C1["Contesto: bandi"]
+        S1["Gestionale bandi"] -.- D1["discovery: bando di concorso,<br/>categorie e dati"]
+    end
+    subgraph C2["Contesto: contratti"]
+        S2["Gestionale contratti"] -.- D2["discovery: contratto,<br/>categorie e dati"]
+    end
+    D1 --> G["GEMODO<br/>modelli e generazione"]
+    D2 --> G
+```
+
+## Un editor come un programma di videoscrittura
+
+Chi redige lavora in un'interfaccia simile a Word: scrive o incolla il testo di
+un documento già esistente, lo divide in sezioni, inserisce le etichette dal
+pannello laterale e vede l'anteprima del PDF. Non servono competenze tecniche.
+
+| Editor del modello | Bando con una sezione ripetuta per ogni articolazione |
 |---|---|
 | ![Editor con il testo diviso in sezioni](docs/img/guida/11-segnaposto-inseriti.png) | ![Sezione bando figlio](docs/img/guida/20-figlio-compilato.png) |
+
+Ogni modello è versionato e ogni operazione, compresa ogni generazione, finisce
+in un registro delle attività.
+
+## Accessibilità e dati aperti a 5 stelle (in sviluppo)
+
+L'obiettivo di GEMODO è anche produrre documenti **accessibili** e dati in
+**formati aperti**, secondo le linee guida AgID:
+
+- PDF accessibile alle tecnologie assistive (PDF/UA), oltre a una versione HTML
+  e a una modificabile in formato aperto (ODT);
+- le tabelle dei documenti, per esempio le graduatorie, disponibili anche come
+  CSV;
+- i dati di ogni documento pubblicabili come **open data**, almeno a 3 stelle
+  come chiedono le linee guida, e con un percorso fino alle **5 stelle**
+  (Linked Open Data), collegando i dati ai vocabolari nazionali.
+
+Questa parte è **in sviluppo** (spec 022): oggi il PDF non è ancora strutturato
+e le tabelle escono solo dentro il PDF. Obblighi, stato e passi previsti sono
+in [Linee guida AgID, trasparenza e accessibilità](docs/linee-guida-agid.md).
 
 ## Documentazione
 
@@ -40,6 +125,8 @@ La documentazione completa è in [`docs/`](docs/) e si legge anche dentro
 l'applicazione, dal collegamento **Documentazione** in alto a destra.
 
 - [Cos'è GEMODO](docs/cos-e-gemodo.md): panoramica e architettura in breve.
+- [Linee guida AgID, trasparenza e accessibilità](docs/linee-guida-agid.md) e
+  [open data e accesso via software](docs/open-data.md).
 - [Guida illustrata](docs/utenti/guida.md): creare, convertire e pubblicare un
   modello, passo per passo, con le schermate.
 - [Integrare un sistema esterno](docs/sviluppatori/flusso-generazione.md): il
@@ -53,7 +140,7 @@ Il sito della documentazione si genera con MkDocs:
 ## Stato del progetto
 
 **Beta.** GEMODO è in collaudo presso il Consiglio Nazionale delle Ricerche,
-integrato con il sistema di gestione dei bandi. Le funzioni descritte nella
+dove il primo software collegato è il gestionale dei bandi di concorso. Le funzioni descritte nella
 guida sono attive. Versione attuale: **0.1.0**; le modifiche di ogni versione
 sono in [CHANGELOG.md](CHANGELOG.md).
 
